@@ -197,6 +197,13 @@ export function startHeroPhysics() {
   // wait for the fonts, so the objects have their final sizes
   document.fonts.ready.then(run);
 
+  // Coming back with the browser's Back/Forward buttons can restore the page
+  // from memory (no reload), which would show the old, settled pile. Drop
+  // the objects again in that case too.
+  addEventListener('pageshow', (e) => {
+    if (e.persisted) run();
+  });
+
   // on a real width change (not the phone's address bar), drop them again
   let lastW = innerWidth;
   let t: number | undefined;
