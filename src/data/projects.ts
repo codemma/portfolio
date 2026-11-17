@@ -20,6 +20,16 @@ const covers = {
 
 const list = [
   {
+    // Work in progress: only the branding section is finished on Framer.
+    slug: 'centi-brand',
+    title: 'Rebranding Centi',
+    tags: ['Brand identity', 'Motion design', 'Web design'],
+    summary:
+      'Rebranding Centi from an outdated agency identity to a modern, credible fintech brand, and designing and building its new website.',
+    client: 'Centi',
+    coverFit: 'contain',
+  },
+  {
     slug: 'centi-workflows',
     title: 'Equity platform redesign',
     tags: ['Product design', 'UX research', 'SaaS'],
@@ -66,16 +76,6 @@ const list = [
     summary:
       'A full identity for an Italian restaurant in Uppsala: logo, type, colour, signage, web, and a printed menu.',
     client: 'Brezza',
-  },
-  {
-    // Work in progress: only the branding section is finished on Framer.
-    slug: 'centi-brand',
-    title: 'Rebranding Centi',
-    tags: ['Brand identity', 'Motion design', 'Web design'],
-    summary:
-      'Rebranding Centi from an outdated agency identity to a modern, credible fintech brand, and designing and building its new website.',
-    client: 'Centi',
-    coverFit: 'contain',
   },
 ] as const;
 
