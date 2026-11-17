@@ -105,15 +105,4 @@ const { before, after, caption } = Astro.props;
   figcaption {
     margin-top: 10px;
   }
-  /* phone (Framer): almost square, showing the left part of the screens */
-  @media (max-width: 809px) {
-    .compare {
-      aspect-ratio: 342 / 340;
-    }
-    .compare :global(img) {
-      height: 100%;
-      object-fit: cover;
-      object-position: left top;
-    }
-  }
 </style>

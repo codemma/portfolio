@@ -53,6 +53,7 @@ const { items, note } = Astro.props;
   .metrics-wrap {
     max-width: 481px;
   }
+  /* Framer: white box, 1px dashed blue border, 12px corners, 20px padding */
   .metrics {
     display: flex;
     justify-content: space-between;
@@ -60,6 +61,7 @@ const { items, note } = Astro.props;
     margin: 0;
     padding: 20px;
     background: var(--white);
+    border-style: dashed;
   }
   .metrics > div {
     display: grid;
@@ -67,12 +69,15 @@ const { items, note } = Astro.props;
     justify-items: center;
     text-align: center;
   }
+  /* Framer: Manrope 24px semibold; each character is its own counter digit,
+     which spaces them out slightly */
   dd {
     margin: 0;
-    font-family: var(--font-serif-mono);
-    font-style: italic;
-    font-size: var(--fs-h3);
+    font-family: var(--font-body);
+    font-size: 24px;
+    font-weight: 600;
     line-height: 1;
+    letter-spacing: 0.12em;
   }
   .note {
     margin-top: 10px;

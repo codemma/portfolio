@@ -1,0 +1,141 @@
+---
+// Numbered section title in case studies (used for every "## heading").
+// The number comes from a CSS counter, so sections number themselves.
+// When it scrolls into view: the line draws across, the box draws its
+// border, the number slides up, then the title fades in.
+const { id } = Astro.props;
+---
+
+<h2 id={id} class="sec">
+  <span class="sec-head" aria-hidden="true">
+    <span class="sec-line"></span>
+    <span class="sec-box"><span class="sec-digits"></span></span>
+  </span>
+  <span class="sec-title"><slot /></span>
+</h2>
+
+<!-- The script that triggers the animation lives in pages/[slug].astro: a
+     <script> here would be inserted right after the heading and break the
+     "title + intro" layout. -->
+
+<style>
+  .sec {
+    counter-increment: section;
+  }
+  .sec-head {
+    position: relative;
+    display: block;
+    width: fit-content;
+    margin-bottom: 16px;
+  }
+  /* full-width line through the middle of the box */
+  .sec-line {
+    position: absolute;
+    top: 50%;
+    left: calc((100vw - min(var(--content), 100vw - 2 * var(--gutter))) / -2);
+    width: 100vw;
+    height: 1px;
+    background: var(--blue);
+    transform-origin: left center;
+  }
+  /* the box: 1px border drawn with four background strips so it can be
+     animated edge by edge, plus the 2px offset shadow */
+  .sec-box {
+    --edge: linear-gradient(var(--blue), var(--blue));
+    position: relative;
+    display: block;
+    padding: 6px 10px 6px 6px;
+    overflow: hidden;
+    background:
+      var(--edge) top left / 100% 1px no-repeat,
+      var(--edge) top right / 1px 100% no-repeat,
+      var(--edge) bottom right / 100% 1px no-repeat,
+      var(--edge) bottom left / 1px 100% no-repeat,
+      var(--bg);
+    box-shadow: 2px 2px 0 0 var(--blue);
+  }
+  .sec-digits {
+    display: block;
+    font-family: var(--font-serif-mono);
+    font-style: italic;
+    font-weight: 400;
+    font-size: var(--fs-display);
+    line-height: 1;
+    letter-spacing: normal;
+  }
+  .sec-digits::before {
+    content: counter(section, decimal-leading-zero);
+  }
+  .sec-title {
+    display: block;
+  }
+
+  /* ---------- entrance animation */
+  .sec.will-animate .sec-line {
+    transform: scaleX(0);
+  }
+  .sec.will-animate .sec-box {
+    background-size: 0 1px, 1px 0, 0 1px, 1px 0, auto;
+    box-shadow: 0 0 0 0 var(--blue);
+  }
+  .sec.will-animate .sec-digits {
+    transform: translateY(105%);
+  }
+  .sec.will-animate .sec-title {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  .sec.is-in .sec-line {
+    animation: sec-line 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  }
+  .sec.is-in .sec-box {
+    animation:
+      sec-draw 0.7s linear 0.35s forwards,
+      sec-shadow 0.25s ease-out 1.05s forwards;
+  }
+  .sec.is-in .sec-digits {
+    animation: sec-digits 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.95s forwards;
+  }
+  .sec.is-in .sec-title {
+    animation: sec-title 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 1.1s forwards;
+  }
+  @keyframes sec-line {
+    to {
+      transform: scaleX(1);
+    }
+  }
+  /* top → right → bottom → left */
+  @keyframes sec-draw {
+    0% {
+      background-size: 0 1px, 1px 0, 0 1px, 1px 0, auto;
+    }
+    25% {
+      background-size: 100% 1px, 1px 0, 0 1px, 1px 0, auto;
+    }
+    50% {
+      background-size: 100% 1px, 1px 100%, 0 1px, 1px 0, auto;
+    }
+    75% {
+      background-size: 100% 1px, 1px 100%, 100% 1px, 1px 0, auto;
+    }
+    100% {
+      background-size: 100% 1px, 1px 100%, 100% 1px, 1px 100%, auto;
+    }
+  }
+  @keyframes sec-shadow {
+    to {
+      box-shadow: 2px 2px 0 0 var(--blue);
+    }
+  }
+  @keyframes sec-digits {
+    to {
+      transform: none;
+    }
+  }
+  @keyframes sec-title {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

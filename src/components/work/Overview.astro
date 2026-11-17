@@ -52,9 +52,15 @@ const resolve = (href: string) => (href.startsWith('/') ? base + href.slice(1) :
   .text > :global(h3) {
     margin-top: 0;
   }
+  /* Framer: 60px above subheadings and small labels ("my contributions"),
+     16px between a label and its text */
   .text > :global(* + h3),
-  .text > :global(* + h4) {
+  .text > :global(* + h4),
+  .text > :global(* + p.mono) {
     margin-top: 60px;
+  }
+  .text > :global(p.mono + p) {
+    margin-top: 16px;
   }
   .text > :global(* + .metrics-wrap) {
     margin-top: 10px;

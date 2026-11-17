@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import SectionHeading from '../components/work/SectionHeading.astro';
 import { projects } from '../data/projects';
 
 export async function getStaticPaths() {
@@ -56,10 +57,32 @@ const base = import.meta.env.BASE_URL;
     </header>
 
     <div class="prose wrap">
-      <Content />
+      <Content components={{ h2: SectionHeading }} />
     </div>
   </article>
 </Base>
+
+<script>
+  // Section headings: draw the line, box and number when they scroll into
+  // view (styles in components/work/SectionHeading.astro). Without JS or with
+  // reduced motion they are simply shown.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      },
+      { rootMargin: '0px 0px -15% 0px' },
+    );
+    document.querySelectorAll('.sec').forEach((h) => {
+      h.classList.add('will-animate');
+      io.observe(h);
+    });
+  }
+</script>
 
 <script>
   // Show the fixed section bar after the page intro, and mark the current section.
@@ -307,7 +330,6 @@ const base = import.meta.env.BASE_URL;
   /* numbered section heading: boxed number sitting on a full-width line,
      title on the left (720px) and intro text on the right (480px) */
   .prose > :global(h2) {
-    counter-increment: section;
     position: relative;
     float: left;
     width: min(720px, 58%);
@@ -318,38 +340,25 @@ const base = import.meta.env.BASE_URL;
     letter-spacing: -0.042em;
     scroll-margin-top: 80px;
   }
-  .prose > :global(h2)::before {
-    content: counter(section, decimal-leading-zero);
-    position: relative;
-    z-index: 1;
-    display: block;
-    width: fit-content;
-    margin-bottom: 16px;
-    padding: 6px 10px 6px 6px;
-    background: var(--bg);
-    border: 1px solid var(--blue);
-    box-shadow: 2px 2px 0 0 var(--blue);
-    font-family: var(--font-serif-mono);
-    font-style: italic;
-    font-weight: 400;
-    font-size: var(--fs-display);
-    line-height: 1;
-    letter-spacing: normal;
-  }
-  .prose > :global(h2)::after {
-    content: '';
-    position: absolute;
-    top: calc((var(--fs-display) + 14px) / 2);
-    left: calc((100vw - min(var(--content), 100vw - 2 * var(--gutter))) / -2);
-    width: 100vw;
-    height: 1px;
-    background: var(--blue);
-  }
   .prose > :global(h2 + .l-lead) {
     clear: none;
     float: right;
     width: min(480px, 40%);
-    margin-top: calc(var(--section-gap) + var(--fs-display) + 14px + 16px);
+    margin-top: calc(var(--section-gap) + var(--fs-display) + 12px + 16px);
+  }
+  /* the intro text fades in just after the section title */
+  .prose > :global(h2.will-animate + .l-lead) {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  .prose > :global(h2.is-in + .l-lead) {
+    animation: lead-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 1.25s forwards;
+  }
+  @keyframes lead-in {
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
   }
   .prose > :global(h2 + .l-lead p) {
     max-width: none;
@@ -360,17 +369,6 @@ const base = import.meta.env.BASE_URL;
   .prose > :global(h2 + :not(.l-lead)) {
     margin-top: 0;
     padding-top: 90px;
-  }
-  /* Framer: the first section starts just 30px below the overview */
-  .prose > :global(.overview + h2),
-  .prose > :global(.overview + h2 + .l-lead) {
-    --first-gap: 30px;
-  }
-  .prose > :global(.overview + h2) {
-    margin-top: 30px;
-  }
-  .prose > :global(.overview + h2 + .l-lead) {
-    margin-top: calc(30px + var(--fs-display) + 14px + 16px);
   }
 
   /* subsection headings */
@@ -467,12 +465,16 @@ const base = import.meta.env.BASE_URL;
     }
     /* phone spacing (Framer): title → intro 12px, intro → subsection 40px,
        between subsections 56px, side-by-side blocks 40px apart */
+    /* after a section's intro: 80px before images/blocks, 40px before a
+       subheading */
     .prose > :global(h2 + .l-lead + *),
-    .prose > :global(h2 + :not(.l-lead)) {
-      padding-top: 40px;
-    }
+    .prose > :global(h2 + :not(.l-lead)),
     .prose > :global(h2 + .l-lead + .l-split),
     .prose > :global(h2 + .l-lead + .l-aside) {
+      padding-top: 80px;
+    }
+    .prose > :global(h2 + .l-lead + h3),
+    .prose > :global(h2 + .l-lead + h4) {
       padding-top: 40px;
     }
     .prose > :global(h3) {
