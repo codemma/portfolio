@@ -1,0 +1,151 @@
+---
+import Base from '../layouts/Base.astro';
+
+// GitHub Pages can't receive form submissions, so the form posts to a form
+// service. Create a free form at https://formspree.io (or similar) and paste
+// its endpoint here, e.g. 'https://formspree.io/f/abcdwxyz'.
+// While this is empty, the page shows an email button instead of the form.
+const FORM_ENDPOINT = '';
+
+const email = 'emma.tysk@gmail.com';
+const socials = [
+  { name: 'instagram', handle: '@emmatysken', href: 'https://instagram.com/emma-tysken' },
+  { name: 'Linkedin', handle: 'emma-tysk', href: 'https://www.linkedin.com/in/emma-tysk/' },
+];
+---
+
+<Base title="Contact – Emma Tysk" description="Get in touch with Emma Tysk.">
+  <div class="contact container">
+    <header class="contact-header">
+      <h1 class="serif-italic page-label">say hejhej!</h1>
+      <p class="contact-heading">let's collaborate! feel free to drop me a line about your project or follow me on social networks</p>
+    </header>
+
+    <div class="contact-body">
+      {
+        FORM_ENDPOINT ? (
+          <form class="form" action={FORM_ENDPOINT} method="POST">
+            <label>
+              <span class="mono">Name</span>
+              <input type="text" name="name" required autocomplete="name" />
+            </label>
+            <label>
+              <span class="mono">Email</span>
+              <input type="email" name="email" required autocomplete="email" />
+            </label>
+            <label>
+              <span class="mono">Message</span>
+              <textarea name="message" rows="6" required />
+            </label>
+            <button type="submit" class="button">Send message</button>
+          </form>
+        ) : (
+          <div class="form">
+            <a class="button" href={`mailto:${email}`}>
+              Email me →
+            </a>
+            <p class="mono">{email}</p>
+          </div>
+        )
+      }
+
+      <ul class="socials">
+        {
+          socials.map((s) => (
+            <li>
+              <a href={s.href} target="_blank" rel="noopener">
+                <span class="social-name">{s.name}</span>
+                <span class="mono">{s.handle}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .contact {
+    padding-block: 48px 96px;
+  }
+  .contact-header {
+    display: grid;
+    grid-template-columns: minmax(120px, 1fr) minmax(0, 3fr);
+    gap: 32px;
+    margin-bottom: 64px;
+  }
+  .page-label {
+    font-size: clamp(48px, 5.4vw, 77px);
+    font-weight: 400;
+    line-height: 1;
+  }
+  .contact-heading {
+    font-size: clamp(30px, 4vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -1px;
+  }
+  .contact-body {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+  }
+  .form {
+    display: grid;
+    gap: 20px;
+    max-width: 640px;
+  }
+  label {
+    display: grid;
+    gap: 6px;
+  }
+  input,
+  textarea {
+    font: inherit;
+    color: var(--blue);
+    background: transparent;
+    border: 1px solid var(--blue);
+    border-radius: var(--radius-tag);
+    padding: 12px 14px;
+  }
+  input:focus-visible,
+  textarea:focus-visible,
+  .button:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+  .button {
+    justify-self: start;
+    font: inherit;
+    background: var(--blue);
+    color: var(--bg);
+    border: 0;
+    border-radius: 999px;
+    padding: 12px 24px;
+    cursor: pointer;
+  }
+  .socials {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 20px;
+  }
+  .socials a {
+    display: grid;
+    gap: 2px;
+  }
+  .social-name {
+    font-size: 18px;
+  }
+  .socials a:hover .social-name {
+    text-decoration: underline;
+  }
+  @media (max-width: 760px) {
+    .contact-header,
+    .contact-body {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+</style>

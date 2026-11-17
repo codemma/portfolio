@@ -1,0 +1,190 @@
+---
+label: "centi"
+intro: "Redesigning Centi's equity management platform to simplify complex workflows and improve navigation for busy finance professionals."
+tags: ["Product design","UX-research","Fintech","SaaS"]
+---
+
+import Figure from '../../../components/work/Figure.astro';
+import Video from '../../../components/work/Video.astro';
+import Compare from '../../../components/work/Compare.astro';
+import Layout from '../../../components/work/Layout.astro';
+import Quote from '../../../components/work/Quote.astro';
+import Callout from '../../../components/work/Callout.astro';
+import Metrics from '../../../components/work/Metrics.astro';
+import Overview from '../../../components/work/Overview.astro';
+import img0 from './OdkCP0mGOWWqkCeeDUiS0Zx19E.png';
+import img1 from './x96AhI4VdAf84vyrK0Upbinano.png';
+import img2 from './gH3J4spvgXz6swRh2PjxabH8JE.png';
+import img3 from './9mosnwhBobWY788MuhbyapQI8w.png';
+import img4 from './BFwHi1GtgVcUXY5q09b1kROgdM.png';
+import img5 from './ZCqpsgvPXtMXdfhe4lf4bBrPUng.png';
+import img6 from './00vgI4nJWTMQnAnT38EDI9tML7Y.png';
+import img7 from './RLCwu0xAmzLholaZ2iReWPGI47c.png';
+import img8 from './R3HmWOXp0WnA16bzKc76rhlBkw.png';
+import img9 from './VeC1sjt4eZa05dbkab40TUPr1Q.png';
+import img10 from './80iRvgvfrtao5nGsfaJwXn0vo.png';
+import img11 from './58qTYus1ORceA9Fmt1boOlE5Z0w.png';
+
+<div class="hero-media">
+<Figure src={img0} alt="" />
+</div>
+
+<Overview meta={[{"label":"industry","value":"Fin-tech"},{"label":"role","value":"Product designer"},{"label":"timeline","value":"6 months"},{"label":"platforms","value":"Web app"}]}>
+
+### the project
+
+Centi is a platform that helps companies manage who owns what, when employees or investors are given shares in the company.
+
+The trigger for this project was that after two years of organic growth, the usage had not increased in the same pace. Most avoided the product entirely and instead emailed Centi's client services team for everyday tasks. That put a lot of pressure on the support team defeated the point of a self-serve tool.
+
+Part of the problem is just the user: busy finance professionals who are not keen on learning new software. But we also suspected the product wasn't helping.
+
+As the sole designer, I led workshops and user research with the team, restructured the information architecture, and redesigned Centi's main features to match how finance professionals actually worked.
+
+### impact
+
+Users started managing equity operations themselves instead of emailing support for everyday tasks. Logins went up, support tickets went down.
+
+The client support team benefited too. Requests that did come in got resolved faster, and new client onboarding sped up.
+
+</Overview>
+
+## product design
+
+<Layout kind="lead">
+
+Through workshops and user research, we identified that the original information architecture did not match how users actually worked. In addition new features needed to be added to improve self service and reduce reliance on Centi's support team.
+
+</Layout>
+
+### workflows
+
+Workflows define the steps taken when a user joining or leaving a program. This could, for example, be a user doing an identity check, choosing the amount to join with, then somebody approving them joining etc. Centi originally had a fixed workflows built into the product - one table for each program outlining the same process. But as the customer base grew, we realized one size doesn't fit all. Different firms have different approval processes, compliance requirements, and stakeholder sign-offs.
+
+<Layout kind="columns">
+<div>
+
+#### solution
+
+I designed a workflow builder from scratch, allowing users to customize each process themselves with all the steps involved - from initial offer through final documentation.
+
+</div>
+<div>
+
+#### impact
+
+Gave users complete control over their equity processes while maintaining compliance and oversight. Each firm can now configure workflows that match their specific operational needs and approval chains.
+
+</div>
+</Layout>
+
+### programs
+
+Programs are the foundation - they define securities, vesting schedules, and pool allocations that govern equity distribution. The original design bundled program setup with active transactions (joiners and leavers), forcing users to navigate into individual program pages to manage multiple ongoing processes.
+
+<Compare before={img1} after={img2} />
+
+<Layout kind="columns">
+<div>
+
+#### solution
+
+The Program page became purely about configuration - setting up securities, vesting schedules, and pools. All transactions (active and completed) moved to their own dedicated page. And the process that was previously fixed on the program page, was now customizable for users by building their own workflows.
+
+</div>
+<div>
+
+#### impact
+
+Users can now track and manage multiple offers and repurchases across different programs in one place from start to finish, rather than jumping between program pages. We also added highly requested features like program pool management and vesting schedule customization.
+
+</div>
+</Layout>
+
+### transactions
+
+The original transactions page only showed completed transactions - but the creation flow was scattered across different pages depending on transaction type. Users were confused about where to create transactions and where to find them once initiated.
+
+A critical pain point was that it was impossible to manage multiple program transactions in one view. Users performing the same actions across several programs had to jump back and forth between individual program pages - a time-consuming and frustrating workflow that made bulk operations nearly impossible.
+
+<Compare before={img3} after={img4} />
+
+<Layout kind="columns">
+<div>
+
+#### solution
+
+Users can now create any transaction type directly from this page, simply selecting which program or company it applies to. Both active and completed transactions live here, with the ability to view and manage transactions across multiple programs simultaneously.
+
+</div>
+<div>
+
+#### impact
+
+Complete visibility into equity activity in one place - ongoing and completed transactions tracked with clear status indicators across the entire portfolio. Users can now efficiently manage transactions across multiple programs without constant context-switching.
+
+</div>
+</Layout>
+
+<Figure src={img5} alt="" caption="Board mode: users can switch to board mode to get a better overview of the how many users are in which stage in a process." />
+
+## how I got there
+
+<Layout kind="lead">
+
+With no direct access to Centi's clients to perform usability studies I had to get creative. I built the research process around the people who actually talked to users every day - client services and tech. This collaborative approach surfaced pain points I wouldn't have caught on my own.
+
+</Layout>
+
+### what is working, what is not?
+
+The first workshop focused was on collecting information from the broader team on what was working and not, covering everything from usability to our tech support.
+
+<Figure src={img6} alt="" />
+
+#### findings
+
+The client support team raised two issues clearly. First, Centi only supported one fixed process for joining or leaving a program, when in reality many funds operated differently. Onboarding a new client meant building workarounds each times. Second, program pages lacked real configuration options. The team saw a program as fundamentally a settings page, defining the terms someone joins or leaves under, not the place to define the process itself, since that could be shared across multiple programs and companies.
+
+<Layout kind="split">
+<Figure src={img7} alt="" />
+<div>
+
+<Figure src={img8} alt="" />
+
+#### user personas &amp; journeys
+
+Next, I ran a 'get to know your user' exercise to identify core personas, understand their goals and workflows, and map their journeys through the app. We focused specifically on the most frequently performed tasks, which revealed where friction was highest and where small improvements would have the biggest impact.
+
+</div>
+</Layout>
+
+<Layout kind="split">
+<Figure src={img9} alt="" />
+<div>
+
+#### scattered actions
+
+Mapping those journeys surfaced a deeper structural issue. The navigation grouped things logically by object, companies, stakeholders, programs, transactions. But the actions tied to each object were scattered, and workarounds had built up around the gaps. Transactions could be created from a company or program page, but the Transactions page itself only showed completed ones, so there was no single place to track what was in progress. Repurchases had a similar problem: created and tracked on program pages, with no way to handle them in bulk across programs. A dedicated Repurchases tab patched that, but it also meant repurchases lived in their own corner of the product instead of behaving like any other transaction.
+
+</div>
+</Layout>
+
+<Layout kind="split">
+<Figure src={img10} alt="" />
+<div>
+
+#### mapping out the new information architecture
+
+To fix it, I used Object-Oriented UX to map how every object actually connected: which actions belonged to which object, and what deserved its own space versus what could stay nested. Repurchases became just another transaction type, created and tracked directly within Transactions instead of needing a special-case page. The result was a navigation built around how the pieces actually related to each other, not workarounds patched on top of a structure that didn't quite fit.
+
+</div>
+</Layout>
+
+#### design &amp; prioritization
+
+After presenting the navigation structure to stakeholders, we prioritized which flows to tackle first based on where the user needs and business impact overlapt the most. I mapped out the most complex pages and flows in more detail using FigJam, working through edge cases and decision points before moving into visual design.
+
+Three problems came out of this research. The joining and leaving process the support team flagged, too rigid, and tied to a single program when it needed to work across many. Program pages conflated configuration with process, when the team saw them as two separate things. And transactions themselves were scattered across pages with no way to manage them in bulk. Those became the three pieces I tackled next.
+
+<Figure src={img11} alt="" />

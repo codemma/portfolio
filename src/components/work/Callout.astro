@@ -1,0 +1,29 @@
+---
+// Highlighted box, e.g. "key finding".
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<aside class="callout">
+  <p class="serif-italic title">{title}</p>
+  <slot />
+</aside>
+
+<style>
+  .callout {
+    border: 1px solid var(--blue);
+    border-radius: var(--radius-tag);
+    padding: 20px 24px;
+    max-width: 600px;
+    margin-left: auto;
+  }
+  .title {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+  .callout :global(p:last-child) {
+    margin-bottom: 0;
+  }
+</style>

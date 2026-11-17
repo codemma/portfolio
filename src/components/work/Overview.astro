@@ -1,0 +1,67 @@
+---
+// "the project" text on the left, project facts on the right.
+interface Props {
+  meta: { label: string; value?: string; href?: string; linkText?: string }[];
+}
+const { meta } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const resolve = (href: string) => (href.startsWith('/') ? base + href.slice(1) : href);
+---
+
+<section class="overview" id="overview">
+  <div class="text"><slot /></div>
+  <dl class="meta">
+    {
+      meta.map((m) => (
+        <div>
+          <dt class="mono">{m.label}</dt>
+          {m.value && <dd>{m.value}</dd>}
+          {m.href && (
+            <dd>
+              <a class="mono link" href={resolve(m.href)} target={m.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
+                {m.linkText ?? 'Open'} ↗
+              </a>
+            </dd>
+          )}
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<style>
+  .overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 64px;
+    scroll-margin-top: 24px;
+  }
+  .text > :global(*:first-child) {
+    margin-top: 0;
+  }
+  .meta {
+    display: grid;
+    gap: 20px;
+    align-content: start;
+    margin: 0;
+  }
+  dt {
+    font-size: 14px;
+    opacity: 0.75;
+    margin-bottom: 4px;
+  }
+  dd {
+    margin: 0;
+    font-size: 14px;
+  }
+  .link {
+    font-size: 14px;
+    text-decoration: underline;
+  }
+  @media (max-width: 760px) {
+    .overview {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+</style>

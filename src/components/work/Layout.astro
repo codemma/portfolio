@@ -1,0 +1,78 @@
+---
+// Small layout helpers for case studies, chosen with `kind`:
+//  row      – media side by side
+//  split    – first child (media) on the left, the rest on the right
+//  columns  – equal text columns
+//  lead     – intro text that sits in the right-hand column
+//  gallery  – horizontally scrolling images
+interface Props {
+  kind: 'row' | 'split' | 'columns' | 'lead' | 'gallery';
+}
+const { kind } = Astro.props;
+---
+
+<div class={`l-${kind}`}><slot /></div>
+
+<style>
+  .l-row {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .l-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 48px;
+    align-items: start;
+  }
+  .l-split > :global(:first-child) {
+    grid-column: 1;
+    grid-row: 1 / span 20;
+  }
+  .l-split > :global(:not(:first-child)) {
+    grid-column: 2;
+  }
+  .l-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px;
+  }
+  .l-lead {
+    margin-left: auto;
+    max-width: 600px;
+  }
+  .l-gallery {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(80%, 800px);
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 12px;
+  }
+  .l-gallery > :global(*) {
+    scroll-snap-align: start;
+  }
+  .l-columns > :global(*),
+  .l-split > :global(*),
+  .l-lead > :global(*) {
+    margin-top: 0;
+  }
+
+  @media (max-width: 760px) {
+    .l-row,
+    .l-split {
+      grid-template-columns: 1fr;
+      grid-auto-flow: row;
+    }
+    .l-split > :global(*) {
+      grid-column: 1 !important;
+      grid-row: auto !important;
+    }
+    .l-lead {
+      max-width: none;
+    }
+  }
+</style>

@@ -1,6 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { projects } from '../data/projects';
+import portrait from '../assets/about/portrait.png';
 
 const base = import.meta.env.BASE_URL;
 const floatingTags = [
@@ -35,7 +37,7 @@ const floatingTags = [
     {
       projects.map((p, i) => (
         <a class="card" href={`${base}${p.slug}`}>
-          <div class="card-image" aria-hidden="true" />
+          <Image src={p.cover} alt="" class="card-image" widths={[320, 640]} sizes="320px" loading={i < 2 ? 'eager' : 'lazy'} />
           <div class="card-body">
             <h2 class="card-title">
               <span class="serif-italic num">{String(i + 1).padStart(2, '0')}</span>
@@ -51,6 +53,21 @@ const floatingTags = [
         </a>
       ))
     }
+  </section>
+
+  <section class="about-teaser container" aria-labelledby="about-teaser-title">
+    <div>
+      <h2 class="serif-italic teaser-label" id="about-teaser-title">about</h2>
+      <p class="teaser-heading">
+        My passion lies in the intersection of art and technology, creating visually captivating interfaces and elevating digital experiences.
+      </p>
+      <p class="teaser-text">
+        Design, for me, goes beyond solving problems. It's about improving user experiences, striking the perfect balance between aesthetics and
+        functionality that creates products which can form emotional connections with users.
+      </p>
+      <a class="mono teaser-link" href={`${base}about`}>learn more →</a>
+    </div>
+    <Image src={portrait} alt="Portrait of Emma Tysk" class="teaser-image" widths={[320, 640]} sizes="320px" />
   </section>
 </Base>
 
@@ -124,8 +141,8 @@ const floatingTags = [
   }
   .card {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-    gap: 24px;
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+    gap: 32px;
     border: 1px solid var(--blue);
     padding: 16px;
     transition: background-color 0.2s;
@@ -133,9 +150,50 @@ const floatingTags = [
   .card:hover {
     background: rgb(0 30 203 / 0.04);
   }
-  .card-image {
-    aspect-ratio: 4 / 3;
-    background: var(--white);
+  .card :global(.card-image) {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  /* About teaser */
+  .about-teaser {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 48px;
+    align-items: end;
+    padding-block: 96px;
+  }
+  .teaser-label {
+    font-size: 31px;
+    margin-bottom: 16px;
+  }
+  .teaser-heading {
+    font-size: clamp(24px, 2.6vw, 36px);
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+    max-width: 900px;
+    margin-bottom: 20px;
+  }
+  .teaser-text {
+    max-width: 620px;
+    margin-bottom: 20px;
+  }
+  .teaser-link:hover {
+    text-decoration: underline;
+  }
+  .about-teaser :global(.teaser-image) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+  @media (max-width: 760px) {
+    .about-teaser {
+      grid-template-columns: 1fr;
+    }
   }
   .card-body {
     display: flex;

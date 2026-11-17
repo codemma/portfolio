@@ -1,0 +1,93 @@
+---
+import type { Job } from '../data/about';
+
+interface Props {
+  job: Job;
+}
+const { job } = Astro.props;
+---
+
+<article class="job">
+  <div class="job-main">
+    <h3 class="job-role">{job.role}</h3>
+    <p class="job-company">{job.company}</p>
+    <ul class="job-tags">{job.tags.map((t) => <li class="tag">{t}</li>)}</ul>
+  </div>
+  <div class="job-side mono">
+    <span>{job.from} – {job.to}</span>
+    <span>{job.location}</span>
+  </div>
+  <div class="job-text">
+    <p>{job.summary}</p>
+    {
+      job.details && (
+        <details>
+          <summary class="mono">Show more</summary>
+          <ul>
+            {job.details.map((d) => <li>{d}</li>)}
+          </ul>
+        </details>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .job {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.6fr) minmax(0, 1.6fr);
+    gap: 24px;
+    padding-block: 24px;
+    border-top: 1px solid var(--blue);
+  }
+  .job-role {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.4px;
+  }
+  .job-company {
+    margin-bottom: 12px;
+  }
+  .job-tags {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .job-side {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+  }
+  details {
+    margin-top: 12px;
+  }
+  summary {
+    cursor: pointer;
+    font-size: 14px;
+    list-style: none;
+    text-decoration: underline;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  details[open] summary {
+    margin-bottom: 8px;
+  }
+  details[open] summary::after {
+    content: ' (less)';
+  }
+  details ul {
+    padding-left: 1.1em;
+    display: grid;
+    gap: 6px;
+  }
+  @media (max-width: 760px) {
+    .job {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+interface Props {
+  cite?: string;
+}
+const { cite } = Astro.props;
+---
+
+<figure class="quote">
+  <blockquote class="serif-italic"><slot /></blockquote>
+  {cite && <figcaption class="mono">{cite}</figcaption>}
+</figure>
+
+<style>
+  .quote {
+    margin: 0;
+  }
+  blockquote {
+    font-size: clamp(22px, 2.4vw, 32px);
+    line-height: 1.2;
+  }
+  blockquote :global(p) {
+    margin: 0;
+  }
+  figcaption {
+    margin-top: 12px;
+    font-size: 14px;
+  }
+</style>

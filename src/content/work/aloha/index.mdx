@@ -1,0 +1,247 @@
+---
+label: "elk audio"
+intro: "A web-based interface designed to enable musicians to expand their network and play together online."
+tags: ["User research","UI design","Web app"]
+---
+
+import Figure from '../../../components/work/Figure.astro';
+import Video from '../../../components/work/Video.astro';
+import Compare from '../../../components/work/Compare.astro';
+import Layout from '../../../components/work/Layout.astro';
+import Quote from '../../../components/work/Quote.astro';
+import Callout from '../../../components/work/Callout.astro';
+import Metrics from '../../../components/work/Metrics.astro';
+import Overview from '../../../components/work/Overview.astro';
+import img0 from './nwwarrdOaLcqTfly1Uuk8seyqds.png';
+import img1 from './pVS1aUza3d3TqMp5FNsgA2yMSLo.png';
+import img2 from './Ab9Y77DfoinIl65HAfuCLpXFs.png';
+import img3 from './ieKSVboL2ocbCNipZJJscuZqex0.png';
+import img4 from './8mBDylE9MTbnJCXzFC7K3VQ.png';
+import img5 from './HO6s941zNFjehJYMDa5GLWebRE.png';
+import img6 from './YQThbZDkgWUwIWV6vAlA6mgVcM.png';
+import img7 from './6dbJovbZnTvMmoGJwZNREGPYKSE.png';
+import img8 from './H1FwBxX0wQATCvJsVuqglYJP8KA.png';
+import img9 from './7estNHhdcUXuLd56JjcStXlvPAc.png';
+import img10 from './QRHmj0qAppZ5ycqvJ8jsgUlQADg.png';
+import img11 from './q1jAchkhSZqYdfiYgPXFvDXZHcs.png';
+import img12 from './YoJLgieNo8hWZELfUnHxRCfTapc.png';
+import img13 from './m9Ron7ALIe8fbtQFnnMufDRI6Y8.png';
+import img14 from './7yupmnOWXin9vc0p6i6Ls0fCcmU.png';
+import img15 from './1bvDQ0mbvJgqC5SNW5amRCyM3tQ.png';
+import img16 from './SMOjuUZyLAfRxxmPbuzyqzjoaCI.png';
+import img17 from './2xakX7oVd6TTkGwVriurv2lk.png';
+import img18 from './xIqL5FgoIgJMjnVk67GeThP5bC0.png';
+
+<div class="hero-media">
+<Figure src={img0} alt="Product home page" />
+</div>
+
+<Overview meta={[{"label":"industry","value":"Music tech"},{"label":"role","value":"Product designer (UX, UI, research)"},{"label":"platforms","value":"Web ap"},{"label":"case study","href":"https://uu.diva-portal.org/smash/get/diva2:1571095/FULLTEXT01.pdf","linkText":"Read case study","value":"Full research and design documentation."}]}>
+
+### the project
+
+Aloha is a hardware and web application from Elk Audio that lets musicians play together in real time over the internet with ultra-low latency. The technical challenge was solved, but the social one wasn't: there was no good way for musicians to find each other in the first place.
+
+This Master's thesis (in collaboration with Elk Audio) designed the next version of Aloha's web app, focused on social discovery. The goal: turn a tool for people who already know each other into a platform for finding new musical collaborations.
+
+#### my contributions
+
+User interviews with musicians on how they connect and<br />
+collaborate online
+
+Lead on design and prototyping, from concepts to high-fidelity prototype
+
+Research into recommender systems, which shaped how we designed discovery and recommendations across the platform
+
+#### challenges &amp; key learnings
+
+Designing a social platform for a niche audience meant balancing broad social conventions with the specific needs of musical collaboration. The hardest part was defining what makes a good musical match (genre, skill, instrument, style) and translating those nuanced human factors into design patterns like recommendations and profile structures.
+
+</Overview>
+
+## product design
+
+<Layout kind="lead">
+
+With personas and user stories in place, we mapped out the pages and what content each one needed, then aligned with Elk Audio early on the product structure. From there, straight into high-fidelity design.
+
+The result was a fully realised web application prototype with a consistent visual language throughout.
+
+</Layout>
+
+### navigation and key pages
+
+The navigation framework had to do two things at once: help musicians find new people (Discover, Sessions, Groups &amp; Bands) and keep the ones they already play with close. The two-sidebar layout solved both. The left for finding, the right for staying connected.
+
+<Layout kind="split">
+<Figure src={img1} alt="" />
+<div>
+
+<Figure src={img2} alt="" />
+
+#### navigational elements
+
+The app is built around two sidebars. The left gives users access to the five main pages (Discover, Groups &amp; Bands, Musicians, Sessions, Profile). The right keeps contacts, messages, and notifications always visible, so musicians can start a session with existing contacts from any page. The research showed they wanted frictionless access to the people they already play with, not just tools for finding new ones.
+
+</div>
+</Layout>
+
+### navigation and key pages
+
+The navigation framework had to do two things at once: help musicians find new people (Discover, Sessions, Groups &amp; Bands) and keep the ones they already play with close. The two-sidebar layout solved both. The left for finding, the right for staying connected.
+
+<Figure src={img3} alt="" />
+
+#### landing page
+
+Since the core challenge was helping musicians find new connections, Discover became the first page users see on login. Not a feed of existing contacts, but recommended musicians, groups, bands, and sessions tailored to their profile.
+
+<Figure src={img4} alt="" />
+
+#### user profile
+
+The profile is the musical identity of each user. Genre, influences, skill level, music clips, bio: every element came from what musicians told us were the deciding factors when considering whether to connect with someone new.
+
+One specific choice: the contact count is intentionally subtle. Aloha shouldn't have the social hierarchy that follower numbers create on other platforms. What matters here is the quality of musical relationships, not the size of your network.
+
+<Layout kind="split">
+<Figure src={img5} alt="" />
+<div>
+
+#### sessions
+
+Where musicians discover, schedule, and join real-time collaborations. Filters by tags, distance, date, and status. Distance matters technically, not just preferentially. Aloha's low-latency tech works best between musicians in the same city or country.
+
+</div>
+</Layout>
+
+<Layout kind="split">
+<Figure src={img6} alt="" />
+<div>
+
+#### groups &amp; bands
+
+Where musicians create, discover, and manage their musical constellations. The design distinguishes groups (casual, public, open to join) from bands (private, intentional). The distinction came from interviews: musicians described very different types of musical relationships, from loose jam collectives to committed creative partnerships.
+
+</div>
+</Layout>
+
+### components
+
+Three components that did the most design work across the platform. Each one came directly from a research finding and shaped how users actually use Aloha.
+
+<Layout kind="split">
+<Figure src={img7} alt="" />
+<div>
+
+#### tags
+
+Tags describe everything from genre and instrument to skill and goals. Their most important job is showing compatibility: shared tags are visually highlighted, making musical match instantly readable at a glance. Genre tags get a # because genre was the single most cited factor in deciding whether to connect.
+
+</div>
+</Layout>
+
+<Layout kind="split">
+<Figure src={img8} alt="" />
+<div>
+
+#### recommendation cards
+
+The heart of the discovery experience. Each card gives users a quick, personalised introduction to a potential contact, group, band, or session, and crucially, includes why it's being recommended. The "why" makes the system feel transparent rather than algorithmic. Card design varies by type so a musician, group, and session are distinguishable at a glance.
+
+Recommendations don't just live on Discover. They appear across Groups &amp; Bands, Musicians, and Sessions too, acting as a constant nudge to connect. The decision was deliberate: discovery shouldn't feel like a destination, it should feel ambient.
+
+</div>
+</Layout>
+
+<Layout kind="split">
+<Figure src={img9} alt="" />
+<div>
+
+<Figure src={img10} alt="" />
+
+#### ad cards
+
+The ad feature came directly from interviews: musicians wanted to post and find specific collaboration opportunities, like finding a guitarist for a song or a band looking for a new member. Rather than building a separate ads page, ads surface on the Discover page and through notifications, shown only to users whose profile matches what the poster is looking for.
+
+One small detail in the ad flow: when reviewing applicants, the creator can send a standardised rejection message rather than ghosting. The wording came from interviews. Half of participants wanted feedback when rejected; the others wanted nothing. A short standard message lands in the middle, polite without forcing the creator into a personal note.
+
+</div>
+</Layout>
+
+### onboarding flow
+
+Onboarding wasn't just a welcome flow. It was the foundation for everything social on the platform. To give users relevant recommendations and help them find musical matches, Aloha needed to know who they were as musicians first.
+
+One choice we made deliberately: keep the steps short and visual. Musicians are notoriously impatient with forms, and a 7-step onboarding could easily feel like a wall. Breaking it into small, image-heavy steps with one decision at a time kept the experience moving.
+
+<Layout kind="gallery">
+<Figure src={img11} alt="" />
+<Figure src={img12} alt="" />
+<Figure src={img13} alt="" />
+<Figure src={img14} alt="" />
+<Figure src={img15} alt="" />
+</Layout>
+
+## user research
+
+<Layout kind="lead">
+
+Before any of the design above happened, the first months of the project were spent understanding the problem from three sides: existing theory and literature, the competitive market, and the musicians themselves. Everything was synthesised into personas and user stories that guided every design decision that followed.
+
+</Layout>
+
+<Layout kind="split">
+<Figure src={img16} alt="" />
+<div>
+
+#### user interviews
+
+We interviewed ten musicians, ages 23 to 63, across instruments and genres, from professional to hobbyist. Some had used Aloha before, others were completely new to it. The mix mattered because the goal was to understand both how musicians connect online today and what they wished was possible.
+
+Each interview was semi-structured and ran 45 to 60 minutes. We asked about how they find people to play with, what makes someone a good musical match, how they handle reaching out to strangers, and what would make them try a platform like Aloha.
+
+</div>
+</Layout>
+
+<Layout kind="split">
+<Figure src={img17} alt="" />
+<div>
+
+#### thematic analysis
+
+Ten interviews is a lot of raw material. We worked through the transcripts using thematic analysis: tagging, clustering, and re-tagging until patterns held up across multiple participants.
+
+Three themes survived: building relationships, playing together, and determining musical compatibility. The MVP scope ended up focusing on two of them, building relationships and musical compatibility, since Aloha's existing session room already handled the playing-together piece.
+
+</div>
+</Layout>
+
+### personas
+
+The thematic analysis surfaced four distinct types of musicians using Aloha. Together with Elk, we scoped the MVP around three: the Shy Beginner, the Outgoing Enthusiast, and the Goal-Oriented Professional. These represented the substantial part of Aloha's user base and the clearest path to a working product.
+
+The remaining persona (the Private Rock Star) were documented as future opportunities for when Aloha expanded beyond its core audience.
+
+<Figure src={img18} alt="" />
+
+### from user stories to features
+
+User stories turned each persona's needs into specific design requirements, and several of them led directly to features in section 01.
+
+The two below shaped the ad cards. More than half of interview participants independently described wanting to post specific collaboration opportunities, and one put it concretely as needing "a good keyboard player for this song." The user story shaped the feature; the participant quote shaped the placement.
+
+Rather than building a separate ads page, we surfaced ads directly on Discover and through notifications, shown only to users whose profile matched what the poster was looking for.
+
+<Layout kind="row">
+<Quote cite="User story">“As a musician, I want to be able to post an ad with information about what type of instrument I am missing for my project, to find musicians who can contribute”</Quote>
+<Quote cite="Participant quote">“If I am collaborating with someone and I notice I need a good keyboard player for this, I would like to post an ad saying "we are looking for this specific person.”</Quote>
+</Layout>
+
+### recommender systems
+
+Beyond the user research, I led the theoretical research into recommender systems for the project. Not the algorithms themselves, but how recommendations get presented in interfaces. The work surfaced four design dimensions that shape whether users act on a recommendation: how items are organised, what information they contain, whether the recommendation is explained, and where in the product they appear.
+
+All four shaped the recommendation cards in section 01. The category structure (musicians, groups, sessions) rather than a single ranked list. The shared-tag visual hierarchy showing compatibility at a glance. The "why" line on every card. And the placement on Discover, the first page users see on login, where research said recommendations land hardest.
+
+Research into persuasive design (Fogg's behaviour model on motivation, ability, and triggers) ran in parallel, shaping decisions like lowering the threshold to contact a stranger and designing for the fear of rejection that came up repeatedly in interviews.

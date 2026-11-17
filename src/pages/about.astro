@@ -1,0 +1,169 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Job from '../components/Job.astro';
+import portrait from '../assets/about/portrait.png';
+import { intro, current, previous, stack, expertise } from '../data/about';
+---
+
+<Base title="About Emma Tysk" description="Senior product designer in Stockholm.">
+  <div class="about container">
+    <header class="about-header">
+      <h1 class="serif-italic page-label">about</h1>
+      <div>
+        <p class="about-heading">{intro.heading}</p>
+        <p class="mono">{intro.aside}</p>
+      </div>
+    </header>
+
+    <section class="bio">
+      <Image src={portrait} alt="Portrait of Emma Tysk" class="portrait" widths={[400, 800, 1200]} sizes="(max-width: 760px) 100vw, 600px" />
+      <div class="bio-text">
+        <h2 class="serif-italic greeting">{intro.greeting}</h2>
+        {intro.paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="mono block-label">current position</h2>
+      <Job job={current} />
+    </section>
+
+    <section class="block">
+      <h2 class="mono block-label">previous experience</h2>
+      {previous.map((job) => <Job job={job} />)}
+    </section>
+
+    <section class="block">
+      <h2 class="mono block-label">stack</h2>
+      <ul class="stack">
+        {
+          stack.map((s) => (
+            <li>
+              <Image src={s.icon} alt="" width={51} height={51} class="stack-icon" />
+              <div>
+                <p class="stack-name">{s.name}</p>
+                <p class="mono">{s.use}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2 class="mono block-label">expertise</h2>
+      <div class="expertise">
+        {
+          expertise.map((e) => (
+            <div>
+              <h3 class="mono">{e.area}</h3>
+              <ul>
+                {e.skills.map((s) => (
+                  <li>{s}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .about {
+    padding-block: 48px;
+  }
+  .about-header {
+    display: grid;
+    grid-template-columns: minmax(120px, 1fr) minmax(0, 5fr);
+    gap: 32px;
+    margin-bottom: 64px;
+  }
+  .page-label {
+    font-size: clamp(48px, 5.4vw, 77px);
+    font-weight: 400;
+    line-height: 1;
+  }
+  .about-heading {
+    font-size: clamp(36px, 4.4vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+  .bio {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+    margin-bottom: 96px;
+  }
+  .bio :global(.portrait) {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+  .bio-text {
+    display: grid;
+    gap: 16px;
+    max-width: 560px;
+  }
+  .greeting {
+    font-size: 24px;
+    font-weight: 400;
+  }
+  .block {
+    margin-bottom: 80px;
+  }
+  .block-label {
+    font-size: 14px;
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+  .stack {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+  }
+  .stack li {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .stack :global(.stack-icon) {
+    width: 51px;
+    height: 51px;
+    border-radius: 12px;
+  }
+  .stack-name {
+    font-size: 18px;
+  }
+  .expertise {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 32px;
+  }
+  .expertise h3 {
+    font-size: 14px;
+    font-weight: 300;
+    margin-bottom: 12px;
+  }
+  .expertise ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+    font-size: 18px;
+  }
+  @media (max-width: 760px) {
+    .about-header,
+    .bio {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+</style>

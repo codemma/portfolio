@@ -1,0 +1,147 @@
+---
+label: "adidas"
+intro: "An unmoderated user research study testing how different product card layouts and visual content affect premium product visibility on Adidas' e-commerce platform."
+tags: ["Ux research","Unmoderated testing","Ecommerce","UI design"]
+---
+
+import Figure from '../../../components/work/Figure.astro';
+import Video from '../../../components/work/Video.astro';
+import Compare from '../../../components/work/Compare.astro';
+import Layout from '../../../components/work/Layout.astro';
+import Quote from '../../../components/work/Quote.astro';
+import Callout from '../../../components/work/Callout.astro';
+import Metrics from '../../../components/work/Metrics.astro';
+import Overview from '../../../components/work/Overview.astro';
+import img0 from './jtuomPiJKLBwEzqY18txyZ8SQM.png';
+import img1 from './seTg2cm2Dv0AOvgJP5hbATm1uJ4.png';
+import img2 from './0YChld4XZ7Otlc3vjfVNYOeSnw.png';
+import img3 from './VPAwcgr9nOX1i9NTdHUypH7CA.png';
+
+<div class="hero-media">
+<Video src="work/adidas-pdp/1a9cHEODvn7NWA1Y3eZaYFKrqc.mp4" />
+</div>
+
+<Overview meta={[{"label":"industry","value":"E-commerce"},{"label":"role","value":"UX research and UI design"},{"label":"platforms","value":"Web app"},{"label":"report","href":"/work/adidas-pdp/HKImGdVsuHVr5e7aYh7Zz4Jsdk.pdf","value":"Full test report with conclusions and recommendations."}]}>
+
+### the project
+
+Adidas wanted to increase visibility of premium products to drive higher average selling price. Previous A/B tests had shown that more visible products convert better using a feature product card that took up a whole row. The challenge was highlighting expensive products without disrupting the browsing experience or creating banner blindness.
+
+Adidas had also just started producing 3D imagery of footwear and wanted early insight into how users responded to it.
+
+I led an unmoderated research project with 21 participants, testing visual approaches and content types for featured product cards.
+
+### impact
+
+Based on the research findings a lower feature card frequency was tested and saw a lift in interaction with premium products and conversion. Adidas also introduced video and 3D imagery in the feature product card.
+
+</Overview>
+
+## feature card
+
+<Layout kind="lead">
+
+Before the test, I was asked to design two alternative product cards to compare against the current featured card that Adidas had already A/B tested successfully.
+
+The hypothesis: some marketing shots are too vague and get skipped while scrolling. The two new variants gave users more context.
+
+</Layout>
+
+<Figure src={img0} alt="" />
+
+### exploration
+
+Two early directions. One added a secondary image alongside the hero, combining inspiration (lifestyle shot) and confirmation (retail shot) in a single card. I worked with the tech team to confirm what level of image control we had. The other used a 50/50 split layout to test whether equal visual weight improved product identification.
+
+## user research
+
+<Layout kind="lead">
+
+Once the card variants were ready, I designed two unmoderated tests with 21 participants. Test 1 looked at how different card layouts affected visibility and banner blindness. Test 2 looked at which visual content types (hero imagery, 3D models, video) gave users the most value.
+
+</Layout>
+
+<Figure src={img1} alt="" />
+
+### [test 1] banner blindess
+
+Three variants tested how layout affects product visibility and banner blindness.
+
+A. Adidas' current featured card. Baseline.<br />
+B. A secondary image alongside the hero, on the hypothesis that more context would reduce banner blindness.<br />
+C. A layout variant of B, testing whether users preferred one over the other.
+
+Research questions across all three:
+
+- First impressions of how products are presented
+- Whether focused or zoomed-out marketing visuals identify the product better
+- Whether a secondary image helps or distracts
+- How users describe the overall sentiment of each variant
+
+### what we found
+
+- Variant A was the preferred layout. Hero visuals were described as inviting, inspiring, and premium, and reduced scrolling fatigue. The caveat: unfocused marketing shots hurt product identification.
+- Variant B helped users decide, but at a cost. The secondary image made products easier to identify and reduced cognitive load, especially for undecided users. It also added clutter and took focus from the main visual.
+- Variant C didn't work. Users couldn't distinguish the cards from each other.
+
+<Callout title="key finding">
+
+The most important finding wasn't about layout. Across all three variants, the strongest signal was about frequency: featured cards appearing too often reduced visibility of the regular products between them. The page needed less of the feature card, not more.
+
+</Callout>
+
+<Layout kind="row">
+<Quote cite="Quote from user (Variant A)">“I didn't feel like I was scrolling on amazon where there is product after product”</Quote>
+<Quote cite="Quote from user (Variant B)">“I do think it adds value as you can see it on and off the person, but I would prefer one or the other. Or the option to scroll left and right.”</Quote>
+</Layout>
+
+### [test 2] - preferred visuals
+
+With Test 1 confirming that layout alone wouldn't solve the visibility problem, Test 2 turned to content. Which visual types (hero imagery, 3D models, marketing video, 360° rotation) added the most value inside the featured card? The hypothesis: the right visuals could lift premium product visibility without overwhelming users.
+
+<Layout kind="row">
+<Video src="work/adidas-pdp/CS6aJrSLZeMzXNIO1thYSazvrc.mp4" />
+<Figure src={img2} alt="" />
+</Layout>
+
+<Video src="work/adidas-pdp/wJOFf8wA4Fhn7dajGjQNHpxZmNc.mp4" />
+
+<Video src="work/adidas-pdp/OTrtU0m2lVGb1TI6TREsK8l9dzQ.mp4" />
+
+### test setup
+
+Two test groups: footwear and apparel. Each saw the current PLP first, then one with the new visuals.
+
+Research questions:
+
+- How does mixing visuals affect the browsing experience?
+- How does it affect product comparison and visibility?
+- At what stage of the shopping journey would users want to see these, and how often?
+
+<Figure src={img3} alt="" />
+
+### what we found
+
+Both visual variants were positive overall. Users described them as more inspiring, engaging, and "on brand." Video especially increased engagement and stopped users from scrolling past.
+
+Sportswear benefits from being shown in motion. Users responded strongly to seeing products in use, particularly footwear. Showing a hiking shoe on terrain or a sneaker mid-step told them more than a static photo ever could.
+
+3D footwear visuals mostly underperformed. Static 3D images and 3D video didn't add value over standard imagery. The one exception: the 360 rotating video, which let users see angles and feature detail.
+
+<Callout title="key finding">
+
+The most consistent finding: visuals need a purpose. Users actively rejected visuals that felt decorative. Context, more angles, or feature knowledge was the price of admission. Without it, video became noise.
+
+</Callout>
+
+### recommendations and outcome
+
+I presented findings to the team with four recommendations: create visual guidelines for feature card content (focused, in-situ, with contextual backgrounds), test lower frequency to prevent banner blindness, test a swipe interaction to show multiple visuals without clutter, and explore video on PLP.
+
+Adidas later A/B tested a lower featured card frequency and saw a positive lift in conversion. They also ran user tests with video on PLP in the app and introduced 3D-generated imagery on product cards based on this work.
+
+<Callout title="key outcome">
+
+Adidas later A/B tested a lower featured card frequency and saw a positive lift in conversion.
+
+</Callout>

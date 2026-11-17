@@ -1,0 +1,73 @@
+---
+// Big numbers that count up when scrolled into view.
+interface Props {
+  items: { value: number; prefix?: string; suffix?: string; label: string }[];
+  note?: string;
+}
+const { items, note } = Astro.props;
+---
+
+<div class="metrics-wrap">
+  <dl class="metrics">
+    {
+      items.map((m) => (
+        <div>
+          <dt class="mono">{m.label}</dt>
+          <dd>
+            {m.prefix}
+            <span class="count" data-to={m.value}>
+              {m.value}
+            </span>
+            {m.suffix}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+  {note && <p class="mono note">{note}</p>}
+</div>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      io.unobserve(e.target);
+      const el = e.target as HTMLElement;
+      const to = Number(el.dataset.to);
+      if (reduce) continue;
+      const start = performance.now();
+      const tick = (t: number) => {
+        const p = Math.min(1, (t - start) / 1200);
+        el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  });
+  document.querySelectorAll('.count').forEach((el) => io.observe(el));
+</script>
+
+<style>
+  .metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin: 0;
+  }
+  dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1;
+    order: -1;
+  }
+  .metrics > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .note {
+    margin-top: 12px;
+  }
+</style>
