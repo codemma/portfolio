@@ -77,4 +77,12 @@ const { items, note } = Astro.props;
   .note {
     margin-top: 10px;
   }
+  /* phone (Framer): numbers stacked */
+  @media (max-width: 809px) {
+    .metrics {
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+  }
 </style>

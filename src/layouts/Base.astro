@@ -41,6 +41,16 @@ const socials = [
       )
     }
 
+    <div class="layout-grid" aria-hidden="true" data-layout-grid>
+      <div class="wrap">
+        <div class="grid">
+          {Array.from({ length: 12 }, () => (
+            <span />
+          ))}
+        </div>
+      </div>
+    </div>
+
     <header class="site-header container">
       <a href={base}>home</a>
       <a href={`${base}about`} class="serif-italic">about</a>
@@ -51,7 +61,7 @@ const socials = [
     </main>
 
     <footer class="site-footer">
-      <div class="wrap footer-row">
+      <div class="wrap grid footer-row">
         <span class="footer-name">emma tysk</span>
         <nav class="footer-center mono" aria-label="Contact">
           <a class="flower-link" href="mailto:emma.tysk@gmail.com">
@@ -73,6 +83,18 @@ const socials = [
         </ul>
       </div>
     </footer>
+    <script>
+      // Press "g" to show/hide the 12-column layout grid (or add ?grid to the URL).
+      const overlay = document.querySelector('[data-layout-grid]');
+      if (overlay) {
+        if (new URLSearchParams(location.search).has('grid')) overlay.classList.add('is-on');
+        addEventListener('keydown', (e) => {
+          const t = e.target as HTMLElement;
+          if (e.key !== 'g' || e.metaKey || e.ctrlKey || e.altKey || t.closest('input, textarea, [contenteditable]')) return;
+          overlay.classList.toggle('is-on');
+        });
+      }
+    </script>
   </body>
 </html>
 
@@ -96,17 +118,19 @@ const socials = [
     border-top: 1px solid var(--blue-50);
     margin-top: var(--section-gap);
   }
+  /* name in columns 1-4, email/contact in 5-8, icons in 9-12 */
   .footer-row {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
     align-items: center;
     min-height: 100px;
     padding-block: 4px;
   }
   .footer-name {
+    grid-column: 1 / 5;
     font-size: var(--fs-lg);
   }
   .footer-center {
+    grid-column: 5 / 9;
+    justify-self: center;
     display: flex;
     align-items: center;
     gap: 36px;
@@ -131,6 +155,7 @@ const socials = [
     transform: rotate(45deg);
   }
   .footer-socials {
+    grid-column: 9 / -1;
     list-style: none;
     padding: 0;
     display: flex;
@@ -145,12 +170,26 @@ const socials = [
     transform: translateY(-2px);
   }
 
-  @media (max-width: 640px) {
+  /* Phone (Framer): centred column without the name — flower with "email",
+     then "contact", then the icons */
+  @media (max-width: 809px) {
+    .footer-row > * {
+      grid-column: 1 / -1;
+    }
     .footer-row {
-      grid-template-columns: 1fr;
       justify-items: center;
-      gap: 8px;
-      padding-block: 24px;
+      row-gap: 24px;
+      padding-block: 40px 56px;
+    }
+    .footer-name {
+      display: none;
+    }
+    .footer-center {
+      flex-direction: column;
+      gap: 24px;
+    }
+    .footer-socials {
+      justify-content: center;
     }
   }
 </style>

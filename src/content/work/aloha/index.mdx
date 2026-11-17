@@ -33,11 +33,11 @@ import img16 from './SMOjuUZyLAfRxxmPbuzyqzjoaCI.png';
 import img17 from './2xakX7oVd6TTkGwVriurv2lk.png';
 import img18 from './xIqL5FgoIgJMjnVk67GeThP5bC0.png';
 
-<div class="hero-media">
-<Figure src={img0} alt="Product home page" />
+<div class="hero-media" data-frame="none" style="--hero-radius: 20px">
+<Figure src={img0} alt="Product home page" ratio={1.7419} fit="cover" />
 </div>
 
-<Overview meta={[{"label":"industry","value":"Music tech"},{"label":"role","value":"Product designer (UX, UI, research)"},{"label":"platforms","value":"Web ap"},{"label":"case study","href":"https://uu.diva-portal.org/smash/get/diva2:1571095/FULLTEXT01.pdf","linkText":"Read case study","value":"Full research and design documentation."}]}>
+<Overview meta={[{"label":"industry","value":"Music tech"},{"label":"role","value":"Product designer (UX, UI, research)"},{"label":"platforms","value":"Web ap"},{"label":"case study","href":"https://uu.diva-portal.org/smash/get/diva2:1571095/FULLTEXT01.pdf","linkText":"Read case study","linkFirst":true,"value":"Full research and design documentation."}]}>
 
 ### the project
 
@@ -74,11 +74,11 @@ The result was a fully realised web application prototype with a consistent visu
 
 The navigation framework had to do two things at once: help musicians find new people (Discover, Sessions, Groups &amp; Bands) and keep the ones they already play with close. The two-sidebar layout solved both. The left for finding, the right for staying connected.
 
-<Layout kind="split">
-<Figure src={img1} alt="" />
+<Layout kind="split" left={589} right={589} gap={24}>
+<Figure src={img1} alt="" ratio={0.7503} fit="cover" />
 <div>
 
-<Figure src={img2} alt="" />
+<Figure src={img2} alt="" ratio={1.4987} fit="cover" />
 
 #### navigational elements
 
@@ -91,13 +91,13 @@ The app is built around two sidebars. The left gives users access to the five ma
 
 The navigation framework had to do two things at once: help musicians find new people (Discover, Sessions, Groups &amp; Bands) and keep the ones they already play with close. The two-sidebar layout solved both. The left for finding, the right for staying connected.
 
-<Figure src={img3} alt="" />
+<Figure src={img3} alt="" ratio={1.4552} fit="contain" />
 
 #### landing page
 
 Since the core challenge was helping musicians find new connections, Discover became the first page users see on login. Not a feed of existing contacts, but recommended musicians, groups, bands, and sessions tailored to their profile.
 
-<Figure src={img4} alt="" />
+<Figure src={img4} alt="" ratio={1.4552} fit="contain" />
 
 #### user profile
 
@@ -105,8 +105,8 @@ The profile is the musical identity of each user. Genre, influences, skill level
 
 One specific choice: the contact count is intentionally subtle. Aloha shouldn't have the social hierarchy that follower numbers create on other platforms. What matters here is the quality of musical relationships, not the size of your network.
 
-<Layout kind="split">
-<Figure src={img5} alt="" />
+<Layout kind="split" left={704} right={470} gap={28} tight>
+<Figure src={img5} alt="" ratio={1.4545} fit="cover" />
 <div>
 
 #### sessions
@@ -116,8 +116,8 @@ Where musicians discover, schedule, and join real-time collaborations. Filters b
 </div>
 </Layout>
 
-<Layout kind="split">
-<Figure src={img6} alt="" />
+<Layout kind="split" left={704} right={470} gap={28}>
+<Figure src={img6} alt="" ratio={1.4545} fit="cover" />
 <div>
 
 #### groups &amp; bands
@@ -131,8 +131,8 @@ Where musicians create, discover, and manage their musical constellations. The d
 
 Three components that did the most design work across the platform. Each one came directly from a research finding and shaped how users actually use Aloha.
 
-<Layout kind="split">
-<Figure src={img7} alt="" />
+<Layout kind="split" left={704} right={470} gap={28}>
+<Figure src={img7} alt="" ratio={3.0085} fit="cover" />
 <div>
 
 #### tags
@@ -142,8 +142,8 @@ Tags describe everything from genre and instrument to skill and goals. Their mos
 </div>
 </Layout>
 
-<Layout kind="split">
-<Figure src={img8} alt="" />
+<Layout kind="split" left={704} right={470} gap={28}>
+<Figure src={img8} alt="" ratio={2.6269} fit="cover" />
 <div>
 
 #### recommendation cards
@@ -155,11 +155,11 @@ Recommendations don't just live on Discover. They appear across Groups &amp; Ban
 </div>
 </Layout>
 
-<Layout kind="split">
-<Figure src={img9} alt="" />
+<Layout kind="split" left={589} right={589} gap={24}>
+<Figure src={img9} alt="" ratio={1.0000} fit="cover" />
 <div>
 
-<Figure src={img10} alt="" />
+<Figure src={img10} alt="" ratio={1.4987} fit="cover" />
 
 #### ad cards
 
@@ -177,11 +177,11 @@ Onboarding wasn't just a welcome flow. It was the foundation for everything soci
 One choice we made deliberately: keep the steps short and visual. Musicians are notoriously impatient with forms, and a 7-step onboarding could easily feel like a wall. Breaking it into small, image-heavy steps with one decision at a time kept the experience moving.
 
 <Layout kind="gallery">
-<Figure src={img11} alt="" />
-<Figure src={img12} alt="" />
-<Figure src={img13} alt="" />
-<Figure src={img14} alt="" />
-<Figure src={img15} alt="" />
+<Figure src={img11} alt="" ratio={1.6000} fit="cover" />
+<Figure src={img12} alt="" ratio={1.6000} fit="cover" />
+<Figure src={img13} alt="" ratio={1.6000} fit="contain" />
+<Figure src={img14} alt="" ratio={1.6000} fit="contain" />
+<Figure src={img15} alt="" ratio={1.6000} fit="contain" />
 </Layout>
 
 ## user research
@@ -192,8 +192,8 @@ Before any of the design above happened, the first months of the project were sp
 
 </Layout>
 
-<Layout kind="split">
-<Figure src={img16} alt="" />
+<Layout kind="split" left={704} right={470} gap={28}>
+<Figure src={img16} alt="" ratio={1.4486} fit="cover" />
 <div>
 
 #### user interviews
@@ -205,8 +205,8 @@ Each interview was semi-structured and ran 45 to 60 minutes. We asked about how 
 </div>
 </Layout>
 
-<Layout kind="split">
-<Figure src={img17} alt="" />
+<Layout kind="split" left={704} right={470} gap={28}>
+<Figure src={img17} alt="" ratio={1.5439} fit="cover" />
 <div>
 
 #### thematic analysis
@@ -224,7 +224,7 @@ The thematic analysis surfaced four distinct types of musicians using Aloha. Tog
 
 The remaining persona (the Private Rock Star) were documented as future opportunities for when Aloha expanded beyond its core audience.
 
-<Figure src={img18} alt="" />
+<Figure src={img18} alt="" ratio={1.5733} fit="contain" />
 
 ### from user stories to features
 

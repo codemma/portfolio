@@ -187,9 +187,28 @@ const formProps = FORM_ENDPOINT
     text-decoration: underline;
   }
 
-  @media (max-width: 760px) {
+  /* Phone (Framer): fields and Submit run edge to edge, socials below */
+  @media (max-width: 809px) {
+    /* Framer phone: label 224px from the top, heading 80px below it,
+       form 80px below the heading */
+    .contact-header {
+      padding-top: 152px;
+    }
+    .contact-heading {
+      margin-top: 80px;
+    }
     .contact-body {
+      margin-top: 80px;
       grid-template-columns: 1fr;
+      gap: 64px;
+    }
+    .form {
+      margin-inline: calc(-1 * var(--gutter));
+      gap: 24px;
+    }
+    .socials {
+      padding-top: 0;
+      gap: 40px;
     }
   }
 </style>

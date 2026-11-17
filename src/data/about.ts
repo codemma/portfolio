@@ -25,6 +25,8 @@ export type Job = {
   location: string;
   summary: string;
   details?: string[];
+  /** short description of the company, shown under "About" when expanded */
+  company?: string;
 };
 
 export const current: Job = {
@@ -41,6 +43,8 @@ export const current: Job = {
     'Building frontend changes myself in VS Code with Claude Code, taking designs from Figma into production.',
     'Contributing to Volumental’s rebrand and designing the new marketing website.',
   ],
+  company:
+    'Volumental is a FitTech company using 3D foot scanning and machine learning to match people with shoes that fit, in-store and online. It works with brands like New Balance and Vivobarefoot across 3,000+ stores in 60 countries.',
 };
 
 export const previous: Job[] = [
@@ -59,6 +63,7 @@ export const previous: Job[] = [
       "Established Centi's brand identity - including a brand book, new logo, illustrations, and marketing assets for LinkedIn, pitch decks, and demo presentations.",
       'Designed a conversational AI chatbot for finance professionals, building interaction patterns that prioritised transparency and user control - where users needed to understand and verify every action before committing',
     ],
+    company: 'Centi is a Stockholm-based SaaS startup that streamlines and automates employee equity management for private-equity-owned companies.',
   },
   {
     role: 'Product designer',

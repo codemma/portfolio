@@ -46,6 +46,13 @@ const base = import.meta.env.BASE_URL;
           {entry.data.tags.map((t) => <li class="tag">{t}</li>)}
         </ul>
       </div>
+      <!-- Line from the left edge that turns down into an arrow at the middle of
+           the page, pointing at the hero image (Framer "arrow-stack") -->
+      <div class="case-arrow" aria-hidden="true">
+        <span class="arrow-line"></span>
+        <span class="arrow-bend"></span>
+        <span class="arrow-head"></span>
+      </div>
     </header>
 
     <div class="prose wrap">
@@ -147,13 +154,99 @@ const base = import.meta.env.BASE_URL;
     gap: var(--tag-gap);
   }
 
+  /* Arrow (Framer: 720x124 at 1440px; 1px line, 32.5px corner, small head).
+     It runs from the left edge to the middle of the screen. */
+  /* Scales with the screen width like Framer's (720x124 at 1440px, 960x165
+     at 1920px), so its tip always lands on the top of the hero box. */
+  .case-arrow {
+    --bend: calc(50vw * 33 / 720);
+    position: relative;
+    width: calc(50vw + 0.5px);
+    height: calc(50vw * 119 / 720);
+    margin-top: var(--section-gap);
+  }
+  /* straight part, from the left edge to where the corner starts */
+  .arrow-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(100% - var(--bend));
+    height: 1px;
+    background: var(--blue);
+    transform-origin: left center;
+  }
+  /* rounded corner + downward stroke */
+  .arrow-bend {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: var(--bend);
+    height: 100%;
+    border-top: 1px solid var(--blue);
+    border-right: 1px solid var(--blue);
+    border-top-right-radius: var(--bend);
+  }
+  /* arrowhead: 6px wide, 5px tall triangle at the bottom */
+  .arrow-head {
+    position: absolute;
+    right: -2.5px;
+    bottom: -5px;
+    width: 6px;
+    height: 5px;
+    background: var(--blue);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+
+  /* Load animation: the line draws in from the left, turns the corner and
+     runs down, then the head drops into place. */
+  @media (prefers-reduced-motion: no-preference) {
+    .arrow-line {
+      animation: arrow-line 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.35s both;
+    }
+    .arrow-bend {
+      animation: arrow-bend 0.45s cubic-bezier(0.33, 0, 0.2, 1) 1.2s both;
+    }
+    .arrow-head {
+      animation: arrow-head 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) 1.6s both;
+    }
+  }
+  @keyframes arrow-line {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes arrow-bend {
+    from {
+      clip-path: inset(0 100% 100% 0);
+    }
+    35% {
+      /* corner drawn, stroke not yet */
+      clip-path: inset(0 0 calc(100% - var(--bend)) 0);
+    }
+    to {
+      clip-path: inset(0 -2px -2px 0);
+    }
+  }
+  @keyframes arrow-head {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
   /* ---------- case study content */
   .prose {
     counter-reset: section;
     font-size: var(--fs-body-case);
     line-height: 1.5;
     letter-spacing: normal;
-    padding-top: var(--section-gap);
   }
   .prose > :global(*) {
     clear: both;
@@ -172,27 +265,43 @@ const base = import.meta.env.BASE_URL;
     max-width: none;
   }
 
-  /* hero image: 876px frame that widens to 1196px as it scrolls into view */
+  /* Hero (Framer "intro-image"): a box up to 1440px wide, centred under the
+     arrow, 2px below its tip. The image starts at 60% size and grows as you
+     scroll until it fills the box and meets the arrow. */
   .prose > :global(.hero-media) {
-    width: min(876px, 100%);
-    margin: 0 auto var(--section-gap);
+    --hero-w: min(100vw, 1440px);
+    width: var(--hero-w);
+    /* 5px arrowhead below the arrow block + 2px gap */
+    margin: 7px 0 var(--section-gap) calc(50% - var(--hero-w) / 2);
+    transform-origin: 50% 31%;
   }
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       .prose > :global(.hero-media) {
         animation: hero-grow linear both;
         animation-timeline: view();
-        animation-range: entry 10% cover 45%;
+        animation-range: cover 0% cover 55%;
       }
     }
   }
   @keyframes hero-grow {
     from {
-      width: min(876px, 100%);
+      transform: scale(0.6);
     }
     to {
-      width: min(1196px, 100%);
+      transform: scale(1);
     }
+  }
+  /* frame per page: default = 1px border + 12px corners, no fill */
+  .prose > :global(.hero-media .frame) {
+    background: transparent;
+    border-radius: var(--hero-radius, var(--radius-frame));
+  }
+  .prose > :global(.hero-media[data-frame='none'] .frame) {
+    border: 0;
+  }
+  .prose > :global(.hero-media[data-frame='none']:not([style*='--hero-radius']) .frame) {
+    border-radius: 0;
   }
 
   /* numbered section heading: boxed number sitting on a full-width line,
@@ -250,7 +359,18 @@ const base = import.meta.env.BASE_URL;
   .prose > :global(h2 + .l-lead + *),
   .prose > :global(h2 + :not(.l-lead)) {
     margin-top: 0;
-    padding-top: 80px;
+    padding-top: 90px;
+  }
+  /* Framer: the first section starts just 30px below the overview */
+  .prose > :global(.overview + h2),
+  .prose > :global(.overview + h2 + .l-lead) {
+    --first-gap: 30px;
+  }
+  .prose > :global(.overview + h2) {
+    margin-top: 30px;
+  }
+  .prose > :global(.overview + h2 + .l-lead) {
+    margin-top: calc(30px + var(--fs-display) + 14px + 16px);
   }
 
   /* subsection headings */
@@ -276,9 +396,29 @@ const base = import.meta.env.BASE_URL;
   .prose > :global(h4) {
     margin-top: 40px;
   }
+  /* Framer: subheading → its text 8px */
   .prose :global(h3 + *),
   .prose :global(h4 + *) {
-    margin-top: 10px;
+    margin-top: 8px;
+  }
+  /* Framer: 90px above and below side-by-side blocks */
+  .prose > :global(.l-split),
+  .prose > :global(.l-aside),
+  .prose > :global(.l-split + :not(h2)),
+  .prose > :global(.l-aside + :not(h2)) {
+    margin-top: 90px;
+  }
+  /* …but 24px right after a small subheading's text */
+  .prose > :global(.l-split.is-tight) {
+    margin-top: 24px;
+  }
+  /* …and 180px when one directly follows a section title row */
+  .prose > :global(h2 + .l-lead + .l-split),
+  .prose > :global(h2 + .l-lead + .l-aside) {
+    padding-top: 180px;
+  }
+  .prose :global(.btn-row) {
+    margin-top: 34px;
   }
   .prose :global(p + p) {
     margin-top: 1em;
@@ -300,13 +440,51 @@ const base = import.meta.env.BASE_URL;
     max-width: 600px;
   }
 
+  /* Framer phone: intro 350px from the top, arrow at least 54px tall with the
+     hero box right under it, and 192px below the hero */
+  @media (max-width: 809px) {
+    .case-intro-block {
+      margin-top: 217px;
+    }
+    .case-arrow {
+      margin-top: 0;
+      height: max(49px, calc(50vw * 119 / 720));
+      --bend: max(26px, calc(50vw * 33 / 720));
+    }
+    .prose > :global(.hero-media) {
+      margin-bottom: 190px;
+    }
+  }
   @media (max-width: 900px) {
     .prose > :global(h2),
     .prose > :global(h2 + .l-lead) {
       float: none;
       width: auto;
     }
-    .prose > :global(h2 + .l-lead) {
+    .prose > :global(h2 + .l-lead),
+    .prose > :global(.overview + h2 + .l-lead) {
+      margin-top: 12px;
+    }
+    /* phone spacing (Framer): title → intro 12px, intro → subsection 40px,
+       between subsections 56px, side-by-side blocks 40px apart */
+    .prose > :global(h2 + .l-lead + *),
+    .prose > :global(h2 + :not(.l-lead)) {
+      padding-top: 40px;
+    }
+    .prose > :global(h2 + .l-lead + .l-split),
+    .prose > :global(h2 + .l-lead + .l-aside) {
+      padding-top: 40px;
+    }
+    .prose > :global(h3) {
+      margin-top: 56px;
+    }
+    .prose > :global(.l-split),
+    .prose > :global(.l-aside),
+    .prose > :global(.l-split + :not(h2)),
+    .prose > :global(.l-aside + :not(h2)) {
+      margin-top: 40px;
+    }
+    .prose > :global(.l-split.is-tight) {
       margin-top: 24px;
     }
     .prose :global(p),

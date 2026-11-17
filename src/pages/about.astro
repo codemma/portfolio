@@ -143,11 +143,19 @@ import { intro, current, previous, stack, expertise } from '../data/about';
   .block + .block {
     margin-top: 96px;
   }
+  /* label with a line running to the right (Framer) */
   .block-label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
     font-weight: 300;
-    padding-bottom: 12px;
     margin-bottom: 24px;
-    border-bottom: 1px solid var(--blue-50);
+  }
+  .block-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--blue-50);
   }
 
   /* three equal columns (Framer: 300px items, 150px apart) */
@@ -194,15 +202,44 @@ import { intro, current, previous, stack, expertise } from '../data/about';
     line-height: 1.5;
   }
 
-  @media (max-width: 760px) {
+  /* Phone (Framer): landscape portrait, 2-column stack with small tiles,
+     expertise in one column */
+  @media (max-width: 809px) {
+    /* Framer phone: the "about" label sits 224px from the top */
+    .about-header {
+      padding-top: 152px;
+    }
+    .about-heading {
+      margin-top: 80px;
+    }
     .annotation {
       display: none;
     }
     .bio {
       grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .portrait-frame :global(.portrait) {
+      aspect-ratio: 342 / 292;
     }
     .three-col {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 16px;
+    }
+    .stack-tile {
+      width: 43px;
+      height: 43px;
+      padding: 12px;
+    }
+    .stack-tile :global(img) {
+      width: 19px;
+      height: 19px;
+    }
+    .stack-name {
+      font-size: 16px;
+    }
+    .three-col:not(.stack) {
+      grid-template-columns: 1fr;
     }
   }
 </style>

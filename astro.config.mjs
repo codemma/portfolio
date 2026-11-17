@@ -12,4 +12,6 @@ export default defineConfig({
 
   base: '/portfolio/',
   integrations: [mdx()],
+  // Hide Astro's developer toolbar in the local preview
+  devToolbar: { enabled: false },
 });

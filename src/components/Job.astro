@@ -63,6 +63,12 @@ const Tag = job.details ? 'details' : 'div';
             <li>{d}</li>
           ))}
         </ul>
+        {job.company && (
+          <div class="job-company-about">
+            <p class="mono">About</p>
+            <p>{job.company}</p>
+          </div>
+        )}
       </div>
     )
   }
@@ -181,15 +187,67 @@ const Tag = job.details ? 'details' : 'div';
     display: grid;
     gap: 6px;
   }
-  @media (max-width: 640px) {
+  .job-company-about {
+    display: grid;
+    gap: 6px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--blue-50);
+  }
+
+  /* Phone (Framer): no boxes — jobs separated by lines; pills under the
+     dates; summary cut to 2 lines with "Show more" underneath */
+  @media (max-width: 809px) {
+    .job {
+      border: 0;
+      border-radius: 0;
+      background: none;
+      padding: 16px 0;
+    }
+    .job + :global(.job) {
+      margin-top: 0;
+      border-top: 1px solid var(--blue-50);
+    }
+    .job-top {
+      display: contents;
+    }
+    .job-inner {
+      gap: 8px;
+    }
+    .job-tags {
+      order: 3;
+      margin-top: 8px;
+    }
+    .job-meta {
+      order: 2;
+      margin-top: 4px;
+    }
+    .job-bottom {
+      order: 4;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--blue-50);
+    }
     .job-summary {
       white-space: normal;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+    .job-summary.is-full {
+      -webkit-line-clamp: unset;
+    }
+    .job-more {
+      padding-left: 0;
     }
     .job[open] .job-summary {
       display: none;
     }
     .job-details {
-      margin-top: 12px;
+      margin-top: 0;
     }
   }
 </style>

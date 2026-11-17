@@ -47,12 +47,20 @@
   --fs-mono: clamp(12px, calc(12px + 2 * var(--t)), 14px); /* small mono labels & captions */
 
   /* ---- Layout (Framer: 1250px column with 24px side padding = 1202px content) */
-  --gutter: clamp(16px, 2vw, 24px);
+  --gutter: 24px; /* Framer: 24px side margins on every screen size */
   --content: 1202px;
   --radius-tag: 10px;
   --radius-frame: 12px; /* image frames, callouts, metric boxes */
   --max-width: 1440px;
   --section-gap: clamp(96px, calc(96px + 84 * var(--t)), 180px); /* space between big blocks */
+
+  /* ---- Layout grid: 12 columns across the content area.
+     At 1440px wide: 12 columns of ~78px with 24px gaps = 1202px.
+     Press "g" on any page to show the columns. */
+  --cols: 12;
+  --col-gap: clamp(12px, 1.7vw, 24px);
+  /* the content area's actual width (1202px, or less on small screens) */
+  --content-w: min(var(--content), 100vw - 2 * var(--gutter));
 }
 
 /* Reset */
@@ -63,6 +71,9 @@
 }
 * {
   margin: 0;
+}
+figure {
+  margin: 0; /* low-priority reset, so page spacing rules can add top margins */
 }
 img,
 picture,
@@ -142,6 +153,45 @@ a {
   max-width: calc(var(--content) + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
+}
+
+/* 12-column grid inside a .wrap. Place children with grid-column, e.g.
+   `grid-column: 1 / 7` (first half) or `grid-column: 9 / -1` (last 4). */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--col-gap);
+}
+
+/* Grid overlay for checking alignment (toggle with the "g" key) */
+.layout-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  display: none;
+}
+.layout-grid.is-on {
+  display: block;
+}
+.layout-grid .wrap {
+  height: 100%;
+}
+.layout-grid .grid {
+  height: 100%;
+}
+.layout-grid span {
+  background: rgb(255 0 80 / 0.08);
+  border-inline: 1px solid rgb(255 0 80 / 0.25);
+}
+/* Phones: 4 columns instead of 12 */
+@media (max-width: 700px) {
+  :root {
+    --cols: 4;
+  }
+  .layout-grid span:nth-child(n + 5) {
+    display: none;
+  }
 }
 
 /* ---- Buttons (measured from Framer; square corners) -------------------- */

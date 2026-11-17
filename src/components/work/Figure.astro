@@ -1,6 +1,8 @@
 ---
 // One image in a bordered frame (Framer: 1px blue border, 12px corners,
 // white background), with an optional caption.
+// `ratio` is the frame's width/height on Framer; the image is fitted inside it
+// (`fit`: 'contain' keeps the whole image on white, 'cover' fills the frame).
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
@@ -8,27 +10,36 @@ interface Props {
   src: ImageMetadata;
   alt?: string;
   caption?: string;
+  ratio?: number;
+  fit?: 'contain' | 'cover';
+  /** inner padding between frame and image (Framer uses 20px on some images) */
+  pad?: number;
 }
-const { src, alt = '', caption } = Astro.props;
+const { src, alt = '', caption, ratio, fit = 'contain', pad } = Astro.props;
+const style = [ratio && `--ratio:${ratio};--fit:${fit}`, pad && `padding:${pad}px`].filter(Boolean).join(';') || undefined;
 ---
 
 <figure class="figure">
-  <div class="frame figure-frame">
+  <div class:list={['frame', 'figure-frame', { 'has-ratio': ratio }]} style={style}>
     <Image src={src} alt={alt} widths={[600, 1200, 2000].filter((w) => w <= src.width)} sizes="(max-width: 900px) 100vw, 1200px" />
   </div>
   {caption && <figcaption class="mono">{caption}</figcaption>}
 </figure>
 
 <style>
-  .figure {
-    margin: 0;
-  }
   .figure-frame {
     background: var(--white);
   }
   .figure-frame :global(img) {
     width: 100%;
     height: auto;
+  }
+  .figure-frame.has-ratio {
+    aspect-ratio: var(--ratio);
+  }
+  .figure-frame.has-ratio :global(img) {
+    height: 100%;
+    object-fit: var(--fit);
   }
   figcaption {
     margin-top: 10px;

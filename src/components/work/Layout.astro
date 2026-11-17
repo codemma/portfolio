@@ -5,15 +5,46 @@
 //  columns  – white boxes with a heading and text, side by side
 //  lead     – intro text that sits next to a section title
 //  gallery  – horizontally scrolling images (800x500, 20px corners)
+//  aside    – text on the left (481px), a "key finding" box on the right (480px)
 interface Props {
-  kind: 'row' | 'split' | 'columns' | 'lead' | 'gallery';
+  kind: 'row' | 'split' | 'columns' | 'lead' | 'gallery' | 'aside';
+  /** split only: column widths and gap as on Framer at 1440px */
+  left?: number;
+  right?: number;
+  gap?: number;
+  /** split only: comes right after a small subheading's text (24px above instead of 90px) */
+  tight?: boolean;
 }
-const { kind } = Astro.props;
+const { kind, left, right, gap, tight } = Astro.props;
+const style = kind === 'split' && left && right ? `--left:${left}fr;--right:${right}fr;--gap:${gap ?? 28}px` : undefined;
 ---
 
-<div class={`l-${kind}`}><slot /></div>
+<div class:list={[`l-${kind}`, { 'is-tight': tight }]} style={style}><slot /></div>
 
 <style>
+  .l-aside {
+    display: grid;
+    grid-template-columns: minmax(0, 481px) minmax(0, 480px);
+    justify-content: space-between;
+    column-gap: 48px;
+    align-items: start;
+  }
+  .l-aside > :global(div:first-child) {
+    display: grid;
+    gap: 8px;
+  }
+  .l-aside > :global(div:first-child > p + p) {
+    margin-top: 0.5em;
+  }
+  @media (max-width: 809px) {
+    .l-aside {
+      grid-template-columns: 1fr;
+      row-gap: 24px;
+    }
+    .l-aside > :global(.callout) {
+      margin-top: 0;
+    }
+  }
   .l-row {
     display: grid;
     grid-auto-flow: column;
@@ -24,28 +55,37 @@ const { kind } = Astro.props;
   .l-row:has(> :global(.quote)) {
     gap: clamp(28px, 16vw, 240px);
   }
+  /* Framer staggers two quotes: the second sits 160px lower */
+  .l-row > :global(.quote:nth-child(2)) {
+    margin-top: 160px;
+  }
+  /* two children: the media, and one wrapper with everything on the right */
   .l-split {
     display: grid;
-    grid-template-columns: minmax(0, 704fr) minmax(0, 470fr);
-    column-gap: 28px;
+    grid-template-columns: minmax(0, var(--left, 704fr)) minmax(0, var(--right, 470fr));
+    column-gap: var(--gap, 28px);
     row-gap: 24px;
     align-items: start;
   }
-  .l-split > :global(:first-child) {
-    grid-column: 1;
-    grid-row: 1 / span 20;
-  }
-  .l-split > :global(:not(:first-child)) {
-    grid-column: 2;
-  }
+  /* right-hand text: starts level with the image; heading → text 8px */
   .l-split > :global(div:not(:first-child)) {
     display: grid;
-    gap: 10px;
+    gap: 8px;
     align-content: start;
+  }
+  .l-split > :global(div > p + p) {
+    margin-top: 0.5em;
+  }
+  .l-split > :global(div > h4 + *),
+  .l-split > :global(div > h3 + *) {
+    margin-top: 0;
   }
   .l-split > :global(div > h4:not(:first-child)),
   .l-split > :global(div > .figure + *) {
     margin-top: 22px;
+  }
+  .l-split > :global(div > .btn-row) {
+    margin-top: 34px;
   }
   .l-columns {
     display: grid;
@@ -91,15 +131,32 @@ const { kind } = Astro.props;
     margin-top: 0;
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 809px) {
     .l-row,
     .l-split {
       grid-template-columns: 1fr;
       grid-auto-flow: row;
     }
-    .l-split > :global(*) {
-      grid-column: 1 !important;
-      grid-row: auto !important;
+    .l-row > :global(.quote:nth-child(2)) {
+      margin-top: 0;
+    }
+    /* phone (Framer): text first, then the image */
+    .l-split {
+      row-gap: 28px;
+    }
+    .l-split > :global(:first-child) {
+      order: 2;
+    }
+    /* phone (Framer): the white boxes merge into one */
+    .l-columns {
+      gap: 24px;
+      padding: 16px;
+      background: var(--white);
+      border-radius: var(--radius-frame);
+    }
+    .l-columns > :global(div) {
+      padding: 0;
+      background: none;
     }
   }
 </style>
