@@ -1,17 +1,22 @@
 ---
 import '../styles/global.css';
+import Icon from '../components/Icon.astro';
 
 interface Props {
   title?: string;
   description?: string;
+  /** Show the faint vertical grid in the background (About, Contact) */
+  grid?: boolean;
 }
 
-const {
-  title = 'Emma Tysk - Portfolio',
-  description = 'Senior product designer in Stockholm.',
-} = Astro.props;
+const { title = 'Emma Tysk - Portfolio', description = 'Senior product designer in Stockholm.', grid = false } = Astro.props;
 
 const base = import.meta.env.BASE_URL;
+const socials = [
+  { name: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/emma-tysk/' },
+  { name: 'Instagram', icon: 'instagram', href: 'https://instagram.com/emma-tysken' },
+  { name: 'GitHub', icon: 'github', href: 'https://github.com/codemma' },
+];
 ---
 
 <!doctype html>
@@ -24,6 +29,18 @@ const base = import.meta.env.BASE_URL;
     <title>{title}</title>
   </head>
   <body>
+    {
+      grid && (
+        <div class="grid-lines" aria-hidden="true">
+          <div class="wrap">
+            {Array.from({ length: 9 }, () => (
+              <span />
+            ))}
+          </div>
+        </div>
+      )
+    }
+
     <header class="site-header container">
       <a href={base}>home</a>
       <a href={`${base}about`} class="serif-italic">about</a>
@@ -33,40 +50,107 @@ const base = import.meta.env.BASE_URL;
       <slot />
     </main>
 
-    <footer class="site-footer container">
-      <span>emma tysk</span>
-      <nav class="mono" aria-label="Contact">
-        <a href="mailto:emma.tysk@gmail.com">email</a>
-        <a href={`${base}contact`}>contact</a>
-        <a href="https://www.linkedin.com/in/emma-tysk/" target="_blank" rel="noopener">linkedin</a>
-        <a href="https://instagram.com/emma-tysken" target="_blank" rel="noopener">instagram</a>
-        <a href="https://github.com/codemma" target="_blank" rel="noopener">github</a>
-      </nav>
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <span class="footer-name">emma tysk</span>
+        <nav class="footer-center mono" aria-label="Contact">
+          <a class="flower-link" href="mailto:emma.tysk@gmail.com">
+            <Icon name="flower" size="101px" class="flower" />
+            <span>email</span>
+          </a>
+          <a href={`${base}contact`}>contact</a>
+        </nav>
+        <ul class="footer-socials">
+          {
+            socials.map((s) => (
+              <li>
+                <a href={s.href} target="_blank" rel="noopener" aria-label={s.name}>
+                  <Icon name={s.icon} size={24} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </footer>
   </body>
 </html>
 
 <style>
+  /* Framer: 24px from the edges, Manrope 18 "home", Xanh Mono italic "about" */
   .site-header {
+    font-size: var(--fs-lg);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-block: 20px;
+    padding-block: 24px;
+    position: relative;
+    z-index: 2;
+  }
+  .site-header a:hover {
+    text-decoration: underline;
   }
 
+  /* Footer: line on top; name | flower with "email" + "contact" | icons */
   .site-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    padding-block: 32px;
+    border-top: 1px solid var(--blue-50);
+    margin-top: var(--section-gap);
   }
-  .site-footer nav {
+  .footer-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    min-height: 100px;
+    padding-block: 4px;
+  }
+  .footer-name {
+    font-size: var(--fs-lg);
+  }
+  .footer-center {
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px 24px;
+    align-items: center;
+    gap: 36px;
+  }
+  .footer-center a:hover {
+    text-decoration: underline;
+  }
+  .flower-link {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 101px;
+    height: 92px;
+  }
+  .flower-link :global(.flower) {
+    position: absolute;
+    inset: 0;
+    height: 92px;
+    transition: transform 0.6s ease;
+  }
+  .flower-link:hover :global(.flower) {
+    transform: rotate(45deg);
+  }
+  .footer-socials {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .footer-socials a {
+    display: block;
+    transition: transform 0.2s;
+  }
+  .footer-socials a:hover {
+    transform: translateY(-2px);
   }
 
-  a:hover {
-    opacity: 0.7;
+  @media (max-width: 640px) {
+    .footer-row {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      gap: 8px;
+      padding-block: 24px;
+    }
   }
 </style>

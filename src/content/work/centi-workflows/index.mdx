@@ -12,18 +12,20 @@ import Quote from '../../../components/work/Quote.astro';
 import Callout from '../../../components/work/Callout.astro';
 import Metrics from '../../../components/work/Metrics.astro';
 import Overview from '../../../components/work/Overview.astro';
+import Icon from '../../../components/Icon.astro';
 import img0 from './OdkCP0mGOWWqkCeeDUiS0Zx19E.png';
-import img1 from './x96AhI4VdAf84vyrK0Upbinano.png';
-import img2 from './gH3J4spvgXz6swRh2PjxabH8JE.png';
-import img3 from './9mosnwhBobWY788MuhbyapQI8w.png';
-import img4 from './BFwHi1GtgVcUXY5q09b1kROgdM.png';
-import img5 from './ZCqpsgvPXtMXdfhe4lf4bBrPUng.png';
-import img6 from './00vgI4nJWTMQnAnT38EDI9tML7Y.png';
-import img7 from './RLCwu0xAmzLholaZ2iReWPGI47c.png';
-import img8 from './R3HmWOXp0WnA16bzKc76rhlBkw.png';
-import img9 from './VeC1sjt4eZa05dbkab40TUPr1Q.png';
-import img10 from './80iRvgvfrtao5nGsfaJwXn0vo.png';
-import img11 from './58qTYus1ORceA9Fmt1boOlE5Z0w.png';
+import img1 from './OdkCP0mGOWWqkCeeDUiS0Zx19E.png';
+import img2 from './x96AhI4VdAf84vyrK0Upbinano.png';
+import img3 from './gH3J4spvgXz6swRh2PjxabH8JE.png';
+import img4 from './9mosnwhBobWY788MuhbyapQI8w.png';
+import img5 from './BFwHi1GtgVcUXY5q09b1kROgdM.png';
+import img6 from './ZCqpsgvPXtMXdfhe4lf4bBrPUng.png';
+import img7 from './00vgI4nJWTMQnAnT38EDI9tML7Y.png';
+import img8 from './RLCwu0xAmzLholaZ2iReWPGI47c.png';
+import img9 from './R3HmWOXp0WnA16bzKc76rhlBkw.png';
+import img10 from './VeC1sjt4eZa05dbkab40TUPr1Q.png';
+import img11 from './80iRvgvfrtao5nGsfaJwXn0vo.png';
+import img12 from './58qTYus1ORceA9Fmt1boOlE5Z0w.png';
 
 <div class="hero-media">
 <Figure src={img0} alt="" />
@@ -61,6 +63,8 @@ Through workshops and user research, we identified that the original information
 
 Workflows define the steps taken when a user joining or leaving a program. This could, for example, be a user doing an identity check, choosing the amount to join with, then somebody approving them joining etc. Centi originally had a fixed workflows built into the product - one table for each program outlining the same process. But as the customer base grew, we realized one size doesn't fit all. Different firms have different approval processes, compliance requirements, and stakeholder sign-offs.
 
+<Figure src={img1} alt="" />
+
 <Layout kind="columns">
 <div>
 
@@ -82,7 +86,7 @@ Gave users complete control over their equity processes while maintaining compli
 
 Programs are the foundation - they define securities, vesting schedules, and pool allocations that govern equity distribution. The original design bundled program setup with active transactions (joiners and leavers), forcing users to navigate into individual program pages to manage multiple ongoing processes.
 
-<Compare before={img1} after={img2} />
+<Compare before={img2} after={img3} />
 
 <Layout kind="columns">
 <div>
@@ -107,7 +111,7 @@ The original transactions page only showed completed transactions - but the crea
 
 A critical pain point was that it was impossible to manage multiple program transactions in one view. Users performing the same actions across several programs had to jump back and forth between individual program pages - a time-consuming and frustrating workflow that made bulk operations nearly impossible.
 
-<Compare before={img3} after={img4} />
+<Compare before={img4} after={img5} />
 
 <Layout kind="columns">
 <div>
@@ -126,7 +130,7 @@ Complete visibility into equity activity in one place - ongoing and completed tr
 </div>
 </Layout>
 
-<Figure src={img5} alt="" caption="Board mode: users can switch to board mode to get a better overview of the how many users are in which stage in a process." />
+<Figure src={img6} alt="" caption="Board mode: users can switch to board mode to get a better overview of the how many users are in which stage in a process." />
 
 ## how I got there
 
@@ -140,17 +144,17 @@ With no direct access to Centi's clients to perform usability studies I had to g
 
 The first workshop focused was on collecting information from the broader team on what was working and not, covering everything from usability to our tech support.
 
-<Figure src={img6} alt="" />
+<Figure src={img7} alt="" />
 
 #### findings
 
 The client support team raised two issues clearly. First, Centi only supported one fixed process for joining or leaving a program, when in reality many funds operated differently. Onboarding a new client meant building workarounds each times. Second, program pages lacked real configuration options. The team saw a program as fundamentally a settings page, defining the terms someone joins or leaves under, not the place to define the process itself, since that could be shared across multiple programs and companies.
 
 <Layout kind="split">
-<Figure src={img7} alt="" />
+<Figure src={img8} alt="" />
 <div>
 
-<Figure src={img8} alt="" />
+<Figure src={img9} alt="" />
 
 #### user personas &amp; journeys
 
@@ -160,7 +164,7 @@ Next, I ran a 'get to know your user' exercise to identify core personas, unders
 </Layout>
 
 <Layout kind="split">
-<Figure src={img9} alt="" />
+<Figure src={img10} alt="" />
 <div>
 
 #### scattered actions
@@ -171,7 +175,7 @@ Mapping those journeys surfaced a deeper structural issue. The navigation groupe
 </Layout>
 
 <Layout kind="split">
-<Figure src={img10} alt="" />
+<Figure src={img11} alt="" />
 <div>
 
 #### mapping out the new information architecture
@@ -187,4 +191,4 @@ After presenting the navigation structure to stakeholders, we prioritized which 
 
 Three problems came out of this research. The joining and leaving process the support team flagged, too rigid, and tied to a single program when it needed to work across many. Program pages conflated configuration with process, when the team saw them as two separate things. And transactions themselves were scattered across pages with no way to manage them in bulk. Those became the three pieces I tackled next.
 
-<Figure src={img11} alt="" />
+<Figure src={img12} alt="" />

@@ -1,7 +1,9 @@
 ---
-// Before/after slider: drag the handle to reveal the "after" image.
+// Before/after slider. Framer style: solid blue "Before"/"After" chips on the
+// image, and a 48x28 blue pill handle with white chevrons on a thin line.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import Icon from '../Icon.astro';
 
 interface Props {
   before: ImageMetadata;
@@ -12,14 +14,20 @@ const { before, after, caption } = Astro.props;
 ---
 
 <figure class="compare-wrap">
-  <div class="labels mono"><span>Before</span><span>After</span></div>
-  <div class="compare" style="--pos: 50%">
+  <div class="frame compare" style="--pos: 50%">
     <Image src={after} alt="After" widths={[800, 1600].filter((w) => w <= after.width)} sizes="(max-width: 900px) 100vw, 1200px" />
     <div class="before">
       <Image src={before} alt="Before" widths={[800, 1600].filter((w) => w <= before.width)} sizes="(max-width: 900px) 100vw, 1200px" />
     </div>
-    <div class="handle" aria-hidden="true"></div>
-    <input type="range" min="0" max="100" value="50" aria-label="Compare before and after" />
+    <span class="chip chip-before">Before</span>
+    <span class="chip chip-after">After</span>
+    <div class="divider" aria-hidden="true">
+      <span class="handle">
+        <Icon name="chevron-left" size={20} />
+        <Icon name="chevron-left" size={20} class="flip" />
+      </span>
+    </div>
+    <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after" />
   </div>
   {caption && <figcaption class="mono">{caption}</figcaption>}
 </figure>
@@ -35,16 +43,9 @@ const { before, after, caption } = Astro.props;
   .compare-wrap {
     margin: 0;
   }
-  .labels {
-    display: flex;
-    justify-content: space-between;
-    font-size: 14px;
-    margin-bottom: 8px;
-  }
   .compare {
     position: relative;
-    overflow: hidden;
-    border-radius: 4px;
+    background: var(--white);
   }
   .compare :global(img) {
     width: 100%;
@@ -56,30 +57,44 @@ const { before, after, caption } = Astro.props;
     inset: 0;
     clip-path: inset(0 calc(100% - var(--pos)) 0 0);
   }
-  .handle {
+  .chip {
+    position: absolute;
+    bottom: 12px;
+    pointer-events: none;
+  }
+  .chip-before {
+    left: 12px;
+  }
+  .chip-after {
+    right: 12px;
+  }
+  .divider {
     position: absolute;
     top: 0;
     bottom: 0;
     left: var(--pos);
-    width: 2px;
+    width: 1px;
     background: var(--blue);
-    transform: translateX(-1px);
     pointer-events: none;
   }
-  .handle::after {
-    content: '↔';
+  .handle {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 28px;
+    padding: 4px;
+    border-radius: 24px;
     background: var(--blue);
-    color: var(--bg);
-    display: grid;
-    place-items: center;
-    font-size: 18px;
+    border: 1px solid var(--blue-75);
+    color: var(--white);
+  }
+  .handle :global(.flip) {
+    transform: scaleX(-1);
   }
   input {
     position: absolute;
@@ -91,7 +106,6 @@ const { before, after, caption } = Astro.props;
     margin: 0;
   }
   figcaption {
-    margin-top: 8px;
-    font-size: 14px;
+    margin-top: 10px;
   }
 </style>

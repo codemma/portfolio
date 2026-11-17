@@ -1,5 +1,6 @@
 ---
-// One image (optimized by Astro) with an optional caption.
+// One image in a bordered frame (Framer: 1px blue border, 12px corners,
+// white background), with an optional caption.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
@@ -12,7 +13,9 @@ const { src, alt = '', caption } = Astro.props;
 ---
 
 <figure class="figure">
-  <Image src={src} alt={alt} widths={[600, 1200, 2000].filter((w) => w <= src.width)} sizes="(max-width: 900px) 100vw, 1200px" />
+  <div class="frame figure-frame">
+    <Image src={src} alt={alt} widths={[600, 1200, 2000].filter((w) => w <= src.width)} sizes="(max-width: 900px) 100vw, 1200px" />
+  </div>
   {caption && <figcaption class="mono">{caption}</figcaption>}
 </figure>
 
@@ -20,13 +23,15 @@ const { src, alt = '', caption } = Astro.props;
   .figure {
     margin: 0;
   }
-  .figure :global(img) {
+  .figure-frame {
+    background: var(--white);
+  }
+  .figure-frame :global(img) {
     width: 100%;
     height: auto;
-    border-radius: 4px;
   }
   figcaption {
-    margin-top: 8px;
-    font-size: 14px;
+    margin-top: 10px;
+    max-width: 600px;
   }
 </style>

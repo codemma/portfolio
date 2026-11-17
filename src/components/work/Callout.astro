@@ -1,29 +1,31 @@
 ---
-// Highlighted box, e.g. "key finding".
+// "key finding" box. Framer: white, 1px blue border, 12px corners, 20px
+// padding, sitting in the right-hand column (480px).
 interface Props {
   title: string;
 }
 const { title } = Astro.props;
 ---
 
-<aside class="callout">
+<aside class="callout frame">
   <p class="serif-italic title">{title}</p>
   <slot />
 </aside>
 
 <style>
   .callout {
-    border: 1px solid var(--blue);
-    border-radius: var(--radius-tag);
-    padding: 20px 24px;
-    max-width: 600px;
+    background: var(--white);
+    padding: 20px;
+    width: min(480px, 100%);
     margin-left: auto;
+    display: grid;
+    gap: 8px;
   }
   .title {
-    font-size: 18px;
-    margin-bottom: 8px;
+    font-size: var(--fs-h4);
+    letter-spacing: -0.4px;
   }
-  .callout :global(p:last-child) {
-    margin-bottom: 0;
+  .callout :global(p) {
+    margin: 0;
   }
 </style>

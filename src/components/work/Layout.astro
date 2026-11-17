@@ -1,10 +1,10 @@
 ---
-// Small layout helpers for case studies, chosen with `kind`:
-//  row      – media side by side
-//  split    – first child (media) on the left, the rest on the right
-//  columns  – equal text columns
-//  lead     – intro text that sits in the right-hand column
-//  gallery  – horizontally scrolling images
+// Layout helpers for case studies, chosen with `kind` (sizes from Framer):
+//  row      – media side by side (28px gap)
+//  split    – media on the left (704px), text on the right (470px)
+//  columns  – white boxes with a heading and text, side by side
+//  lead     – intro text that sits next to a section title
+//  gallery  – horizontally scrolling images (800x500, 20px corners)
 interface Props {
   kind: 'row' | 'split' | 'columns' | 'lead' | 'gallery';
 }
@@ -18,13 +18,17 @@ const { kind } = Astro.props;
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
-    gap: 24px;
+    gap: 28px;
     align-items: start;
+  }
+  .l-row:has(> :global(.quote)) {
+    gap: clamp(28px, 16vw, 240px);
   }
   .l-split {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 48px;
+    grid-template-columns: minmax(0, 704fr) minmax(0, 470fr);
+    column-gap: 28px;
+    row-gap: 24px;
     align-items: start;
   }
   .l-split > :global(:first-child) {
@@ -34,26 +38,52 @@ const { kind } = Astro.props;
   .l-split > :global(:not(:first-child)) {
     grid-column: 2;
   }
+  .l-split > :global(div:not(:first-child)) {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+  .l-split > :global(div > h4:not(:first-child)),
+  .l-split > :global(div > .figure + *) {
+    margin-top: 22px;
+  }
   .l-columns {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 32px;
   }
-  .l-lead {
-    margin-left: auto;
-    max-width: 600px;
+  .l-columns > :global(div) {
+    background: var(--white);
+    border-radius: var(--radius-frame);
+    padding: 16px;
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  .l-columns :global(h4) {
+    margin: 0 !important;
+  }
+  .l-columns :global(p) {
+    margin: 0 !important;
+  }
+  .l-lead > :global(*:first-child) {
+    margin-top: 0;
   }
   .l-gallery {
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: min(80%, 800px);
-    gap: 16px;
+    gap: 20px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     padding-bottom: 12px;
+    scrollbar-color: var(--blue-50) transparent;
   }
   .l-gallery > :global(*) {
     scroll-snap-align: start;
+  }
+  .l-gallery :global(.frame) {
+    border-radius: 20px;
   }
   .l-columns > :global(*),
   .l-split > :global(*),
@@ -70,9 +100,6 @@ const { kind } = Astro.props;
     .l-split > :global(*) {
       grid-column: 1 !important;
       grid-row: auto !important;
-    }
-    .l-lead {
-      max-width: none;
     }
   }
 </style>

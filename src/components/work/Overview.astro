@@ -1,5 +1,8 @@
 ---
-// "the project" text on the left, project facts on the right.
+// "the project" on the left (481px), project facts on the right (481px).
+// Framer keeps the facts column in view while scrolling (sticky, 120px down).
+import Icon from '../Icon.astro';
+
 interface Props {
   meta: { label: string; value?: string; href?: string; linkText?: string }[];
 }
@@ -17,9 +20,15 @@ const resolve = (href: string) => (href.startsWith('/') ? base + href.slice(1) :
           <dt class="mono">{m.label}</dt>
           {m.value && <dd>{m.value}</dd>}
           {m.href && (
-            <dd>
-              <a class="mono link" href={resolve(m.href)} target={m.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
-                {m.linkText ?? 'Open'} ↗
+            <dd class="meta-link">
+              <a
+                class="btn btn--solid"
+                href={resolve(m.href)}
+                target={m.href.startsWith('http') || m.href.endsWith('.pdf') ? '_blank' : undefined}
+                rel="noopener"
+              >
+                {m.linkText ?? 'Open'}
+                <Icon name="arrow-right" size={20} />
               </a>
             </dd>
           )}
@@ -32,36 +41,54 @@ const resolve = (href: string) => (href.startsWith('/') ? base + href.slice(1) :
 <style>
   .overview {
     display: grid;
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-    gap: 64px;
-    scroll-margin-top: 24px;
+    grid-template-columns: minmax(0, 481px) minmax(0, 481px);
+    justify-content: space-between;
+    gap: 48px;
+    scroll-margin-top: 80px;
   }
   .text > :global(*:first-child) {
     margin-top: 0;
   }
+  .text > :global(h3) {
+    margin-top: 0;
+  }
+  .text > :global(* + h3),
+  .text > :global(* + h4),
+  .text > :global(* + .metrics-wrap) {
+    margin-top: 60px;
+  }
+  .text :global(h3 + *),
+  .text :global(h4 + *) {
+    margin-top: 10px;
+  }
+  .text :global(h4) {
+    font-family: var(--font-serif-mono) !important;
+  }
   .meta {
+    position: sticky;
+    top: 120px;
+    align-self: start;
     display: grid;
-    gap: 20px;
-    align-content: start;
+    gap: 32px;
     margin: 0;
   }
-  dt {
-    font-size: 14px;
-    opacity: 0.75;
-    margin-bottom: 4px;
+  .meta > div {
+    display: grid;
+    gap: 10px;
   }
   dd {
     margin: 0;
-    font-size: 14px;
+    font-size: var(--fs-body-case);
   }
-  .link {
-    font-size: 14px;
-    text-decoration: underline;
+  .meta-link {
+    margin-top: 4px;
   }
   @media (max-width: 760px) {
     .overview {
       grid-template-columns: 1fr;
-      gap: 32px;
+    }
+    .meta {
+      position: static;
     }
   }
 </style>

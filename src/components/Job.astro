@@ -1,93 +1,195 @@
 ---
+// One job card on the About page. Framer: 1px border at 50% blue, 4px corners,
+// 14px 16px padding; role + company left, pills right; calendar and location
+// icons under the role; summary on one line with "Show more" on the right.
 import type { Job } from '../data/about';
+import Icon from './Icon.astro';
 
 interface Props {
   job: Job;
 }
 const { job } = Astro.props;
+const Tag = job.details ? 'details' : 'div';
 ---
 
-<article class="job">
-  <div class="job-main">
-    <h3 class="job-role">{job.role}</h3>
-    <p class="job-company">{job.company}</p>
-    <ul class="job-tags">{job.tags.map((t) => <li class="tag">{t}</li>)}</ul>
-  </div>
-  <div class="job-side mono">
-    <span>{job.from} – {job.to}</span>
-    <span>{job.location}</span>
-  </div>
-  <div class="job-text">
-    <p>{job.summary}</p>
-    {
-      job.details && (
-        <details>
-          <summary class="mono">Show more</summary>
-          <ul>
-            {job.details.map((d) => <li>{d}</li>)}
-          </ul>
-        </details>
-      )
-    }
-  </div>
-</article>
+<Tag class="job">
+  {job.details ? (
+    <summary class="job-inner">
+      <Fragment>
+        <div class="job-top">
+          <div>
+            <h3 class="job-role">{job.role}</h3>
+            <p class="job-company">{job.company}</p>
+          </div>
+          <ul class="job-tags">{job.tags.map((t) => <li class="tag">{t}</li>)}</ul>
+        </div>
+        <div class="job-meta mono">
+          <span><Icon name="calendar" size={16} />{job.from} - {job.to}</span>
+          <span><Icon name="location" size={16} />{job.location}</span>
+        </div>
+        <div class="job-bottom">
+          <p class="job-summary">{job.summary}</p>
+          <span class="job-more mono">
+            <span class="more-label"><span class="when-closed">Show more</span><span class="when-open">Show less</span></span>
+            <Icon name="chevron-up" size={10} class="more-icon" />
+          </span>
+        </div>
+      </Fragment>
+    </summary>
+  ) : (
+    <div class="job-inner">
+      <div class="job-top">
+        <div>
+          <h3 class="job-role">{job.role}</h3>
+          <p class="job-company">{job.company}</p>
+        </div>
+        <ul class="job-tags">{job.tags.map((t) => <li class="tag">{t}</li>)}</ul>
+      </div>
+      <div class="job-meta mono">
+        <span><Icon name="calendar" size={16} />{job.from} - {job.to}</span>
+        <span><Icon name="location" size={16} />{job.location}</span>
+      </div>
+      <div class="job-bottom">
+        <p class="job-summary is-full">{job.summary}</p>
+      </div>
+    </div>
+  )}
+  {
+    job.details && (
+      <div class="job-details">
+        <p>{job.summary}</p>
+        <ul>
+          {job.details.map((d) => (
+            <li>{d}</li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+</Tag>
 
 <style>
   .job {
+    display: block;
+    border: 1px solid var(--blue-50);
+    border-radius: 4px;
+    background: var(--bg);
+    padding: 14px 16px;
+  }
+  .job + :global(.job) {
+    margin-top: 16px;
+  }
+  .job-inner {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.6fr) minmax(0, 1.6fr);
-    gap: 24px;
-    padding-block: 24px;
-    border-top: 1px solid var(--blue);
+    gap: 12px;
+    list-style: none;
+    cursor: default;
+  }
+  summary.job-inner {
+    cursor: pointer;
+  }
+  summary.job-inner::-webkit-details-marker {
+    display: none;
+  }
+  .job-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
   }
   .job-role {
-    font-size: 20px;
-    font-weight: 500;
-    letter-spacing: -0.4px;
+    font-size: var(--fs-role);
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: normal;
   }
   .job-company {
-    margin-bottom: 12px;
+    font-size: var(--fs-body);
   }
   .job-tags {
     list-style: none;
     padding: 0;
     display: flex;
     flex-wrap: wrap;
+    gap: var(--tag-gap);
+  }
+  .job-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    line-height: 1;
+  }
+  .job-meta span {
+    display: inline-flex;
+    align-items: center;
     gap: 6px;
   }
-  .job-side {
+  .job-bottom {
     display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 14px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
   }
-  details {
-    margin-top: 12px;
+  .job-summary {
+    font-size: var(--fs-body);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
   }
-  summary {
-    cursor: pointer;
-    font-size: 14px;
-    list-style: none;
+  .job-summary.is-full {
+    white-space: normal;
+  }
+  .job-more {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding-left: 16px;
+  }
+  summary:hover .more-label {
     text-decoration: underline;
   }
-  summary::-webkit-details-marker {
+  .job-more :global(.more-icon) {
+    transform: rotate(180deg);
+    transition: transform 0.2s;
+  }
+  .job[open] .job-more :global(.more-icon) {
+    transform: none;
+  }
+  .job[open] .job-summary {
+    visibility: hidden;
+  }
+  .when-open,
+  .job[open] .when-closed {
     display: none;
   }
-  details[open] summary {
-    margin-bottom: 8px;
+  .job[open] .when-open {
+    display: inline;
   }
-  details[open] summary::after {
-    content: ' (less)';
+  .job-details {
+    display: grid;
+    gap: 10px;
+    margin-top: -24px;
+    padding-top: 0;
+    font-size: var(--fs-body);
+    max-width: 900px;
   }
-  details ul {
+  .job-details ul {
     padding-left: 1.1em;
     display: grid;
     gap: 6px;
   }
-  @media (max-width: 760px) {
-    .job {
-      grid-template-columns: 1fr;
-      gap: 12px;
+  @media (max-width: 640px) {
+    .job-summary {
+      white-space: normal;
+    }
+    .job[open] .job-summary {
+      display: none;
+    }
+    .job-details {
+      margin-top: 12px;
     }
   }
 </style>

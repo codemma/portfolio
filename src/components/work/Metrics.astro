@@ -1,5 +1,6 @@
 ---
 // Big numbers that count up when scrolled into view.
+// Framer: white box, 1px blue border, 12px corners, 20px padding.
 interface Props {
   items: { value: number; prefix?: string; suffix?: string; label: string }[];
   note?: string;
@@ -8,11 +9,10 @@ const { items, note } = Astro.props;
 ---
 
 <div class="metrics-wrap">
-  <dl class="metrics">
+  <dl class="metrics frame">
     {
       items.map((m) => (
         <div>
-          <dt class="mono">{m.label}</dt>
           <dd>
             {m.prefix}
             <span class="count" data-to={m.value}>
@@ -20,6 +20,7 @@ const { items, note } = Astro.props;
             </span>
             {m.suffix}
           </dd>
+          <dt class="mono">{m.label}</dt>
         </div>
       ))
     }
@@ -49,25 +50,31 @@ const { items, note } = Astro.props;
 </script>
 
 <style>
+  .metrics-wrap {
+    max-width: 481px;
+  }
   .metrics {
     display: flex;
-    flex-wrap: wrap;
-    gap: 40px;
+    justify-content: space-between;
+    gap: 16px;
     margin: 0;
+    padding: 20px;
+    background: var(--white);
+  }
+  .metrics > div {
+    display: grid;
+    gap: 8px;
+    justify-items: center;
+    text-align: center;
   }
   dd {
     margin: 0;
-    font-family: var(--font-display);
-    font-size: clamp(40px, 5vw, 64px);
+    font-family: var(--font-serif-mono);
+    font-style: italic;
+    font-size: var(--fs-h3);
     line-height: 1;
-    order: -1;
-  }
-  .metrics > div {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
   }
   .note {
-    margin-top: 12px;
+    margin-top: 10px;
   }
 </style>

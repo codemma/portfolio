@@ -1,5 +1,5 @@
 ---
-// Looping, muted video (files live in public/, so they are served as-is).
+// Looping, muted video in a bordered frame (files live in public/).
 interface Props {
   src: string; // path inside public/, e.g. "work/adidas-pdp/clip.mp4"
   caption?: string;
@@ -9,7 +9,9 @@ const url = `${import.meta.env.BASE_URL}${src}`;
 ---
 
 <figure class="video">
-  <video src={url} autoplay muted loop playsinline preload="metadata"></video>
+  <div class="frame">
+    <video src={url} autoplay muted loop playsinline preload="metadata"></video>
+  </div>
   {caption && <figcaption class="mono">{caption}</figcaption>}
 </figure>
 
@@ -21,10 +23,8 @@ const url = `${import.meta.env.BASE_URL}${src}`;
     width: 100%;
     height: auto;
     display: block;
-    border-radius: 4px;
   }
   figcaption {
-    margin-top: 8px;
-    font-size: 14px;
+    margin-top: 10px;
   }
 </style>

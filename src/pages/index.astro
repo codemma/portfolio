@@ -1,63 +1,81 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 import { projects } from '../data/projects';
 import portrait from '../assets/about/portrait.png';
 
 const base = import.meta.env.BASE_URL;
-const floatingTags = [
-  { label: 'app', x: 15, y: 10 },
-  { label: 'motion', x: 47, y: 24 },
-  { label: 'web', x: 83, y: 13 },
-  { label: 'ux/ui', x: 77, y: 78 },
+
+// Floating hero objects. On Framer they fall and pile up on top of the name;
+// these are the positions they settle in on a 1440px-wide screen, as
+// percentages of the screen width (x) and offsets above the name (y).
+// `delay` staggers the drop-in animation.
+const pile = [
+  { kind: 'tag', label: 'motion', x: 26, y: -6.5, rot: -3, delay: 0.05 },
+  { kind: 'tag', label: 'brand', x: 30.3, y: -2, rot: 2, delay: 0.25 },
+  { kind: 'tag', label: 'ux/ui', x: 40, y: -2, rot: -1.5, delay: 0.4 },
+  { kind: 'circle', icon: 'arrow-down', x: 66.5, y: -9.7, rot: 0, delay: 0.15 },
+  { kind: 'circle', icon: 'star', x: 62, y: -3.5, rot: 0, delay: 0.3 },
+  { kind: 'tag', label: 'web', x: 82.5, y: -6.5, rot: 2.5, delay: 0.1 },
+  { kind: 'tag', label: 'app', x: 82.5, y: -2, rot: -2, delay: 0.35 },
 ];
 ---
 
 <Base>
-  <section class="hero container">
-    <div class="hero-tags" aria-hidden="true">
-      {
-        floatingTags.map((t) => (
-          <span class="hero-tag serif-italic" style={`left:${t.x}%;top:${t.y}%`}>
-            <span class="dot" />
-            {t.label}
-          </span>
-        ))
-      }
+  <section class="hero container" aria-labelledby="hero-name">
+    <div class="hero-stage">
+      <div class="hero-pile" aria-hidden="true">
+        {
+          pile.map((o) =>
+            o.kind === 'tag' ? (
+              <span class="hero-tag serif-italic drop" style={`--x:${o.x};--y:${o.y};--r:${o.rot}deg;--d:${o.delay}s`}>
+                <span class="dot" />
+                {o.label}
+              </span>
+            ) : (
+              <span class={`hero-circle drop hero-circle--${o.icon}`} style={`--x:${o.x};--y:${o.y};--r:${o.rot}deg;--d:${o.delay}s`}>
+                <Icon name={o.icon!} size="100%" />
+              </span>
+            ),
+          )
+        }
+      </div>
+      <h1 class="hero-name" id="hero-name">EMMATYSK</h1>
     </div>
-    <div class="hero-row" aria-hidden="true">
-      <span class="hero-circle">*</span>
-      <span class="hero-tag serif-italic"><span class="dot" />brand</span>
-      <span class="hero-circle">↓</span>
-    </div>
-    <h1 class="hero-name">EMMATYSK</h1>
   </section>
 
-  <section class="work container" aria-label="Selected work">
+  <section class="work wrap" aria-label="Selected work">
     {
       projects.map((p, i) => (
         <a class="card" href={`${base}${p.slug}`}>
-          <Image src={p.cover} alt="" class="card-image" widths={[320, 640]} sizes="320px" loading={i < 2 ? 'eager' : 'lazy'} />
+          <div class="card-cover">
+            <Image src={p.cover} alt="" widths={[320, 640]} sizes="320px" loading={i < 2 ? 'eager' : 'lazy'} />
+          </div>
           <div class="card-body">
-            <h2 class="card-title">
-              <span class="serif-italic num">{String(i + 1).padStart(2, '0')}</span>
-              {p.title}
-              <span class="arrow" aria-hidden="true">→</span>
-            </h2>
+            <div class="card-head">
+              <h2 class="card-title">
+                <span class="serif-italic num">{String(i + 1).padStart(2, '0')}</span>
+                <span>{p.title}</span>
+              </h2>
+              <Icon name="arrow-right" size={42} class="card-arrow" />
+            </div>
             <ul class="card-tags">
               {p.tags.map((t) => <li class="tag">{t}</li>)}
             </ul>
-            <p class="card-summary">{p.summary}</p>
-            <p class="mono card-client">@ {p.client}</p>
+            <div class="card-text">
+              <p class="card-summary">{p.summary}</p>
+              <p class="mono card-client">@ {p.client}</p>
+            </div>
           </div>
         </a>
       ))
     }
   </section>
 
-  <section class="about-teaser container" aria-labelledby="about-teaser-title">
-    <div>
-      <h2 class="serif-italic teaser-label" id="about-teaser-title">about</h2>
+  <section class="about-teaser wrap" aria-labelledby="about-teaser-title">
+    <div class="teaser-text-col">
+      <h2 class="mono teaser-label" id="about-teaser-title">about</h2>
       <p class="teaser-heading">
         My passion lies in the intersection of art and technology, creating visually captivating interfaces and elevating digital experiences.
       </p>
@@ -65,159 +83,170 @@ const floatingTags = [
         Design, for me, goes beyond solving problems. It's about improving user experiences, striking the perfect balance between aesthetics and
         functionality that creates products which can form emotional connections with users.
       </p>
-      <a class="mono teaser-link" href={`${base}about`}>learn more →</a>
     </div>
-    <Image src={portrait} alt="Portrait of Emma Tysk" class="teaser-image" widths={[320, 640]} sizes="320px" />
+    <div class="frame-plain teaser-image-wrap">
+      <Image src={portrait} alt="Portrait of Emma Tysk" class="teaser-image" widths={[320, 640]} sizes="316px" />
+    </div>
+    <a class="btn btn--outline btn--lg teaser-link" href={`${base}about`}>
+      learn more
+      <Icon name="arrow-right" size={28} />
+    </a>
   </section>
 </Base>
 
 <style>
-  /* Hero */
+  /* ---------- Hero: the name fills the width; objects piled on top */
   .hero {
+    padding-top: clamp(120px, 26vw, 380px);
+    padding-bottom: clamp(48px, 12vw, 180px);
+  }
+  .hero-stage {
     position: relative;
-    min-height: min(calc(100svh - 64px), 900px);
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding-bottom: 24px;
   }
-  .hero-tags {
+  .hero-name {
+    font-family: var(--font-display);
+    font-weight: 500;
+    /* Framer fits the name to the width: 241.8px at 1440px = 16.8vw */
+    font-size: 16.8vw;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .hero-pile {
     position: absolute;
-    inset: 12% var(--gutter) 38% var(--gutter);
+    inset: 0;
+    pointer-events: none;
   }
-  .hero-tags .hero-tag {
+  .hero-pile > * {
     position: absolute;
+    /* x is % of the screen width, y is an offset above the top of the name */
+    left: calc(var(--x) * 1vw - var(--gutter));
+    top: calc(var(--y) * 1vw);
+    transform: rotate(var(--r));
   }
-  .hero-row {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: clamp(8px, 1.2vw, 12px);
-    margin-bottom: clamp(4px, 1vw, 12px);
-  }
+  /* Floating tags: Framer 43px Xanh Mono, #FAFAFA fill, 1px border,
+     16px corners, 8px 14px 8px 12px padding, 12px dot (scaled with em) */
   .hero-tag {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 0.19em;
+    background: var(--pill-bg);
     border: 1px solid var(--blue);
-    border-radius: var(--radius-tag);
-    padding: 2px 10px;
-    font-size: clamp(18px, 3.6vw, 26px);
-    line-height: 1.2;
+    border-radius: 0.37em;
+    padding: 0.19em 0.33em 0.19em 0.28em;
+    font-size: var(--fs-hero-tag);
+    line-height: 1;
+    letter-spacing: -0.047em;
     white-space: nowrap;
   }
   .dot {
-    width: 0.4em;
-    height: 0.4em;
+    flex: none;
+    width: 0.28em;
+    height: 0.28em;
     border: 1px solid currentColor;
     border-radius: 50%;
   }
+  /* Blue circles with the off-white star / arrow (Framer: ~96px, 25px padding) */
   .hero-circle {
-    width: clamp(48px, 10vw, 76px);
+    display: grid;
+    place-items: center;
+    width: clamp(44px, 6.7vw, 96px);
     aspect-ratio: 1;
+    padding: 1.7vw;
     border-radius: 50%;
     background: var(--blue);
     color: var(--bg);
-    display: grid;
-    place-items: center;
-    font-size: clamp(28px, 6vw, 44px);
   }
-  .hero-name {
-    position: relative;
-    font-family: var(--font-display);
-    font-weight: 500;
-    /* Sized so the name spans the width of the page */
-    font-size: clamp(64px, 18.5vw, 280px);
-    line-height: 0.9;
-    letter-spacing: -0.06em;
-    white-space: nowrap;
+  .hero-circle--arrow-down {
+    width: clamp(42px, 6.45vw, 93px);
+    padding: 1.4vw 1.9vw;
   }
 
-  /* Project cards */
+  /* Drop-in: objects fall into place, like Framer's physics pile */
+  @media (prefers-reduced-motion: no-preference) {
+    .drop {
+      animation: drop 0.9s cubic-bezier(0.3, 1.35, 0.5, 1) both;
+      animation-delay: var(--d);
+    }
+  }
+  @keyframes drop {
+    from {
+      transform: translateY(-60vh) rotate(calc(var(--r) * -6));
+      opacity: 0;
+    }
+    30% {
+      opacity: 1;
+    }
+    to {
+      transform: rotate(var(--r));
+    }
+  }
+
+  /* ---------- Project cards (Framer: white, 1px border, 24px padding, 16px apart) */
   .work {
     display: grid;
-    gap: 24px;
-    padding-block: 48px;
+    gap: 16px;
   }
   .card {
     display: grid;
     grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
     gap: 32px;
+    padding: 24px;
+    background: var(--white);
     border: 1px solid var(--blue);
-    padding: 16px;
-    transition: background-color 0.2s;
+    transition: box-shadow 0.2s, transform 0.2s;
   }
   .card:hover {
-    background: rgb(0 30 203 / 0.04);
+    box-shadow: 4px 4px 0 0 var(--blue);
+    transform: translate(-2px, -2px);
   }
-  .card :global(.card-image) {
-    width: 100%;
-    max-width: 320px;
-    height: auto;
+  .card-cover {
     aspect-ratio: 1;
-    object-fit: cover;
+    border-radius: var(--radius-frame);
+    overflow: hidden;
+    background: rgb(245 245 245 / 0.75);
   }
-
-  /* About teaser */
-  .about-teaser {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 320px;
-    gap: 48px;
-    align-items: end;
-    padding-block: 96px;
-  }
-  .teaser-label {
-    font-size: 31px;
-    margin-bottom: 16px;
-  }
-  .teaser-heading {
-    font-size: clamp(24px, 2.6vw, 36px);
-    line-height: 1.25;
-    letter-spacing: -0.5px;
-    max-width: 900px;
-    margin-bottom: 20px;
-  }
-  .teaser-text {
-    max-width: 620px;
-    margin-bottom: 20px;
-  }
-  .teaser-link:hover {
-    text-decoration: underline;
-  }
-  .about-teaser :global(.teaser-image) {
+  .card-cover :global(img) {
     width: 100%;
-    height: auto;
-    aspect-ratio: 3 / 4;
+    height: 100%;
     object-fit: cover;
-  }
-  @media (max-width: 760px) {
-    .about-teaser {
-      grid-template-columns: 1fr;
-    }
   }
   .card-body {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 16px;
+    min-width: 0;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--blue-50);
   }
   .card-title {
     display: flex;
-    align-items: baseline;
-    gap: 8px;
-    font-size: 26px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    column-gap: 14px;
+    font-size: var(--fs-card-title);
     font-weight: 500;
-    line-height: 1.1;
-    letter-spacing: -0.3px;
+    line-height: 1;
+    letter-spacing: -2px;
   }
   .num {
-    font-size: 31px;
+    font-size: var(--fs-card-num);
     font-weight: 400;
+    letter-spacing: -2px;
   }
-  .arrow {
-    margin-left: auto;
+  .card :global(.card-arrow) {
+    width: clamp(28px, 2.9vw, 42px);
+    height: clamp(28px, 2.9vw, 42px);
     transition: transform 0.2s;
   }
-  .card:hover .arrow {
+  .card:hover :global(.card-arrow) {
     transform: translateX(4px);
   }
   .card-tags {
@@ -225,22 +254,77 @@ const floatingTags = [
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: var(--tag-gap);
+  }
+  .card-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: 600px;
   }
   .card-summary {
-    font-size: 14px;
+    font-size: var(--fs-body);
     line-height: 1.6;
   }
-  .card-client {
-    margin-top: auto;
+
+  /* ---------- About teaser */
+  .about-teaser {
+    display: grid;
+    grid-template-columns: minmax(0, 601px) minmax(0, 316px);
+    justify-content: space-between;
+    align-items: end;
+    row-gap: 48px;
+    margin-top: var(--section-gap);
+    padding-right: calc(var(--gutter) + 67px);
+  }
+  .teaser-text-col {
+    display: grid;
+    gap: 24px;
+  }
+  .teaser-label {
+    font-weight: 300;
+  }
+  .teaser-heading {
+    font-size: var(--fs-intro);
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -1.5px;
+  }
+  .teaser-text {
+    font-size: var(--fs-body);
+    line-height: 1.6;
+  }
+  .teaser-image-wrap {
+    border: 1px solid var(--blue);
+  }
+  .teaser-image-wrap :global(.teaser-image) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 316 / 421;
+    object-fit: cover;
+  }
+  .teaser-link {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(301px, 100%);
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 700px) {
     .card {
       grid-template-columns: 1fr;
+      padding: 16px;
     }
-    .card-title {
-      font-size: 22px;
+    .card-cover {
+      max-width: 320px;
+    }
+    .about-teaser {
+      grid-template-columns: 1fr;
+      padding-right: var(--gutter);
+    }
+    .teaser-image-wrap {
+      max-width: 316px;
     }
   }
 </style>
