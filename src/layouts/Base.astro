@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Emma Tysk - Portfolio',
+  description = 'Senior product designer in Stockholm.',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header container">
+      <a href={base}>home</a>
+      <a href={`${base}about`} class="serif-italic">about</a>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer container">
+      <span>emma tysk</span>
+      <nav class="mono">
+        <a href="mailto:emma.tysk@gmail.com">email</a>
+        <a href={`${base}contact`}>contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 20px;
+  }
+
+  .site-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-block: 32px;
+  }
+  .site-footer nav {
+    display: flex;
+    gap: 24px;
+  }
+
+  a:hover {
+    opacity: 0.7;
+  }
+</style>

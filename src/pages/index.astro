@@ -1,0 +1,188 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects } from '../data/projects';
+
+const base = import.meta.env.BASE_URL;
+const floatingTags = [
+  { label: 'app', x: 15, y: 10 },
+  { label: 'motion', x: 47, y: 24 },
+  { label: 'web', x: 83, y: 13 },
+  { label: 'ux/ui', x: 77, y: 78 },
+];
+---
+
+<Base>
+  <section class="hero container">
+    <div class="hero-tags" aria-hidden="true">
+      {
+        floatingTags.map((t) => (
+          <span class="hero-tag serif-italic" style={`left:${t.x}%;top:${t.y}%`}>
+            <span class="dot" />
+            {t.label}
+          </span>
+        ))
+      }
+    </div>
+    <div class="hero-row" aria-hidden="true">
+      <span class="hero-circle">*</span>
+      <span class="hero-tag serif-italic"><span class="dot" />brand</span>
+      <span class="hero-circle">↓</span>
+    </div>
+    <h1 class="hero-name">EMMATYSK</h1>
+  </section>
+
+  <section class="work container" aria-label="Selected work">
+    {
+      projects.map((p, i) => (
+        <a class="card" href={`${base}${p.slug}`}>
+          <div class="card-image" aria-hidden="true" />
+          <div class="card-body">
+            <h2 class="card-title">
+              <span class="serif-italic num">{String(i + 1).padStart(2, '0')}</span>
+              {p.title}
+              <span class="arrow" aria-hidden="true">→</span>
+            </h2>
+            <ul class="card-tags">
+              {p.tags.map((t) => <li class="tag">{t}</li>)}
+            </ul>
+            <p class="card-summary">{p.summary}</p>
+            <p class="mono card-client">@ {p.client}</p>
+          </div>
+        </a>
+      ))
+    }
+  </section>
+</Base>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: min(calc(100svh - 64px), 900px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: 24px;
+  }
+  .hero-tags {
+    position: absolute;
+    inset: 12% var(--gutter) 38% var(--gutter);
+  }
+  .hero-tags .hero-tag {
+    position: absolute;
+  }
+  .hero-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 1.2vw, 12px);
+    margin-bottom: clamp(4px, 1vw, 12px);
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--blue);
+    border-radius: var(--radius-tag);
+    padding: 2px 10px;
+    font-size: clamp(18px, 3.6vw, 26px);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .dot {
+    width: 0.4em;
+    height: 0.4em;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+  }
+  .hero-circle {
+    width: clamp(48px, 10vw, 76px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--blue);
+    color: var(--bg);
+    display: grid;
+    place-items: center;
+    font-size: clamp(28px, 6vw, 44px);
+  }
+  .hero-name {
+    position: relative;
+    font-family: var(--font-display);
+    font-weight: 500;
+    /* Sized so the name spans the width of the page */
+    font-size: clamp(64px, 18.5vw, 280px);
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+    white-space: nowrap;
+  }
+
+  /* Project cards */
+  .work {
+    display: grid;
+    gap: 24px;
+    padding-block: 48px;
+  }
+  .card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 24px;
+    border: 1px solid var(--blue);
+    padding: 16px;
+    transition: background-color 0.2s;
+  }
+  .card:hover {
+    background: rgb(0 30 203 / 0.04);
+  }
+  .card-image {
+    aspect-ratio: 4 / 3;
+    background: var(--white);
+  }
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card-title {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.3px;
+  }
+  .num {
+    font-size: 31px;
+    font-weight: 400;
+  }
+  .arrow {
+    margin-left: auto;
+    transition: transform 0.2s;
+  }
+  .card:hover .arrow {
+    transform: translateX(4px);
+  }
+  .card-tags {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .card-summary {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .card-client {
+    margin-top: auto;
+  }
+
+  @media (max-width: 600px) {
+    .card {
+      grid-template-columns: 1fr;
+    }
+    .card-title {
+      font-size: 22px;
+    }
+  }
+</style>
