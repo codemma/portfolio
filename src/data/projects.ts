@@ -28,6 +28,8 @@ const list = [
       'Rebranding Centi from an outdated agency identity to a modern, credible fintech brand, and designing and building its new website.',
     client: 'Centi',
     coverFit: 'contain',
+    // plays instead of the still image (path inside public/)
+    coverVideo: 'work/centi-brand/jM9P4Wv0nsChpssld25NqFPACjQ.mp4',
   },
   {
     slug: 'centi-workflows',
@@ -79,4 +81,9 @@ const list = [
   },
 ] as const;
 
-export const projects = list.map((p) => ({ coverFit: 'cover' as 'cover' | 'contain', ...p, cover: covers[p.slug] }));
+export const projects = list.map((p) => ({
+  coverFit: 'cover' as 'cover' | 'contain',
+  coverVideo: undefined as string | undefined,
+  ...p,
+  cover: covers[p.slug],
+}));
