@@ -125,7 +125,20 @@ const phonePile = [
   </section>
 </Base>
 
+<script>
+  import { startHeroPhysics } from '../scripts/hero-physics';
+  startHeroPhysics();
+</script>
+
 <style>
+  /* Physics takes over positioning (see scripts/hero-physics.ts): every
+     object is placed with a transform from the top-left of the name box */
+  .hero-pile.is-physics > * {
+    left: 0 !important;
+    top: 0 !important;
+    animation: none !important;
+    will-change: transform;
+  }
   /* ---------- Hero: the name fills the width; objects piled on top */
   .hero {
     padding-top: clamp(120px, 26vw, 380px);
