@@ -80,7 +80,7 @@ const phonePile = [
     {
       projects.map((p, i) => (
         <a class="card grid" href={`${base}${p.slug}`}>
-          <div class="card-cover">
+          <div class:list={['card-cover', { 'is-contain': p.coverFit === 'contain' }]}>
             <Image src={p.cover} alt="" widths={[320, 640]} sizes="320px" loading={i < 2 ? 'eager' : 'lazy'} />
           </div>
           <div class="card-body">
@@ -253,6 +253,10 @@ const phonePile = [
     border-radius: var(--radius-frame);
     overflow: hidden;
     background: rgb(245 245 245 / 0.75);
+  }
+  .card-cover.is-contain :global(img) {
+    object-fit: contain;
+    padding: 8%;
   }
   .card-cover :global(img) {
     width: 100%;

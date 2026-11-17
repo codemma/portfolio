@@ -1,4 +1,4 @@
-// The six case studies shown on the home page, in order.
+// The case studies shown on the home page, in order.
 // `slug` matches the Framer URL and the folder in src/content/work/.
 import centiWorkflows from '../assets/home/centi-workflows.png';
 import adidasMembership from '../assets/home/adidas-membership.png';
@@ -6,6 +6,7 @@ import adidasPdp from '../assets/home/adidas-pdp.png';
 import centiDesignSystem from '../assets/home/centi-design-system.png';
 import aloha from '../assets/home/aloha.png';
 import brezza from '../assets/home/brezza.png';
+import centiBrand from '../assets/home/centi-brand.png';
 
 const covers = {
   'centi-workflows': centiWorkflows,
@@ -14,6 +15,7 @@ const covers = {
   'centi-design-system': centiDesignSystem,
   aloha,
   brezza,
+  'centi-brand': centiBrand,
 };
 
 const list = [
@@ -65,6 +67,16 @@ const list = [
       'A full identity for an Italian restaurant in Uppsala: logo, type, colour, signage, web, and a printed menu.',
     client: 'Brezza',
   },
+  {
+    // Work in progress: only the branding section is finished on Framer.
+    slug: 'centi-brand',
+    title: 'Rebranding Centi',
+    tags: ['Brand identity', 'Motion design', 'Web design'],
+    summary:
+      'Rebranding Centi from an outdated agency identity to a modern, credible fintech brand, and designing and building its new website.',
+    client: 'Centi',
+    coverFit: 'contain',
+  },
 ] as const;
 
-export const projects = list.map((p) => ({ ...p, cover: covers[p.slug] }));
+export const projects = list.map((p) => ({ coverFit: 'cover' as 'cover' | 'contain', ...p, cover: covers[p.slug] }));
