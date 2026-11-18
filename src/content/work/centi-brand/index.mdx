@@ -14,14 +14,13 @@ import Metrics from '../../../components/work/Metrics.astro';
 import Overview from '../../../components/work/Overview.astro';
 import Icon from '../../../components/Icon.astro';
 import LogoCompare from '../../../components/work/LogoCompare.astro';
+import BrowserFrame from '../../../components/work/BrowserFrame.astro';
 import img0 from './OdkCP0mGOWWqkCeeDUiS0Zx19E.png';
 import img1 from './caPEbRkkJDcWc2Q89iuQxsP4mkM.png';
 import img2 from './lcNeFV2PrMz1Ul0anS58dBZdh9Y.png';
 import img3 from './eGrJa6QE2gYulnpZhmdicgYcvWA.png';
 import img4 from './dDKe4VnbuOs34EVZ0KRPYycCMI.png';
 import img5 from './fypXOMoGCuKB2NKkqGHsqYlxRZI.png';
-import img6 from './00vgI4nJWTMQnAnT38EDI9tML7Y.png';
-import img7 from './00vgI4nJWTMQnAnT38EDI9tML7Y.png';
 
 <div class="hero-media">
 <Figure src={img0} alt="" ratio={1.5985} fit="cover" />
@@ -87,7 +86,12 @@ The research process began with workshops where the team and I mapped out what w
 
 The first workshop focused was on collecting information from the broader team on what was working and not, covering everything from usability to our tech support.
 
-<Figure src={img6} alt="" ratio={1.7781} fit="contain" />
+<BrowserFrame clip="work/centi-brand/clips/hero" address="gocenti.com" label="The Centi homepage loading, then the AI assistant drafting an offer in the product preview" />
+
+<Layout kind="row">
+<BrowserFrame clip="work/centi-brand/clips/nav" address="gocenti.com" label="Opening the Product menu and going to the Compliance page" />
+<BrowserFrame clip="work/centi-brand/clips/scroll" address="gocenti.com" label="Scrolling down the Centi homepage" />
+</Layout>
 
 ## motion
 
@@ -101,4 +105,4 @@ Centi solves complex problems: multi-step workflows, approval chains, cap table 
 
 The first workshop focused was on collecting information from the broader team on what was working and not, covering everything from usability to our tech support.
 
-<Figure src={img7} alt="" ratio={1.7781} fit="contain" />
+<BrowserFrame clip="work/centi-brand/clips/flow" address="gocenti.com" label="The animated flow from the first email to the final share register" />

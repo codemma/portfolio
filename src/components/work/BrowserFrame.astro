@@ -1,0 +1,91 @@
+---
+// A screen recording shown inside a simple browser window.
+// `clip` is a base path inside public/ without extension: the folder holds
+// <clip>.webm, <clip>.mp4 and <clip>.jpg (poster), as made by
+// scripts/record-gocenti.mjs. Playback (only while on screen, never with
+// reduced motion) is handled by the script in pages/[slug].astro.
+interface Props {
+  clip: string; // e.g. "work/centi-brand/clips/nav"
+  address: string; // shown in the address bar, e.g. "gocenti.com"
+  label: string; // what the clip shows, for screen readers
+  caption?: string;
+}
+const { clip, address, label, caption } = Astro.props;
+const base = `${import.meta.env.BASE_URL}${clip}`;
+---
+
+<figure class="browser">
+  <div class="browser-window">
+    <div class="browser-bar" aria-hidden="true">
+      <span class="browser-dots"><i></i><i></i><i></i></span>
+      <span class="browser-address mono">{address}</span>
+    </div>
+    <video data-clip muted loop playsinline preload="none" poster={`${base}.jpg`} aria-label={label} width="1600" height="904">
+      <source src={`${base}.webm`} type="video/webm" />
+      <source src={`${base}.mp4`} type="video/mp4" />
+    </video>
+  </div>
+  {caption && <figcaption class="mono">{caption}</figcaption>}
+</figure>
+
+<style>
+  .browser-window {
+    border: 1px solid var(--blue);
+    border-radius: var(--radius-frame);
+    overflow: hidden;
+    background: var(--white);
+  }
+  .browser-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 36px;
+    padding-inline: 14px;
+    border-bottom: 1px solid var(--blue);
+  }
+  .browser-dots {
+    display: flex;
+    gap: 6px;
+  }
+  .browser-dots i {
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--blue);
+    border-radius: 50%;
+  }
+  .browser-address {
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+    padding: 3px 14px;
+    border: 1px solid color-mix(in srgb, var(--blue) 35%, transparent);
+    border-radius: 999px;
+    font-size: 12px;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1600 / 904;
+    background: #fafafa;
+  }
+  figcaption {
+    margin-top: 10px;
+  }
+  @media (max-width: 809px) {
+    .browser-bar {
+      height: 28px;
+      padding-inline: 10px;
+    }
+    .browser-dots i {
+      width: 7px;
+      height: 7px;
+    }
+    .browser-address {
+      font-size: 10px;
+      padding: 2px 10px;
+    }
+  }
+</style>

@@ -85,6 +85,25 @@ const base = import.meta.env.BASE_URL;
 </script>
 
 <script>
+  // Screen recordings (components/work/BrowserFrame.astro): play only while
+  // on screen. With reduced motion they stay on their poster image.
+  const clips = document.querySelectorAll<HTMLVideoElement>('video[data-clip]');
+  if (clips.length && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting) v.play().catch(() => {});
+          else v.pause();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    clips.forEach((v) => io.observe(v));
+  }
+</script>
+
+<script>
   // Show the fixed section bar after the page intro, and mark the current section.
   const nav = document.querySelector<HTMLElement>('[data-case-nav]');
   const intro = document.querySelector('.case-header');
@@ -414,6 +433,10 @@ const base = import.meta.env.BASE_URL;
   .prose > :global(h2 + .l-lead + .l-split),
   .prose > :global(h2 + .l-lead + .l-aside) {
     padding-top: 180px;
+  }
+  /* screen recordings stacked on a pair of them: same gap as between the pair */
+  .prose > :global(.browser + .l-row) {
+    margin-top: 28px;
   }
   .prose :global(.btn-row) {
     margin-top: 34px;
