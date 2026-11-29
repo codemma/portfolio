@@ -44,6 +44,16 @@ const phonePile = [
 ---
 
 <Base>
+  {/* Hide the tags until hero-physics.ts is ready to drop them. Otherwise they
+      play their simple CSS drop first when it loads slowly, and then fall
+      again. Inline, so it's set before they're first drawn. If the physics
+      never starts, they do their CSS drop after all. */}
+  <script is:inline>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('tags-wait');
+      setTimeout(() => document.documentElement.classList.remove('tags-wait'), 8000);
+    }
+  </script>
   <section class="hero wrap" aria-labelledby="hero-name">
     <div class="hero-stage">
       <div class="hero-pile" aria-hidden="true">
@@ -191,6 +201,10 @@ const phonePile = [
     top: 0 !important;
     animation: none !important;
     will-change: transform;
+  }
+  :global(html.tags-wait) .hero-pile:not(.is-physics) > * {
+    visibility: hidden;
+    animation: none !important;
   }
   /* ---------- Hero: the name fills the width; objects piled on top */
   .hero {

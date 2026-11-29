@@ -5,7 +5,11 @@ const KEY = 'wipe-to-about';
 const root = document.documentElement;
 const isAbout = (path: string) => /\/about\/?$/.test(path);
 
-const ms = (name: string) => parseFloat(getComputedStyle(root).getPropertyValue(name)) || 0;
+/** a CSS time in milliseconds. The build writes e.g. 650ms as .65s. */
+const ms = (name: string) => {
+  const value = getComputedStyle(root).getPropertyValue(name).trim();
+  return (parseFloat(value) || 0) * (value.endsWith('ms') ? 1 : 1000);
+};
 /** how long until all columns are in place */
 const coverTime = () => ms('--wipe-move') + (document.querySelectorAll('.page-wipe span').length - 1) * ms('--wipe-stagger');
 
