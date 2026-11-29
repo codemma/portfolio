@@ -5,19 +5,14 @@ tags: ["Brand identity","Print","Web"]
 ---
 
 import Figure from '../../../components/work/Figure.astro';
-import Video from '../../../components/work/Video.astro';
-import Compare from '../../../components/work/Compare.astro';
 import Layout from '../../../components/work/Layout.astro';
-import Quote from '../../../components/work/Quote.astro';
-import Callout from '../../../components/work/Callout.astro';
-import Metrics from '../../../components/work/Metrics.astro';
 import Overview from '../../../components/work/Overview.astro';
-import Icon from '../../../components/Icon.astro';
+import Stage from '../../../components/work/Stage.astro';
+import Step from '../../../components/work/Step.astro';
 import img0 from './I7kXnyKiVoseXI8AWcLDHNgzF8k.png';
 import img1 from './4ogiNzBw25ERKJaCvwOkRT6L1Ss.png';
 import img2 from './1TDN77A1mJ5OYcN5SdLjdmdIMUk.png';
 import img3 from './jUbTp8fpDw1jCiOzclFVt2Cp1aU.png';
-import img4 from './I7kXnyKiVoseXI8AWcLDHNgzF8k.png';
 import img5 from './hqDEhJf3esVoIwz5yuyzhUE18Cs.png';
 import img6 from './IM1L2Ceq6ahM21MzOEMwus36Wg.png';
 import img7 from './TDals0NzKdPo4oggAyCd449POs.png';
@@ -27,19 +22,19 @@ import img8 from './BqSnvRZID0aLDfZ4ZvPoiGBdw.png';
 <Figure src={img0} alt="" ratio={1.7778} fit="cover" />
 </div>
 
-<Overview meta={[{"label":"industry","value":"hospitality"},{"label":"role","value":"brand designer"},{"label":"platforms","value":"print, web"}]}>
-
-### the project
-
-Brezza is an Italian restaurant with a particular focus on wine. The owner wanted the brand to feel contemporary but rooted in tradition, and asked that the inspiration behind the name — "breeze" in Italian — be a visible part of the identity.
-
-I designed the full visual system: logo, type, colour, and applications across the website and printed menus.
-
-<p class="mono">challenges &amp; key learnings</p>
-
-The work needed to hold up in unusually varied contexts: a hero image on a website, embossed on physical menus, printed at small scale on business cards, used in single-color treatments. That meant keeping the linework clean, the proportions tight, and the system flexible enough that each application felt at home rather than borrowed.
-
-</Overview>
+<Overview
+  intro={{
+    label: "the brief",
+    statement: "Contemporary, but rooted in tradition.",
+    text: [
+      "Brezza is an Italian restaurant with a particular focus on wine. The owner wanted the brand to feel contemporary but rooted in tradition, and asked that the inspiration behind the name — “breeze” in Italian — be a visible part of the identity.",
+    ],
+  }}
+  blocks={[
+    { label: "my role", text: "I designed the full visual system: logo, type, colour, and applications across the website and printed menus." },
+    { label: "challenges & key learnings", text: "The work needed to hold up in unusually varied contexts: a hero image on a website, embossed on physical menus, printed at small scale on business cards, used in single-color treatments. That meant keeping the linework clean, the proportions tight, and the system flexible enough that each application felt at home rather than borrowed." },
+  ]}
+/>
 
 ## the brand
 
@@ -49,19 +44,115 @@ A circular seal referencing the kind of stamps and crests found on Italian wine 
 
 </Layout>
 
-<Figure src={img1} alt="" ratio={1.7781} fit="contain" />
+<Stage stacked>
 
-<Figure src={img2} alt="" ratio={1.9934} fit="contain" />
+<Step>
+<Figure slot="media" src={img1} alt="The Brezza mark in six colour combinations" ratio={1.7781} bare />
 
-<Figure src={img3} alt="" ratio={1.5006} fit="contain" />
+### the mark
 
-<Figure src={img4} alt="" ratio={1.7781} fit="contain" />
+The mark has six approved colour combinations, so it works on every background in the palette. It’s never recoloured outside this set.
 
-<Figure src={img5} alt="" ratio={1.7781} fit="contain" />
+<div slot="notes">
+<div>
 
-<Figure src={img6} alt="" ratio={1.5006} fit="contain" />
+#### colours
 
-<Layout kind="row">
-<Figure src={img7} alt="" ratio={1.0000} fit="cover" />
-<Figure src={img8} alt="" ratio={1.0000} fit="cover" />
-</Layout>
+On ink, gold, cream, olive and costiera.
+
+</div>
+<div>
+
+#### one colour
+
+A plain version for single-colour use.
+
+</div>
+</div>
+</Step>
+
+<Step>
+<Figure slot="media" src={img2} alt="The Brezza colour palette and typefaces" ratio={1.9934} bare />
+
+### colour &amp; type
+
+Five colours and three typefaces, each with its own role.
+
+<div slot="notes">
+<div>
+
+#### colours
+
+Brezza gold (primary), costiera (accent), cream (surface), ink (type) and olive (detail).
+
+</div>
+<div>
+
+#### display
+
+Cormorant Garamond Italic.
+
+</div>
+<div>
+
+#### wordmark
+
+Montserrat.
+
+</div>
+<div>
+
+#### body
+
+Manrope.
+
+</div>
+</div>
+</Step>
+
+<Step>
+<Figure slot="media" src={img3} alt="Both sides of the Brezza business card" ratio={1.5006} bare />
+
+### business cards
+
+The mark and wordmark are on the gold side. Contact details are on the ink side, with a small version of the mark in the corner.
+
+<div slot="notes">
+<div>
+
+#### format
+
+85 × 55 mm, uncoated 350 gsm.
+
+</div>
+</div>
+</Step>
+
+<Step>
+<Figure slot="media" src={img5} alt="The reservations page on the Brezza website" ratio={1.7781} bare />
+
+### website
+
+The reservations page pairs a large italic headline with food photography, and the mark sits at the centre of the top bar.
+</Step>
+
+<Step>
+<Figure slot="media" src={img6} alt="The Brezza website on three phones" ratio={1.5006} bare />
+
+### on mobile
+
+The website is responsive, from the home page to the menu and table reservations.
+</Step>
+
+<Step>
+<div slot="media" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', alignItems: 'center', '--media-ar': '2' }}>
+<Figure src={img7} alt="The cover of the evening menu" ratio={1} bare />
+<Figure src={img8} alt="The dish of the day" ratio={1} bare />
+</div>
+
+### menus
+
+The evening menu and the dish of the day are both in olive, with a thin border and the mark.
+</Step>
+
+</Stage>

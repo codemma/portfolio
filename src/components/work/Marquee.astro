@@ -11,11 +11,15 @@ interface Props {
   items: { src: ImageMetadata; alt: string }[];
   /** seconds per image: higher is slower */
   speed?: number;
+  /** width / height of the images */
+  ratio?: number;
+  /** no border */
+  bare?: boolean;
 }
-const { items, speed = 6 } = Astro.props;
+const { items, speed = 6, ratio = 16 / 9, bare } = Astro.props;
 ---
 
-<div class="marquee" data-bleed style={`--count:${items.length};--speed:${speed}s`}>
+<div class:list={['marquee', { 'is-bare': bare }]} data-bleed style={`--count:${items.length};--speed:${speed}s;--ratio:${ratio}`}>
   <div class="marquee-track">
     {
       [0, 1].map((copy) =>
@@ -52,9 +56,13 @@ const { items, speed = 6 } = Astro.props;
   .marquee-item {
     flex: none;
     height: var(--h);
-    aspect-ratio: 16 / 9;
+    aspect-ratio: var(--ratio);
     border: 1px solid var(--blue);
     background: var(--white);
+  }
+  .is-bare .marquee-item {
+    border: 0;
+    background: none;
   }
   .marquee-item :global(img) {
     display: block;

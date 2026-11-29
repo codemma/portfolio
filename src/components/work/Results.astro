@@ -1,0 +1,49 @@
+---
+// A full-width row of results inside a <Stage stacked>, such as what a test
+// showed or how the project turned out: on a light blue background or, with
+// `solid`, in cream on blue. See Panel for its content (the statement is a
+// subheading). Anything inside <Results>…</Results>, such as quotes, comes
+// after it.
+import type { ComponentProps } from 'astro/types';
+import Panel from './Panel.astro';
+
+type Props = ComponentProps<typeof Panel> & { solid?: boolean };
+const { solid, ...panel } = Astro.props;
+---
+
+<div class:list={['results', { 'is-solid': solid }]}>
+  <Panel {...panel} heading />
+  <slot />
+</div>
+
+<style>
+  .results {
+    --statement: clamp(26px, 3vw, 42px);
+    --space: 80px;
+    padding: var(--space) max(var(--gutter), (100vw - var(--content)) / 2);
+    border-block: 1px solid var(--blue);
+    background: color-mix(in srgb, var(--blue) 10%, var(--bg));
+    color: var(--blue);
+  }
+  /* anything after the panel: as much space above it as below it */
+  .results > :global(.panel + *) {
+    margin-top: var(--space);
+  }
+  .results.is-solid {
+    background: var(--blue);
+    color: var(--bg);
+  }
+  /* the frame around all rows already has a line there */
+  .results:first-child {
+    border-top: 0;
+  }
+  .results:last-child,
+  .results:has(+ .results) {
+    border-bottom: 0;
+  }
+  @media (max-width: 809px) {
+    .results {
+      --space: 48px;
+    }
+  }
+</style>

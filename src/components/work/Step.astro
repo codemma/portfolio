@@ -43,6 +43,9 @@ const hasNotes = Astro.slots.has('notes');
   .step-text :global(p) {
     max-width: none;
   }
+  .step-body > :global(p + ul) {
+    margin-top: 12px;
+  }
 
   /* notes: pushed to the bottom, each with a line above it that runs the
      full width of the text column (--text-pad is that column's side padding,
@@ -59,7 +62,7 @@ const hasNotes = Astro.slots.has('notes');
      right (like the project facts and the brand book's value rows) */
   .step-notes > :global(* > *) {
     display: grid;
-    grid-template-columns: 88px minmax(0, 1fr);
+    grid-template-columns: 104px minmax(0, 1fr);
     column-gap: 16px;
     align-items: baseline;
     margin-inline: calc(-1 * var(--text-pad, 0px));

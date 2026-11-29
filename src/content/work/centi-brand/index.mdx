@@ -7,7 +7,6 @@ tags: ["Brand identity","Motion design","Web design","Fintech"]
 import Video from '../../../components/work/Video.astro';
 import Layout from '../../../components/work/Layout.astro';
 import Overview from '../../../components/work/Overview.astro';
-import Icon from '../../../components/Icon.astro';
 import LogoCompare from '../../../components/work/LogoCompare.astro';
 import BrowserFrame from '../../../components/work/BrowserFrame.astro';
 import Highlights from '../../../components/work/Highlights.astro';
@@ -38,19 +37,21 @@ import bb12 from './brandbook/12-primary-colours.png';
 <BrowserFrame clip="work/centi-brand/clips/scroll" address="gocenti.com" label="Scrolling down the new Centi homepage" />
 </div>
 
-<Overview meta={[{"label":"industry","value":"Fin-tech"},{"label":"role","value":"Brand & product designer"},{"label":"platforms","value":"Web (Framer)"}]}>
-
-### the project
-
-Centi's original brand was built by an external agency early on, but it hadn't kept pace with the product. It looked outdated, and it didn't communicate what Centi actually did anymore. For a fintech platform trying to look credible to enterprise clients, that mismatch was a problem: the brand undersold the product.
-
-The rebrand needed to do two things at once: modernize the visual identity and make it clearly and immediately legible what Centi offered, to both prospective clients and their own users.
-
-I led the rebrand end to end, designing the new logo, visual identity, and motion system, then designing and building the new marketing website myself in Framer.
-
-<p class="btn-row"><a class="btn btn--solid" href="https://gocenti.com/" target="_blank" rel="noopener">See it live <Icon name="arrow-right" size={20} /></a></p>
-
-</Overview>
+<Overview
+  intro={{
+    label: "the problem",
+    statement: "The brand undersold the product.",
+    text: [
+      "Centi’s original brand was built by an external agency early on, but it hadn’t kept pace with the product. It looked outdated, and it didn’t communicate what Centi actually did anymore.",
+      "For a fintech platform trying to look credible to enterprise clients, that mismatch was a problem.",
+    ],
+  }}
+  blocks={[
+    { label: "the goal", text: "The rebrand needed to do two things at once: modernize the visual identity and make it clearly and immediately legible what Centi offered, to both prospective clients and their own users." },
+    { label: "my role", text: "I led the rebrand end to end, designing the new logo, visual identity, and motion system, then designing and building the new marketing website myself in Framer." },
+  ]}
+  link={{ href: "https://gocenti.com/", text: "See it live" }}
+/>
 
 ## branding
 

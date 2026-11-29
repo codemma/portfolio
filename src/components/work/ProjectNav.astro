@@ -1,0 +1,270 @@
+---
+// The end of every case study: a band of diagonal lines, then links to the
+// previous project, home and the next project. They follow the order on the
+// home page (data/projects.ts) and loop round, so there's always a previous
+// and a next one.
+// Each link has an arrow: left, up (home) and right. On hover it fills with
+// blue in its arrow's direction, the arrow grows and the title rolls over to
+// italics (like the name on the home page).
+// It joins the footer below it, so the footer's own space and line are removed.
+import { projects } from '../../data/projects';
+
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const n = projects.length;
+const i = projects.findIndex((p) => p.slug === slug);
+const links = {
+  prev: { label: 'previous', project: projects[(i - 1 + n) % n] },
+  next: { label: 'next', project: projects[(i + 1) % n] },
+};
+---
+
+{
+  i >= 0 && (
+    <>
+    <div class="band" aria-hidden="true" />
+    <nav class="project-nav" aria-label="More projects">
+      {(['prev', 'next'] as const).map((dir) => {
+        const { label, project } = links[dir];
+        return (
+          <>
+            {dir === 'next' && (
+              <a class="go home" href={base}>
+                <span class="arrow" aria-hidden="true" />
+                <span class="title">
+                  <span class="face">home</span>
+                  <span class="face italic" aria-hidden="true">
+                    home
+                  </span>
+                </span>
+              </a>
+            )}
+            <a class:list={['go', dir]} href={`${base}${project.slug}`} rel={dir}>
+              <span class="top">
+                <span class="arrow" aria-hidden="true" />
+                <span class="label">{label}</span>
+              </span>
+              <span class="title">
+                <span class="face">{project.title}</span>
+                <span class="face italic" aria-hidden="true">
+                  {project.title}
+                </span>
+              </span>
+            </a>
+          </>
+        );
+      })}
+    </nav>
+    </>
+  )
+}
+
+<style>
+  .project-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(180px, 20vw, 300px) minmax(0, 1fr);
+    border-block: 1px solid var(--blue);
+  }
+  /* the same band as between the sections (pages/[slug].astro). The frame at
+     the end of the page already has a line above it. */
+  .band {
+    height: calc(var(--section-gap) + (var(--fs-display) + 12px) / 2);
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        color-mix(in srgb, var(--blue) 40%, transparent) 0 1px,
+        transparent 1px 12px
+      ),
+      color-mix(in srgb, var(--blue) 10%, transparent);
+  }
+  /* pages that end with loose text or images need some room, and a line */
+  :global(.case:not(:has(> .prose > .stage:last-child)) + .band) {
+    margin-top: clamp(56px, 7vw, 100px);
+    border-top: 1px solid var(--blue);
+  }
+  :global(main:has(.project-nav) + .site-footer) {
+    margin-top: 0;
+    border-top: 0;
+  }
+
+  /* ---------- previous / next */
+  .go {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 72px;
+    min-height: 280px;
+    padding: 36px max(var(--gutter), (100vw - var(--content)) / 2);
+    overflow: hidden;
+    color: var(--blue);
+    background: color-mix(in srgb, var(--white) 55%, transparent);
+  }
+  .prev {
+    padding-right: 28px;
+  }
+  .next {
+    align-items: flex-end;
+    padding-left: 28px;
+    text-align: right;
+  }
+  /* the blue fill, growing in the arrow's direction */
+  .go::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--blue);
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+  .next::before {
+    transform-origin: left;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .next .top {
+    flex-direction: row-reverse;
+  }
+  .label {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    line-height: 1.6;
+  }
+  /* a line with the same small triangle as the arrow at the top of the page */
+  .arrow {
+    position: relative;
+    width: 72px;
+    height: 1px;
+    background: currentColor;
+  }
+  .arrow::after {
+    content: '';
+    position: absolute;
+    top: -2.5px;
+    left: -1px;
+    width: 5px;
+    height: 6px;
+    background: currentColor;
+    clip-path: polygon(100% 0, 0 50%, 100% 100%);
+  }
+  .next .arrow::after {
+    left: auto;
+    right: -1px;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+  /* both versions of the title share one place; the italic one waits below */
+  .title {
+    display: grid;
+    overflow: hidden;
+    font-size: var(--fs-intro);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+  }
+  .face {
+    grid-area: 1 / 1;
+    align-self: end;
+    padding-bottom: 0.15em;
+    text-wrap: balance;
+  }
+  .italic {
+    font-family: var(--font-serif-mono);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.06em;
+    transform: translateY(110%);
+  }
+
+  /* ---------- home: the same, with its arrow pointing up */
+  .home {
+    align-items: center;
+    gap: 20px;
+    padding-inline: 28px;
+    border-inline: 1px solid var(--blue);
+    text-align: center;
+  }
+  .home::before {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+  .home .arrow {
+    width: 1px;
+    height: 72px;
+    /* grows upwards, from a fixed lower end */
+    margin-top: auto;
+  }
+  .home .arrow::after {
+    top: -1px;
+    left: -2.5px;
+    width: 6px;
+    height: 5px;
+    clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  }
+
+  /* ---------- hover and keyboard focus */
+  .go:focus-visible {
+    outline: 2px solid var(--bg);
+    outline-offset: -6px;
+  }
+  .go:is(:hover, :focus-visible) {
+    color: var(--bg);
+  }
+  .go:is(:hover, :focus-visible)::before {
+    transform: none;
+  }
+  .go:not(.home):is(:hover, :focus-visible) .arrow {
+    width: 128px;
+  }
+  .home:is(:hover, :focus-visible) .arrow {
+    height: 128px;
+  }
+  .go:is(:hover, :focus-visible) .face:not(.italic) {
+    transform: translateY(-110%);
+  }
+  .go:is(:hover, :focus-visible) .italic {
+    transform: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .go {
+      transition: color 0.35s ease 0.05s;
+    }
+    .go::before,
+    .arrow,
+    .face {
+      transition:
+        transform 0.5s cubic-bezier(0.65, 0, 0.35, 1),
+        width 0.5s cubic-bezier(0.65, 0, 0.35, 1),
+        height 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+  }
+
+  /* ---------- phones: under each other, home in between */
+  @media (max-width: 809px) {
+    .project-nav {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .go {
+      gap: 32px;
+      min-height: 0;
+      padding: 28px var(--gutter);
+    }
+    .home {
+      gap: 16px;
+      border-inline: 0;
+      border-block: 1px solid var(--blue);
+    }
+    /* no room to grow */
+    .home .arrow,
+    .home:is(:hover, :focus-visible) .arrow {
+      height: 48px;
+    }
+  }
+</style>

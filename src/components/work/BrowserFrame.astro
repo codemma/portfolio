@@ -1,33 +1,45 @@
 ---
-// A screen recording shown inside a simple browser window.
+// A screen recording (`clip`) or an image (`image`) shown inside a simple
+// browser window.
 // `clip` is a base path inside public/ without extension: the folder holds
 // <clip>.webm, <clip>.mp4 and <clip>.jpg (poster), as made by
 // scripts/record-gocenti.mjs. Playback (only while on screen, never with
 // reduced motion) is handled by the script in pages/[slug].astro.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
 interface Props {
-  clip: string; // e.g. "work/centi-brand/clips/nav"
+  clip?: string; // e.g. "work/centi-brand/clips/nav"
+  image?: ImageMetadata;
   address: string; // shown in the address bar, e.g. "gocenti.com"
-  label: string; // what the clip shows, for screen readers
+  label: string; // what the clip or image shows, for screen readers
   caption?: string;
   /** show the clip smaller, with white space around it (0.8 = 80%); for
       clips with a white background */
   size?: number;
 }
-const { clip, address, label, caption, size } = Astro.props;
+const { clip, image, address, label, caption, size } = Astro.props;
 const base = `${import.meta.env.BASE_URL}${clip}`;
 ---
 
-<figure class="browser">
+<figure class="browser" style={image && `--media-ar:${(image.width / (image.height + 36)).toFixed(3)}`}>
   <div class="browser-window">
     <div class="browser-bar" aria-hidden="true">
       <span class="browser-dots"><i></i><i></i><i></i></span>
       <span class="browser-address mono">{address}</span>
     </div>
+    {
+      image && (
+        <Image class="browser-image" src={image} alt={label} widths={[600, 1200].filter((w) => w < image.width).concat(image.width)} sizes="(max-width: 1440px) 100vw, 1440px" />
+      )
+    }
+    {clip && (
     <video data-clip muted loop playsinline preload="none" poster={`${base}.jpg`} aria-label={label} width="1600" height="904" style={size ? `scale:${size};background:none` : undefined}>
       <!-- MP4 first: some iPhones pick WebM but can't play it reliably -->
       <source src={`${base}.mp4`} type="video/mp4" />
       <source src={`${base}.webm`} type="video/webm" />
     </video>
+    )}
   </div>
   {caption && <figcaption class="mono">{caption}</figcaption>}
 </figure>
@@ -75,6 +87,11 @@ const base = `${import.meta.env.BASE_URL}${clip}`;
     height: auto;
     aspect-ratio: 1600 / 904;
     background: #fafafa;
+  }
+  .browser-window :global(.browser-image) {
+    display: block;
+    width: 100%;
+    height: auto;
   }
   figcaption {
     margin-top: 10px;

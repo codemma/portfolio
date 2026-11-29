@@ -5,13 +5,11 @@ tags: ["App design","UX/UI design","E-commerce"]
 ---
 
 import Figure from '../../../components/work/Figure.astro';
-import Video from '../../../components/work/Video.astro';
-import Compare from '../../../components/work/Compare.astro';
 import Layout from '../../../components/work/Layout.astro';
-import Quote from '../../../components/work/Quote.astro';
-import Callout from '../../../components/work/Callout.astro';
-import Metrics from '../../../components/work/Metrics.astro';
 import Overview from '../../../components/work/Overview.astro';
+import Highlights from '../../../components/work/Highlights.astro';
+import Stage from '../../../components/work/Stage.astro';
+import Step from '../../../components/work/Step.astro';
 import Icon from '../../../components/Icon.astro';
 import img0 from './lcOMo8UNSiDO5vuLjGpQt9svaU.png';
 import img1 from './W2ETtggZ79dwzEGOYvjO3UAofGw.png';
@@ -34,173 +32,207 @@ import img15 from './7oIbcF8aq6GyTr3UanTpMH7MHK0.png';
 <Figure src={img0} alt="" ratio={1.4983} fit="cover" />
 </div>
 
-<Overview meta={[{"label":"industry","value":"E-commerce"},{"label":"role","value":"UX research and UI design"},{"label":"platforms","value":"Mobile (iOS and Android)"}]}>
-
-### the project
-
-adiClub is Adidas’ global membership program: 4 levels, each with different rewards and exclusive access. On paper, solid. In practice, members weren’t engaging. They didn’t see the value or understand how it worked.
-
-Adidas then decided to add a brand refresh and a second, spendable currency. On top of an already confusing program, that would have made engagement worse. So we had to make the original system legible first.
-
-I was one of three designers, working with a copywriter. We all shaped the full experience, and I was mainly responsible for the notification flow, the voucher flow and brand implementation.
-
-### impact
-
-Qualitative feedback from members post-launch was strongly positive, particularly around the clarity of level status and membership history.
-
-<Metrics items={[{"value":24,"prefix":"+","suffix":"%","label":"Adiclub visits"},{"value":47,"prefix":"+","suffix":"%","label":"Notification CTR"},{"value":11,"prefix":"+","suffix":"%","label":"Active members"}]} note="3 months pre/post launch." />
-
-</Overview>
+<Overview
+  intro={{
+    label: "the problem",
+    statement: "On paper, solid.\nIn practice, members weren’t engaging.",
+    text: [
+      "adiClub is Adidas’ global membership program: 4 levels, each with different rewards and exclusive access. But members weren’t engaging, because they didn’t see the value or understand how it worked.",
+      "Adidas then decided to add a brand refresh and a second, spendable currency. On top of an already confusing program, that would have made engagement worse. So we had to make the original system legible first.",
+    ],
+  }}
+  blocks={[
+    { label: "my role", text: "I was one of three designers. We all shaped the full experience, and I was mainly responsible for the notification flow, the voucher flow and brand implementation." },
+    { label: "impact", text: "The numbers compare the three months before and after launch. Feedback from members was also strongly positive, particularly around the clarity of level status and membership history." },
+  ]}
+  numbers={[
+    { prefix: "+", value: 24, suffix: "%", label: "adiClub visits" },
+    { prefix: "+", value: 47, suffix: "%", label: "notification CTR" },
+    { prefix: "+", value: 11, suffix: "%", label: "active members" },
+  ]}
+/>
 
 ## adiClub, redesigned
 
 <Layout kind="lead">
 
-adiClub got a full refresh: a new home in the app, a redesigned reward system, history and level status pages, proactive notifications, and a new brand throughout. Below is the shipped result.
+adiClub got a full refresh: a new home in the app, a redesigned reward system, history and level status pages, proactive notifications, and a new brand throughout. It answers the four questions members kept asking: what happened, what can I get, what’s next, and where do I stand.
 
 </Layout>
 
-<Figure src={img1} alt="" ratio={1.9900} fit="contain" caption="(Some) of the final implemented designs" />
+<Stage stacked>
 
-<Layout kind="split" left={704} right={470} gap={28}>
-<Figure src={img2} alt="" ratio={1.4979} fit="cover" />
-<div>
+<Step>
+<Figure slot="media" src={img1} alt="The final designs: profile, membership page, level status, history and buying a voucher" ratio={1.9900} bare />
+
+### the shipped result
+
+Some of the final implemented designs, from the profile and membership page to level status, history and buying a voucher.
+
+</Step>
+
+<Step>
+<Figure slot="media" src={img2} alt="The old profile and membership page, next to the new membership page" ratio={1.4979} bare />
 
 ### from buried feature to first-class destination
 
-adiClub used to live behind an entry point on the profile page. It now has a dedicated section with a direct spot in the bottom nav. The before-and-after says the rest: a flat rewards list on grey became a page that leads with the new brand and surfaces points and level first.
+adiClub used to live behind an entry point on the profile page. It now has a dedicated section with a direct spot in the bottom nav.
+
+<div slot="notes">
+<div>
+
+#### before
+
+A flat rewards list on grey.
 
 </div>
-</Layout>
+<div>
+
+#### after
+
+A page that leads with the new brand and surfaces points and level first.
+
+</div>
+</div>
+</Step>
+
+<Step>
+<div slot="media" style={{ display: 'grid', gridTemplateColumns: '0.816fr 1.353fr', gap: '16px', alignItems: 'center', '--media-ar': '2.17' }}>
+<Figure src={img3} alt="Photography from the new adiClub brand" ratio={0.816} bare />
+<Figure src={img4} alt="The adiClub logo on torn paper, with hand-drawn arrows" ratio={1.353} bare />
+</div>
 
 ### a new brand, doing real work
 
 The new brand was raw and energetic: saturated blue, yellow and white, with documentary photography of real people in motion. The goal wasn’t premium. It was making membership feel like something you’d want to be part of.
 
-<Layout kind="split" left={609} right={569} gap={24}>
-<Figure src={img3} alt="" ratio={0.7622} fit="cover" pad={20} />
-<div>
-
-<Figure src={img4} alt="" ratio={1.4986} fit="cover" />
-
-#### a toolkit of tactile assets
-
 The most distinctive part was texture: hand-drawn arrows, watercolour shapes, crumpled paper, torn edges, ink marks. Assets that felt hand made, not generated. A loyalty program has no obvious home for them, so we used them as a kit for the moments that mattered: rewards, milestones, transitions.
 
-</div>
-</Layout>
+</Step>
 
-#### level up animation
+<Step>
+<Figure slot="media" src={img5} alt="Four frames of the level up animation" ratio={2.2301} bare />
+
+### level up animation
 
 Motion and texture work together. Paper shifts, ink animates in, brand colour floods the screen. A tier change feels like a reward, not a state update.
 
-<Figure src={img5} alt="" ratio={2.2301} fit="contain" />
+</Step>
 
-### designing for engagement &amp; clarity
+<Step>
+<Figure slot="media" src={img6} alt="A notification dot on the profile leads to a card in the membership section" ratio={1.4979} bare />
 
-Members kept asking the same four questions: what happened, what can I get, what’s next, and where do I stand. Here’s how the new experience answers each one.
-
-<Layout kind="split" left={704} right={470} gap={28}>
-<Figure src={img6} alt="" ratio={1.4979} fit="cover" />
-<div>
-
-#### notification flow
+### notification flow
 
 One of my favourite parts of this project to design. The notifications needed to feel like a journey, not a series of disconnected alerts. So we designed a flow that takes you from a notification dot on the profile, into the membership section, and lands on an actionable card explaining what happened and what to do next.
 
 <p class="btn-row"><a class="btn btn--outline" href="https://cloud.protopie.io/p/26fea72491?ui=true&scaleToFit=true&enableHotspotHints=true&cursorType=touch&mockup=true&bgColor=%23F5F5F5&bgImage=undefined&playSpeed=1" target="_blank" rel="noopener">Protopie demo <Icon name="arrow-right" size={20} /></a></p>
 
-</div>
-</Layout>
-
-#### voucher flow
-
-Members trade “points to spend” for vouchers. The brand carries the flow: full-bleed photography, voucher cards using the adiclub colours, and a celebratory moment when the voucher is yours. The confirm step does the explaining. It says what’s deducted, shows the balance before and after, and states that your level won’t be affected. Two currencies, made clear in one screen.
-
-<Figure src={img7} alt="" ratio={1.7676} fit="contain" />
-
-<Layout kind="split" left={704} right={470} gap={28}>
-<Figure src={img8} alt="" ratio={1.4979} fit="cover" />
+<div slot="notes">
 <div>
 
-#### showing what's next
+#### question
 
-One small change that made a big difference: showing users not just their current level benefits, but the ones they could unlock next. The old page only showed what you had. The new one shows what's coming.
+What happened?
 
 </div>
-</Layout>
+</div>
+</Step>
 
-<Layout kind="split" left={704} right={470} gap={28}>
-<Figure src={img9} alt="" ratio={1.4979} fit="cover" />
+<Step>
+<Figure slot="media" src={img7} alt="The voucher flow, from the membership page to a finished voucher" ratio={1.7676} bare />
+
+### voucher flow
+
+Members trade “points to spend” for vouchers. The brand carries the flow: full-bleed photography, voucher cards using the adiClub colours, and a celebratory moment when the voucher is yours. The confirm step says what’s deducted, shows the balance before and after, and states that your level won’t be affected. Two currencies, made clear in one screen.
+
+<div slot="notes">
 <div>
 
-#### membership activity &amp; status
+#### question
 
-For the first time, members had real visibility into their membership. Membership History gave them a full log of points history: what changed, when, why, with both point types in one place. Level Status answered the questions the old experience never did: points to next level, time left at current level, full breakdown of all tiers.
+What can I get?
 
 </div>
-</Layout>
+</div>
+</Step>
+
+<Step>
+<Figure slot="media" src={img8} alt="The old benefits list, next to the new pages with the next levels’ benefits" ratio={1.4979} bare />
+
+### showing what’s next
+
+One small change that made a big difference: showing users not just their current level benefits, but the ones they could unlock next. The old page only showed what you had. The new one shows what’s coming.
+
+<div slot="notes">
+<div>
+
+#### question
+
+What’s next?
+
+</div>
+</div>
+</Step>
+
+<Step>
+<Figure slot="media" src={img9} alt="Membership History and Level Status" ratio={1.4979} bare />
+
+### membership activity &amp; status
+
+For the first time, members had real visibility into their membership. Membership History gave them a full log of points history: what changed, when, why, with both point types in one place. Level Status showed points to next level, time left at current level and a full breakdown of all tiers.
+
+<div slot="notes">
+<div>
+
+#### question
+
+Where do I stand?
+
+</div>
+</div>
+</Step>
+
+</Stage>
 
 ## how we got there
 
 <Layout kind="lead">
 
-The visuals above show the result.<br />
-This section covers the work underneath.
+It started with a two-day kick-off workshop, building on the team’s existing research. We mapped where the experience broke, set the strategy and success metrics, then sketched. The strategy came down to three pillars:
 
 </Layout>
 
-### kick off workshop
+<Highlights items={[
+  { value: "Rewards at the centre", label: "The membership experience is built around rewards, with the rest of the product supporting them." },
+  { value: "Now, always, soon", label: "Something available right now, always and soon, so members always have a reason to come back." },
+  { value: "Membership everywhere", label: "A clear home in the app, and a presence in the rest of the product, where members already are." },
+]} />
 
-Two days, building on the team’s existing research. We mapped where the experience broke, set the strategy and success metrics, then sketched. By the end, the membership page already had its shape, with rewards split into what you could get now and what was coming soon.
+<Stage stacked>
 
-<Figure src={img10} alt="" ratio={1.7914} fit="contain" />
+<Step>
+<Figure slot="media" src={img10} alt="Sketches of the membership page on a whiteboard" ratio={1.7914} bare />
 
-#### what came out
+### kick-off workshop
 
 One question framed everything: “How do I benefit from the program as a whole?” Two risks stood in the way. Members still didn’t see the value, and adding a second currency meant two wallets that could easily confuse them. We also wrote user stories for returning and new members to keep both in view.
 
-<p class="mono">strategy</p>
+By the end, the membership page already had its shape, with rewards split into what you could get now and what was coming soon. We also had three ways to measure success:
 
-<Layout kind="columns">
-<div>
-
-#### rewards at the centre
-
-The membership experience should be built around rewards, with the rest of the product supporting them rather than the other way around.
-
-</div>
-<div>
-
-#### now, always, soon
-
-Rewards needed range. Something available right now, something always available, and something coming soon, so members would always have a reason to come back.
-
-</div>
-<div>
-
-#### membership everywhere
-
-Membership needed a clear home in the app, with surfaces extending into the rest of the product so members would encounter it where they already were.
-
-</div>
-</Layout>
-
-<p class="mono">success metrics</p>
-
-<Layout kind="columns">
+<div slot="notes">
 <div>
 
 #### awareness
 
-Whether members interacted with membership content
+Did members interact with membership content?
 
 </div>
 <div>
 
 #### engagement
 
-Whether they actively participated, redeemed rewards, or used what the program offered
+Did they actively participate, redeem rewards or use what the program offered?
 
 </div>
 <div>
@@ -210,53 +242,93 @@ Whether they actively participated, redeemed rewards, or used what the program o
 NPS and feedback on the rewards themselves.
 
 </div>
-</Layout>
+</div>
+</Step>
 
-### from strategy to focus areas
+<Step>
+<Figure slot="media" src={img11} alt="The membership page with all rewards available, and with only a few" ratio={1.5} bare />
 
-The pillars turned into focus areas. Each was a surface that had to show different things depending on a member’s status, points and history.
+### what about the edge cases?
 
-<Layout kind="split" left={720} right={454} gap={28}>
-<Figure src={img11} alt="" ratio={1.4575} fit="cover" pad={20} />
-<div>
-
-#### what about the edgecases?
+The pillars turned into focus areas, each a surface that had to show different things depending on a member’s status, points and history.
 
 “Now, always, soon” meant designing for sparse rewards too. For someone who just joined, or whose points are about to expire, empty and sad states are the default. So we designed for them from the start.
 
+</Step>
+
+<Step>
+{/* multiply: the image's white background takes the box's colour */}
+<div slot="media" style={{ mixBlendMode: 'multiply', '--media-ar': '1.991' }}>
+<Figure src={img12} alt="Existing and new transactions, combined into Membership History" ratio={1.9901} bare />
 </div>
-</Layout>
 
-#### where did my points go?
+### where did my points go?
 
-“Rewards at the centre” meant making rewards understandable, not just present. Members couldn’t see how their points changed or why. You got a notification, and that was it. With a more complex points system coming, that gap would only grow. That’s what drove Membership History.
+“Rewards at the centre” meant making rewards understandable, not just present. Members couldn’t see how their points changed or why. You got a notification, and that was it. With a more complex points system coming, that gap would only grow.
 
-<Figure src={img12} alt="" ratio={1.9901} fit="contain" />
-
-<Layout kind="split" left={720} right={454} gap={28}>
-<Figure src={img13} alt="" ratio={1.4575} fit="cover" pad={20} />
+<div slot="notes">
 <div>
 
-#### why does my level matter?
+#### solution
 
-Members didn’t know what their level meant, what it unlocked, or that it could expire. The page had to map every dynamic detail: current and next level, points needed, progress, duration, requalification, upgrade and downgrade messaging. Some of it gets tricky. A member can be closer to levelling up than requalifying, so the design surfaces whichever is more achievable.
+Membership History.
 
 </div>
-</Layout>
+</div>
+</Step>
 
-<Layout kind="split" left={720} right={454} gap={28}>
-<Figure src={img14} alt="" ratio={1.0000} fit="cover" pad={20} />
+<Step>
+<Figure slot="media" src={img13} alt="Notes on everything the level page needed to show" ratio={1.4995} bare />
+
+### why does my level matter?
+
+Members didn’t know what their level meant, what it unlocked, or that it could expire. The page had to map every dynamic detail: current and next level, points needed, progress, duration, requalification, upgrade and downgrade messaging.
+
+<div slot="notes">
 <div>
 
-#### why are there two kinds of points?
+#### solution
 
-A second point type was a naming problem before a UI one. The most self-explanatory description was the plainest: “points to spend.” Not creative, intentional. A coin icon with the Adidas logo helps members tell the two apart at a glance.
+A member can be closer to levelling up than requalifying, so the design surfaces whichever is more achievable.
 
 </div>
-</Layout>
+</div>
+</Step>
 
-#### did something just happen?
+<Step>
+<Figure slot="media" src={img14} alt="Concept showing where points to spend appear" ratio={1} bare />
 
-Members had no way to know what was happening in real time. A level change only showed if you opened your profile. I mapped every scenario that could trigger a notification, including several firing at once, then rethought each one. Instead of “this just happened,” they explain what changed, what to do next, and give members agency.
+### why are there two kinds of points?
 
-<Figure src={img15} alt="" ratio={1.4395} fit="contain" caption="slice from notifications exploration in Figma" />
+A second point type was a naming problem before a UI one.
+
+<div slot="notes">
+<div>
+
+#### solution
+
+The plainest description was the most self-explanatory: “points to spend.” Not creative, intentional. A coin icon with the Adidas logo helps members tell the two apart at a glance.
+
+</div>
+</div>
+</Step>
+
+<Step>
+<Figure slot="media" src={img15} alt="A slice of the notifications exploration in Figma" ratio={1.4395} caption="slice from notifications exploration in Figma" bare />
+
+### did something just happen?
+
+Members had no way to know what was happening in real time. A level change only showed if you opened your profile. I mapped every scenario that could trigger a notification, including several firing at once, then rethought each one.
+
+<div slot="notes">
+<div>
+
+#### solution
+
+Instead of “this just happened,” they explain what changed, what to do next, and give members agency.
+
+</div>
+</div>
+</Step>
+
+</Stage>

@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import ProjectNav from '../components/work/ProjectNav.astro';
 import SectionHeading from '../components/work/SectionHeading.astro';
 import { projects } from '../data/projects';
 
@@ -30,7 +31,10 @@ const base = import.meta.env.BASE_URL;
         sections.map((s) => (
           <li>
             <a href={`#${s.slug}`} data-section-link={s.slug}>
-              {s.text}
+              <span>{s.text}</span>
+              <span class="italic" aria-hidden="true">
+                {s.text}
+              </span>
             </a>
           </li>
         ))
@@ -60,6 +64,8 @@ const base = import.meta.env.BASE_URL;
       <Content components={{ h2: SectionHeading }} />
     </div>
   </article>
+
+  <ProjectNav slug={entry.id} />
 </Base>
 
 <script>
@@ -86,9 +92,11 @@ const base = import.meta.env.BASE_URL;
 
 <script>
   import { startCompares } from '../scripts/compare';
+  import { startCountUps } from '../scripts/count-up';
   import { startReplays } from '../scripts/replay';
   import { startStages } from '../scripts/stage';
   startCompares();
+  startCountUps();
   startReplays();
   startStages();
 </script>
@@ -122,12 +130,26 @@ const base = import.meta.env.BASE_URL;
   const intro = document.querySelector('.case-header');
   if (nav && intro) {
     new IntersectionObserver(([e]) => nav.classList.toggle('is-visible', !e.isIntersecting)).observe(intro);
+    const list = nav.querySelector('ul');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const links = [...nav.querySelectorAll<HTMLAnchorElement>('[data-section-link]')];
     const targets = links.map((l) => document.getElementById(l.dataset.sectionLink!)).filter(Boolean) as HTMLElement[];
     const update = () => {
       let current = targets[0]?.id;
       for (const t of targets) if (t.getBoundingClientRect().top < window.innerHeight * 0.35) current = t.id;
-      links.forEach((l) => l.classList.toggle('is-current', l.dataset.sectionLink === current));
+      for (const l of links) {
+        const on = l.dataset.sectionLink === current;
+        // on phones the names can be wider than the bar: bring the new one into view
+        if (on && list && !l.classList.contains('is-current')) {
+          const left = l.getBoundingClientRect().left - list.getBoundingClientRect().left + list.scrollLeft;
+          list.scrollTo({ left: left - 24, behavior: still ? 'auto' : 'smooth' });
+        }
+        l.classList.toggle('is-current', on);
+        if (on) l.setAttribute('aria-current', 'true');
+        else l.removeAttribute('aria-current');
+      }
+      const room = document.documentElement.scrollHeight - innerHeight;
+      nav.style.setProperty('--progress', String(room > 0 ? Math.min(1, scrollY / room) : 0));
     };
     addEventListener('scroll', update, { passive: true });
     update();
@@ -135,16 +157,18 @@ const base = import.meta.env.BASE_URL;
 </script>
 
 <style>
-  /* ---------- fixed section bar (Framer: 58px tall, Manrope 16, 20px gaps) */
+  /* ---------- fixed section bar (58px tall): a square back button with a
+     line after it, then the sections. The current one is in italics, and the
+     bar's bottom line fills up as you move down the page. */
   .case-nav {
     position: fixed;
     inset: 0 0 auto;
     z-index: 10;
     display: flex;
-    align-items: center;
+    align-items: stretch;
     height: 58px;
     background: var(--bg);
-    border-bottom: 1px solid var(--blue-50);
+    border-bottom: 1px solid var(--blue);
     font-size: 16px;
     transform: translateY(-100%);
     transition: transform 0.3s ease;
@@ -152,31 +176,98 @@ const base = import.meta.env.BASE_URL;
   .case-nav.is-visible {
     transform: none;
   }
+  .case-nav::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: var(--blue);
+    transform: scaleX(var(--progress, 0));
+    transform-origin: left;
+    pointer-events: none;
+  }
   .case-nav-back {
+    position: relative;
+    isolation: isolate;
+    flex: none;
     display: grid;
     place-items: center;
     width: 58px;
-    height: 58px;
+    border-right: 1px solid var(--blue);
+    overflow: hidden;
+  }
+  /* fills with blue in the arrow's direction, like the links at the end */
+  .case-nav-back::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--blue);
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+  .case-nav-back:is(:hover, :focus-visible) {
+    color: var(--bg);
+  }
+  .case-nav-back:is(:hover, :focus-visible)::before {
+    transform: none;
+  }
+  .case-nav-back:focus-visible {
+    outline-color: var(--bg);
+    outline-offset: -6px;
   }
   .case-nav-back :global(.back-arrow) {
     transform: rotate(180deg);
-    transition: transform 0.2s;
-  }
-  .case-nav-back:hover :global(.back-arrow) {
-    transform: rotate(180deg) translateX(3px);
   }
   .case-nav ul {
     list-style: none;
     display: flex;
-    gap: 20px;
-    padding: 16px 24px 16px 2px;
+    align-items: center;
+    gap: 28px;
+    margin: 0;
+    padding: 0 24px;
     overflow-x: auto;
+    scrollbar-width: none;
     white-space: nowrap;
   }
-  .case-nav a[data-section-link]:hover,
-  .case-nav a.is-current {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  .case-nav ul::-webkit-scrollbar {
+    display: none;
+  }
+  /* both versions of a name share one place (as wide as the widest, so
+     nothing moves); the italic one waits below */
+  .case-nav a[data-section-link] {
+    display: grid;
+    overflow: hidden;
+    line-height: 1.5;
+  }
+  .case-nav a[data-section-link] > span {
+    grid-area: 1 / 1;
+    padding-inline: 2px;
+  }
+  .case-nav .italic {
+    font-family: var(--font-serif-mono);
+    font-size: 1.06em;
+    font-style: italic;
+    letter-spacing: -0.04em;
+    transform: translateY(110%);
+  }
+  .case-nav a:is(.is-current, :hover) > span:not(.italic) {
+    transform: translateY(-110%);
+  }
+  .case-nav a:is(.is-current, :hover) > .italic {
+    transform: none;
+  }
+  .case-nav a[data-section-link]:focus-visible {
+    outline-offset: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .case-nav-back {
+      transition: color 0.3s ease;
+    }
+    .case-nav-back::before,
+    .case-nav a[data-section-link] > span {
+      transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+    }
   }
 
   /* ---------- page intro: label, then centered intro + tags, 180px apart */
@@ -365,7 +456,7 @@ const base = import.meta.env.BASE_URL;
      bottom line of the section above down to the line through the next
      number box (which sits on top of it). */
   .prose > :global(.stage + h2::before),
-  .prose:has(> .stage) > :global(.overview + h2::before) {
+  .prose:has(> .overview) > :global(.overview + h2::before) {
     content: '';
     position: absolute;
     z-index: 0;
@@ -384,35 +475,33 @@ const base = import.meta.env.BASE_URL;
     pointer-events: none;
   }
   .prose > :global(.stage + h2 .sec-head),
-  .prose:has(> .stage) > :global(.overview + h2 .sec-head) {
+  .prose:has(> .overview) > :global(.overview + h2 .sec-head) {
     z-index: 1;
   }
 
-  /* Pages with the new section frames: the project overview sits in a
-     full-width band with a light fill and lines above and below. */
-  .prose:has(> .stage) {
+  /* The project overview sits in a full-width blue band. */
+  .prose:has(> .overview) {
     /* how far the hero box reaches down over the overview band */
     --overlap: 120px;
   }
-  .prose:has(> .stage) > :global(.overview) {
+  .prose:has(> .overview) > :global(.overview) {
     position: relative;
     isolation: isolate;
     padding-block: calc(90px + var(--overlap)) 90px;
   }
   /* the hero sits on top of the overview band */
-  .prose:has(> .stage) > :global(.hero-media) {
+  .prose:has(> .overview) > :global(.hero-media) {
     position: relative;
     z-index: 1;
     margin-bottom: calc(-1 * var(--overlap));
   }
-  .prose:has(> .stage) > :global(.overview::after) {
+  .prose:has(> .overview) > :global(.overview::after) {
     content: '';
     position: absolute;
     z-index: -1;
     inset: 0 auto 0 calc(50% - 50vw);
     width: 100vw;
-    border-block: 1px solid var(--blue);
-    background: color-mix(in srgb, var(--white) 55%, transparent);
+    background: var(--blue);
   }
   .prose > :global(h2) {
     position: relative;
@@ -571,10 +660,10 @@ const base = import.meta.env.BASE_URL;
     .prose > :global(.hero-media) {
       margin-bottom: 190px;
     }
-    .prose:has(> .stage) {
+    .prose:has(> .overview) {
       --overlap: 56px;
     }
-    .prose:has(> .stage) > :global(.overview) {
+    .prose:has(> .overview) > :global(.overview) {
       padding-block: calc(56px + var(--overlap)) 56px;
     }
   }

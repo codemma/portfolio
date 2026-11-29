@@ -14,8 +14,10 @@ interface Props {
   fit?: 'contain' | 'cover';
   /** inner padding between frame and image (Framer uses 20px on some images) */
   pad?: number;
+  /** no border or background, e.g. for phone screens on a see-through image */
+  bare?: boolean;
 }
-const { src, alt = '', caption, ratio: frameRatio, fit = 'contain', pad } = Astro.props;
+const { src, alt = '', caption, ratio: frameRatio, fit = 'contain', pad, bare } = Astro.props;
 // A contained image's frame hugs the picture: it takes the image's own
 // proportions rather than the Framer frame's, so there are no empty bands
 // (unless there's padding around it, where the Framer frame is kept).
@@ -24,7 +26,7 @@ const style = [ratio && `--ratio:${ratio};--fit:${fit}`, pad && `padding:${pad}p
 ---
 
 <figure class="figure" style={ratio ? `--media-ar:${ratio}` : undefined}>
-  <div class:list={['frame', 'figure-frame', { 'has-ratio': ratio }]} style={style}>
+  <div class:list={['frame', 'figure-frame', { 'has-ratio': ratio }, { 'is-bare': bare }]} style={style}>
     <Image src={src} alt={alt} widths={[600, 1200, 2000].filter((w) => w < src.width).concat(src.width)} sizes="(max-width: 900px) 100vw, 1200px" />
   </div>
   {caption && <figcaption class="mono">{caption}</figcaption>}
@@ -33,6 +35,11 @@ const style = [ratio && `--ratio:${ratio};--fit:${fit}`, pad && `padding:${pad}p
 <style>
   .figure-frame {
     background: var(--white);
+  }
+  .figure-frame.is-bare {
+    border: 0;
+    border-radius: 0;
+    background: none;
   }
   .figure-frame :global(img) {
     width: 100%;

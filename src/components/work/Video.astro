@@ -4,15 +4,57 @@
 interface Props {
   src: string; // path inside public/, e.g. "work/adidas-pdp/clip.mp4"
   caption?: string;
+  /** no border, and cut to a square (which also hides the thin dark edge some clips have) */
+  square?: boolean;
+  /** Show only these parts of the video, e.g. phone screens, without the
+      background around them. Each shape is the x, y of its four corners
+      (clockwise from the top left), in the video's own pixels. They're cut out
+      and outlined in blue; the video itself isn't changed. */
+  cutout?: { width: number; height: number; radius: number; shapes: number[][] };
 }
-const { src, caption } = Astro.props;
+const { src, caption, square, cutout } = Astro.props;
+
+/** a four-sided shape with rounded corners, as an SVG path */
+function rounded(c: number[], radius: number) {
+  const point = (i: number) => [c[(i % 4) * 2], c[(i % 4) * 2 + 1]];
+  const towards = ([ax, ay]: number[], [bx, by]: number[]) => {
+    const t = radius / Math.hypot(bx - ax, by - ay);
+    return `${(ax + (bx - ax) * t).toFixed(1)} ${(ay + (by - ay) * t).toFixed(1)}`;
+  };
+  return (
+    [0, 1, 2, 3]
+      .map((i) => {
+        const corner = point(i);
+        return `${i ? 'L' : 'M'}${towards(corner, point(i + 3))}Q${corner.join(' ')} ${towards(corner, point(i + 1))}`;
+      })
+      .join('') + 'Z'
+  );
+}
+const path = cutout?.shapes.map((s) => rounded(s, cutout.radius)).join('');
+const viewBox = cutout && `0 0 ${cutout.width} ${cutout.height}`;
+// the cut-out uses fractions of the video's size, so it fits at any size (a
+// mask image would be rounded to whole pixels and leave a thin line)
+const clipId = cutout && `cutout-${src.split('/').pop()!.replace(/\W/g, '')}`;
+
 const url = `${import.meta.env.BASE_URL}${src}`;
 ---
 
-<figure class="video">
-  <div class="frame">
+<figure class:list={['video', { 'is-cutout': cutout }]}>
+  <div class:list={['frame', { 'is-square': square }]} style={clipId && `clip-path:url(#${clipId})`}>
     <video src={url} poster={url.replace(/\.mp4$/, '.jpg')} autoplay muted loop playsinline preload="metadata"></video>
   </div>
+  {
+    cutout && (
+      <svg class="outlines" viewBox={viewBox} preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <clipPath id={clipId} clipPathUnits="objectBoundingBox">
+            <path d={path} transform={`scale(${1 / cutout.width} ${1 / cutout.height})`} />
+          </clipPath>
+        </defs>
+        <path d={path} />
+      </svg>
+    )
+  }
   {caption && <figcaption class="mono">{caption}</figcaption>}
 </figure>
 
@@ -21,6 +63,31 @@ const url = `${import.meta.env.BASE_URL}${src}`;
     width: 100%;
     height: auto;
     display: block;
+  }
+  .is-cutout {
+    position: relative;
+  }
+  /* also covers any background left along the edges */
+  .outlines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 3px;
+    pointer-events: none;
+  }
+  .is-square {
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 0;
+    overflow: hidden;
+  }
+  .is-square video {
+    height: 100%;
+    object-fit: cover;
+    scale: 1.015;
   }
   figcaption {
     margin-top: 10px;

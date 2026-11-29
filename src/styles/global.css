@@ -351,39 +351,6 @@ summary:focus-visible {
   }
 }
 
-/* ---------- label rows: a small mono label on the left, its text on the
-   right, with a line between rows (project overview, like the solution /
-   impact notes in case study steps) */
-.label-rows > div {
-  display: grid;
-  grid-template-columns: 104px minmax(0, 1fr);
-  column-gap: 16px;
-  align-items: baseline;
-  padding-block: 20px;
-  border-top: 1px solid var(--blue);
-}
-.label-rows > div:last-child {
-  border-bottom: 1px solid var(--blue);
-}
-.label-rows .label {
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono);
-  line-height: 1.6;
-}
-.label-rows p {
-  margin: 0;
-  max-width: none;
-}
-.label-rows p + p {
-  margin-top: 0.75em;
-}
-@media (max-width: 809px) {
-  .label-rows > div {
-    grid-template-columns: 1fr;
-    row-gap: 6px;
-  }
-}
-
 /* Clips play by themselves (scripts/autoplay.ts). If a phone blocks one, show
    its still image without the browser's own play button. */
 video::-webkit-media-controls-start-playback-button {

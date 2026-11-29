@@ -1,0 +1,81 @@
+---
+// Four square images or clips, for a Step's media. Wide screens: a 2 x 2 grid.
+// Phones: a row that keeps sliding slowly to the right, edge to edge (like
+// Marquee). Each item slides on its own and starts over on the left while it's
+// out of sight, so nothing is shown twice: copies of a clip would load twice
+// and wouldn't be in step with each other.
+// With reduced motion the row stands still and can be scrolled sideways.
+---
+
+<div class="visuals"><slot /></div>
+
+<style>
+  .visuals {
+    /* used by Stage: higher = larger (1 = as tall as fits on the screen) */
+    --media-ar: 1.2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 809px) {
+    .visuals {
+      /* four items (and gaps) have to be wider than the screen plus one item */
+      --w: max(240px, 35vw);
+      --gap: 12px;
+      position: relative;
+      display: block;
+      width: 100vw !important;
+      height: var(--w);
+      margin-inline: calc(-1 * var(--gutter));
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    }
+    .visuals > :global(*) {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: var(--w);
+      margin: 0;
+    }
+  }
+  @media (max-width: 809px) and (prefers-reduced-motion: no-preference) {
+    .visuals > :global(*) {
+      --time: 24s;
+      animation: visuals-slide var(--time) linear infinite;
+      will-change: transform;
+    }
+    /* spread out evenly over the loop */
+    .visuals > :global(:nth-child(2)) {
+      animation-delay: calc(var(--time) * -0.25);
+    }
+    .visuals > :global(:nth-child(3)) {
+      animation-delay: calc(var(--time) * -0.5);
+    }
+    .visuals > :global(:nth-child(4)) {
+      animation-delay: calc(var(--time) * -0.75);
+    }
+  }
+  @keyframes visuals-slide {
+    from {
+      transform: translateX(calc(-1 * var(--w)));
+    }
+    to {
+      transform: translateX(calc(3 * var(--w) + 4 * var(--gap)));
+    }
+  }
+  @media (max-width: 809px) and (prefers-reduced-motion: reduce) {
+    .visuals {
+      display: flex;
+      gap: var(--gap);
+      height: auto;
+      padding-inline: var(--gutter);
+      overflow-x: auto;
+      mask-image: none;
+    }
+    .visuals > :global(*) {
+      position: static;
+      flex: none;
+    }
+  }
+</style>

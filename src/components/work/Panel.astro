@@ -1,0 +1,233 @@
+---
+// A large statement with its story next to it (and a button, if there's
+// something to open), then a row of short texts, and, optionally, a row of big
+// numbers that count up (scripts/count-up.ts), with thin lines in between.
+// Used on a coloured background by Overview and Results: the lines take the
+// text's colour.
+import Icon from '../Icon.astro';
+
+export interface Block {
+  label: string;
+  text: string;
+}
+export interface Props {
+  /** `statement` is the main point; `text` (its paragraphs) tells all of it */
+  intro: { label: string; statement: string; text: string[] };
+  blocks: Block[];
+  numbers?: { value: number; prefix?: string; suffix?: string; label: string }[];
+  /** a button below the story; links starting with / are files on this site */
+  link?: { href: string; text: string };
+  /** make the statement a subheading (the overview isn't one) */
+  heading?: boolean;
+}
+const { intro, blocks, numbers, link, heading } = Astro.props;
+const Statement = heading ? 'h3' : 'p';
+const href = link?.href.startsWith('/') ? import.meta.env.BASE_URL + link.href.slice(1) : link?.href;
+---
+
+<div class="panel">
+  <div class="intro">
+    <div class="cell">
+      <p class="label">{intro.label}</p>
+      <Statement class="statement">{intro.statement}</Statement>
+    </div>
+    <div class="story">
+      {intro.text.map((t) => <p class="text">{t}</p>)}
+      {
+        link && (
+          <p class="link">
+            <a class="btn btn--outline" href={href} target="_blank" rel="noopener">
+              {link.text}
+              <Icon name="arrow-right" size={20} />
+            </a>
+          </p>
+        )
+      }
+    </div>
+  </div>
+  <div class:list={['row', 'texts', { 'is-last': !numbers, 'is-four': blocks.length === 4 }]}>
+    {
+      blocks.map((t) => (
+        <div class="cell">
+          <p class="label">{t.label}</p>
+          <p class="text">{t.text}</p>
+        </div>
+      ))
+    }
+  </div>
+  {
+    numbers && (
+      <ul class="row numbers">
+        {
+          numbers.map((n) => (
+            <li class="cell">
+              {/* the moving number is hidden from screen readers */}
+              <strong>
+                <span class="sr">{`${n.prefix ?? ''}${n.value}${n.suffix ?? ''}`}</span>
+                <span aria-hidden="true">{n.prefix}<span data-count={n.value}>{n.value}</span>{n.suffix}</span>
+              </strong>
+              <span class="text">{n.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+    )
+  }
+</div>
+
+<style>
+  .panel .label,
+  .panel .text,
+  .panel .statement {
+    max-width: none;
+    margin: 0;
+  }
+  .panel .label {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    line-height: 1.6;
+  }
+  .panel .text {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .cell {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    margin: 0;
+  }
+  .panel .intro {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 56px;
+    align-items: start;
+    margin: 0;
+    padding-bottom: 72px;
+  }
+  .panel .statement {
+    color: inherit;
+    font-family: var(--font-body);
+    font-size: var(--statement, clamp(30px, 3.6vw, 52px));
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+    /* \n in the statement starts a new line */
+    white-space: pre-line;
+  }
+  /* the story starts level with the statement (below its label) */
+  .story {
+    display: grid;
+    gap: 1em;
+    padding-top: calc(var(--fs-mono) * 1.6 + 16px);
+  }
+  .panel .story .text {
+    font-size: 18px;
+  }
+  .panel .link {
+    margin: 12px 0 0;
+  }
+  .panel .btn {
+    border-color: var(--bg);
+  }
+  .panel .btn:focus-visible {
+    outline-color: var(--bg);
+  }
+  /* columns with lines between them */
+  .panel .row {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid currentColor;
+    list-style: none;
+  }
+  .row .cell {
+    padding: 28px;
+  }
+  .row .cell:first-child {
+    padding-left: 0;
+  }
+  .row .cell:last-child {
+    padding-right: 0;
+  }
+  .row .cell + .cell {
+    border-left: 1px solid currentColor;
+  }
+  .panel .numbers,
+  .panel .is-last {
+    border-bottom: 1px solid currentColor;
+  }
+  .numbers strong {
+    font-family: var(--font-serif-mono);
+    font-size: clamp(40px, 8.4vw, 120px);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.06em;
+  }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* four texts need more room: two by two */
+  @media (min-width: 810px) and (max-width: 1199px) {
+    .panel .is-four {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .is-four .cell:nth-child(odd) {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .is-four .cell:nth-child(even) {
+      padding-right: 0;
+    }
+    .is-four .cell:nth-child(n + 3) {
+      border-top: 1px solid currentColor;
+    }
+  }
+
+  @media (max-width: 809px) {
+    .panel .intro {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 24px;
+      padding-bottom: 40px;
+    }
+    .story {
+      padding-top: 0;
+    }
+    .panel .story .text {
+      font-size: 16px;
+    }
+    .panel .texts {
+      grid-auto-flow: row;
+    }
+    .texts .cell {
+      padding: 24px 0;
+    }
+    .texts .cell + .cell {
+      border-top: 1px solid currentColor;
+      border-left: 0;
+    }
+    /* the three numbers stay side by side */
+    .numbers .cell {
+      padding: 24px 10px;
+    }
+    .panel .numbers .text {
+      font-size: 14px;
+    }
+    .numbers strong {
+      font-size: clamp(34px, 10.5vw, 72px);
+    }
+  }
+</style>
