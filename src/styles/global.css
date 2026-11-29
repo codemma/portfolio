@@ -13,7 +13,7 @@
   --bg: #f4f1ea;
   --black: #000;
   --white: #fff;
-  /* fill of the falling hero tags: the outlined name tiles' colour, but solid,
+  /* fill of the falling hero tags and the project cards: the outlined name tiles' colour, but solid,
      so overlapping tags don't show through each other */
   --pill-bg: color-mix(in srgb, var(--white) 55%, var(--bg));
   --blue-50: rgb(0 30 203 / 0.5); /* divider under card titles */
@@ -276,26 +276,6 @@ summary:focus-visible {
   overflow: hidden;
 }
 
-/* Faint vertical grid behind About (Framer: 9 lines, 150px apart,
-   fading from transparent to 15% blue) */
-.grid-lines {
-  position: fixed;
-  inset: 50px 0 auto;
-  height: 800px;
-  pointer-events: none;
-  z-index: -1;
-}
-.grid-lines .wrap {
-  height: 100%;
-  display: flex;
-  justify-content: space-between;
-}
-.grid-lines span {
-  width: 1px;
-  height: 100%;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0), rgb(0 30 203 / 0.15));
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -330,7 +310,7 @@ summary:focus-visible {
   stroke-dasharray: 1;
 }
 :is(.tips-in, .is-play) .tip {
-  --d: calc(var(--i, 0) * 0.28s);
+  --d: calc(var(--i, 0) * 0.4s);
 }
 :is(.tips-in, .is-play) .tip-dot {
   transition: scale 0.35s cubic-bezier(0.34, 1.7, 0.64, 1) var(--d);

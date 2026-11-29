@@ -275,7 +275,7 @@ const phonePile = [
     }
   }
 
-  /* ---------- Project cards (Framer: white, 1px border, 24px padding, 16px apart) */
+  /* ---------- Project cards (the falling tags' colour, 1px border, 24px padding, 16px apart) */
   .work {
     display: grid;
     gap: 16px;
@@ -283,7 +283,7 @@ const phonePile = [
   /* card = 12-column grid: cover in columns 1-4, text in 5-12 */
   .card {
     padding: 24px;
-    background: var(--white);
+    background: var(--pill-bg);
     border: 1px solid var(--blue);
     transition: box-shadow 0.2s, transform 0.2s;
   }
@@ -296,12 +296,13 @@ const phonePile = [
     aspect-ratio: 1;
     border-radius: var(--radius-frame);
     overflow: hidden;
-    background: rgb(245 245 245 / 0.75);
   }
   /* animated logo: a bit smaller inside the frame, and the video's dark grey
-     pushed to (near) black — whites stay white */
+     pushed to (near) black. Its white background takes the card's colour
+     (multiply). */
   .card-cover:has(.card-video) {
-    background: var(--white);
+    isolation: isolate;
+    background: var(--pill-bg);
   }
   .card-video {
     display: block;
@@ -310,6 +311,7 @@ const phonePile = [
     object-fit: cover;
     transform: scale(0.78);
     filter: contrast(1.45);
+    mix-blend-mode: multiply;
   }
   .card-cover.is-contain :global(img) {
     object-fit: contain;

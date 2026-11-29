@@ -5,9 +5,13 @@ import claude from '../assets/about/claude.png';
 import github from '../assets/about/github.png';
 import vscode from '../assets/about/vscode.png';
 import linear from '../assets/about/linear.png';
+import lottie from '../assets/about/lottie.png';
+import protopie from '../assets/about/protopie.png';
 
 export const intro = {
-  heading: "i'm a designer, photographer , and second hand digger",
+  /** the second part is in cursive, with an arrow from `aside` pointing to
+   *  it; the last part stays together on one line when it fits */
+  heading: ["i'm a designer, ", 'photographer', 'and second hand digger'],
   aside: '(very much a hobby)',
   greeting: 'Hej hej!',
   paragraphs: [
@@ -24,9 +28,10 @@ export type Job = {
   to: string;
   location: string;
   summary: string;
-  details?: string[];
+  /** what I did, shown when expanded */
+  details: string[];
   /** short description of the company, shown under "About" when expanded */
-  company?: string;
+  about: string;
 };
 
 export const current: Job = {
@@ -43,7 +48,7 @@ export const current: Job = {
     'Building frontend changes myself in VS Code with Claude Code, taking designs from Figma into production.',
     'Contributing to Volumental’s rebrand and designing the new marketing website.',
   ],
-  company:
+  about:
     'Volumental is a FitTech company using 3D foot scanning and machine learning to match people with shoes that fit, in-store and online. It works with brands like New Balance and Vivobarefoot across 3,000+ stores in 60 countries.',
 };
 
@@ -63,7 +68,7 @@ export const previous: Job[] = [
       "Established Centi's brand identity - including a brand book, new logo, illustrations, and marketing assets for LinkedIn, pitch decks, and demo presentations.",
       'Designed a conversational AI chatbot for finance professionals, building interaction patterns that prioritised transparency and user control - where users needed to understand and verify every action before committing',
     ],
-    company: 'Centi is a Stockholm-based SaaS startup that streamlines and automates employee equity management for private-equity-owned companies.',
+    about: 'Centi is a Stockholm-based SaaS startup that streamlines and automates employee equity management for private-equity-owned companies.',
   },
   {
     role: 'Product designer',
@@ -74,7 +79,14 @@ export const previous: Job[] = [
     location: 'Amsterdam',
     summary:
       "UI and UX design for Adidas' global e-commerce platform (app and web), working across product listing, discovery, personalisation, and conversion optimisation",
-    // TODO: add the "Show more" bullet points from Framer here
+    details: [
+      'Designed UX and UI improvements for product listing and detail pages, including product customisation features, enhanced presentation, and improved discoverability.',
+      'Led redesign of the product review section, resulting in measurable improvements to conversion rate.',
+      'Led a cross-team initiative to redesign pricing displays for compliance with new EU transparency regulations while maintaining optimal user experience quality.',
+      'Conducted user research and A/B testing to validate design decisions, with tests reaching several million users and delivering measurable improvements to conversion rate.',
+      'Led a user research project to test product differentiation strategies, synthesising findings and presented data-driven recommendations.',
+    ],
+    about: "Adidas is a global sportswear brand and one of the world's largest e-commerce platforms, serving millions of customers across multiple markets.",
   },
   {
     role: 'Lead product designer & frontend developer',
@@ -85,13 +97,20 @@ export const previous: Job[] = [
     location: 'Stockholm',
     summary:
       "Led redesign and frontend development for Sweden's largest football news platform, modernizing the component library and user experience across web and mobile.",
-    // TODO: add the "Show more" bullet points from Framer here
+    details: [
+      "Led the complete redesign of Fotbollskanalen's component system, including news cards, article layouts, and blog list items for web and mobile platforms.",
+      'Designed and implemented the new interface on web, bridging design and development to ensure pixel-perfect execution and maintain design integrity.',
+    ],
+    about:
+      "Fotbollskanalen is TV4's dedicated football news platform and Sweden's largest football news destination by weekly visitors, delivering breaking news, match coverage, and analysis to football fans nationwide.",
   },
 ];
 
 export const stack = [
   { name: 'Figma', use: 'design & prototyping', icon: figma },
+  { name: 'ProtoPie', use: 'advanced prototyping', icon: protopie },
   { name: 'Framer', use: 'web design', icon: framer },
+  { name: 'Lottie', use: 'motion & animation', icon: lottie },
   { name: 'Claude Code & Design', use: 'development and motion design', icon: claude },
   { name: 'GitHub', use: 'version control & shipping', icon: github },
   { name: 'VS Code', use: 'frontend development', icon: vscode },
@@ -99,16 +118,21 @@ export const stack = [
 ];
 
 export const expertise = [
+  // the titles already say "design", "brand" and "research": don't repeat them
   {
     area: 'product design',
-    skills: ['UI & Interaction Design', 'No-Code Web Development (Framer)', 'Design Systems', 'Mobile App Design', 'Web Design'],
+    skills: ['UI & interaction', 'Design systems', 'Mobile apps', 'Websites'],
   },
   {
-    area: 'Brand & Visual Design',
-    skills: ['Brand Identity & Visual Design', 'Illustrations & Iconography', 'Marketing Assets (presentations, social, email)', 'Motion & Animation'],
+    area: 'brand & visual design',
+    skills: ['Identity', 'Illustration & iconography', 'Marketing assets', 'Motion & animation'],
   },
   {
-    area: 'UX & Research',
-    skills: ['User Research', 'Wireframing & Prototyping', 'Usability Testing', 'A/B Testing', 'Research Synthesis'],
+    area: 'ux & research',
+    skills: ['Wireframing & prototyping', 'Usability testing', 'A/B testing', 'Synthesis'],
+  },
+  {
+    area: 'frontend development',
+    skills: ['Web interfaces', 'Component systems', 'Building with Claude Code', 'No-code (Framer)'],
   },
 ];

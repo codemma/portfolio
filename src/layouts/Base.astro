@@ -1,16 +1,15 @@
 ---
 import '../styles/global.css';
 import NameTiles from '../components/NameTiles.astro';
+import PageWipe from '../components/PageWipe.astro';
 import RayLink from '../components/RayLink.astro';
 
 interface Props {
   title?: string;
   description?: string;
-  /** Show the faint vertical grid in the background (About) */
-  grid?: boolean;
 }
 
-const { title = 'Emma Tysk - Portfolio', description = 'Senior product designer in Stockholm.', grid = false } = Astro.props;
+const { title = 'Emma Tysk - Portfolio', description = 'Senior product designer in Stockholm.' } = Astro.props;
 
 const base = import.meta.env.BASE_URL;
 ---
@@ -23,20 +22,24 @@ const base = import.meta.env.BASE_URL;
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <title>{title}</title>
+    {/* Second half of the transition to About (components/PageWipe.astro). In
+        the <head>, so the page is covered from the first time it's drawn.
+        wipe-arrive stays: the page's own animations wait for the columns. */}
+    <script is:inline>
+      try {
+        const at = Number(sessionStorage.getItem('wipe-to-about'));
+        sessionStorage.removeItem('wipe-to-about');
+        if (
+          Date.now() - at < 10000 &&
+          /\/about\/?$/.test(location.pathname) &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches
+        )
+          document.documentElement.classList.add('wipe-open', 'wipe-arrive');
+      } catch {}
+    </script>
   </head>
   <body>
-    {
-      grid && (
-        <div class="grid-lines" aria-hidden="true">
-          <div class="wrap">
-            {Array.from({ length: 9 }, () => (
-              <span />
-            ))}
-          </div>
-        </div>
-      )
-    }
-
+    <PageWipe />
     <div class="layout-grid" aria-hidden="true" data-layout-grid>
       <div class="wrap">
         <div class="grid">

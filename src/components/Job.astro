@@ -1,7 +1,9 @@
 ---
-// One job card on the About page. Framer: 1px border at 50% blue, 4px corners,
-// 14px 16px padding; role + company left, pills right; calendar and location
-// icons under the role; summary on one line with "Show more" on the right.
+// One job on the About page, like on Framer. Closed: role and company with the
+// tags on the right, dates and place, a line, and the summary cut to one line
+// with "Show more" on the right. Open: the whole summary, what I did and a
+// short text about the company, in a 700px column on a lighter background.
+// Phones: no boxes, only lines between the jobs; the tags sit under the dates.
 import type { Job } from '../data/about';
 import Icon from './Icon.astro';
 
@@ -9,121 +11,115 @@ interface Props {
   job: Job;
 }
 const { job } = Astro.props;
-const Tag = job.details ? 'details' : 'div';
 ---
 
-<Tag class="job">
-  {job.details ? (
-    <summary class="job-inner">
-      <Fragment>
-        <div class="job-top">
-          <div>
-            <h3 class="job-role">{job.role}</h3>
-            <p class="job-company">{job.company}</p>
-          </div>
-          <ul class="job-tags">{job.tags.map((t) => <li class="tag">{t}</li>)}</ul>
-        </div>
-        <div class="job-meta mono">
-          <span><Icon name="calendar" size={16} />{job.from} - {job.to}</span>
-          <span><Icon name="location" size={16} />{job.location}</span>
-        </div>
-        <div class="job-bottom">
-          <p class="job-summary">{job.summary}</p>
-          <span class="job-more mono">
-            <span class="more-label"><span class="when-closed">Show more</span><span class="when-open">Show less</span></span>
-            <Icon name="chevron-up" size={10} class="more-icon" />
-          </span>
-        </div>
-      </Fragment>
-    </summary>
-  ) : (
-    <div class="job-inner">
-      <div class="job-top">
-        <div>
-          <h3 class="job-role">{job.role}</h3>
-          <p class="job-company">{job.company}</p>
-        </div>
-        <ul class="job-tags">{job.tags.map((t) => <li class="tag">{t}</li>)}</ul>
+<details class="job">
+  <summary>
+    <div class="job-top">
+      <div>
+        <h3 class="job-role">{job.role}</h3>
+        <p class="job-company">{job.company}</p>
       </div>
-      <div class="job-meta mono">
-        <span><Icon name="calendar" size={16} />{job.from} - {job.to}</span>
-        <span><Icon name="location" size={16} />{job.location}</span>
-      </div>
-      <div class="job-bottom">
-        <p class="job-summary is-full">{job.summary}</p>
-      </div>
+      <ul class="job-tags">
+        {job.tags.map((t) => <li class="tag">{t}</li>)}
+      </ul>
     </div>
-  )}
-  {
-    job.details && (
-      <div class="job-details">
-        <p>{job.summary}</p>
-        <ul>
-          {job.details.map((d) => (
-            <li>{d}</li>
-          ))}
-        </ul>
-        {job.company && (
-          <div class="job-company-about">
-            <p class="mono">About</p>
-            <p>{job.company}</p>
-          </div>
-        )}
-      </div>
-    )
-  }
-</Tag>
+    <div class="job-meta mono">
+      <span><Icon name="calendar" size={16} />{job.from} - {job.to}</span>
+      <span><Icon name="location" size={16} />{job.location}</span>
+    </div>
+    <div class="job-bottom">
+      <p class="job-summary">{job.summary}</p>
+      <span class="job-more mono">
+        <svg class="job-triangle" viewBox="0 0 10 9" width="10" height="9" aria-hidden="true"><path d="M1 1h8L5 8z"></path></svg>
+        <span class="when-closed">Show more</span>
+        <span class="when-open">Show less</span>
+      </span>
+    </div>
+  </summary>
+  <div class="job-details">
+    <ul>
+      {job.details.map((d) => <li>{d}</li>)}
+    </ul>
+    <div class="job-about">
+      <p class="mono">About</p>
+      <p>{job.about}</p>
+    </div>
+    <button type="button" class="job-less mono">Show less</button>
+  </div>
+</details>
+
+<script>
+  // Phones: "Show less" at the end of an open job closes it, and goes back to
+  // its title if that's above the screen by then
+  document.querySelectorAll<HTMLButtonElement>('.job-less').forEach((button) => {
+    button.addEventListener('click', () => {
+      const job = button.closest('details');
+      const summary = job?.querySelector('summary');
+      if (!job || !summary) return;
+      const above = job.getBoundingClientRect().top < 0;
+      job.open = false;
+      summary.focus({ preventScroll: true });
+      if (above) job.scrollIntoView({ block: 'start' });
+    });
+  });
+</script>
 
 <style>
   .job {
-    display: block;
+    --line: color-mix(in srgb, var(--blue) 20%, transparent);
     border: 1px solid var(--blue-50);
     border-radius: 4px;
     background: var(--bg);
     padding: 14px 16px;
+    font-size: var(--fs-body);
+    line-height: 1.6;
+    interpolate-size: allow-keywords;
   }
-  .job + :global(.job) {
-    margin-top: 16px;
+  .job[open] {
+    background: color-mix(in srgb, var(--white) 50%, var(--bg));
   }
-  .job-inner {
+  /* ~ and not +: Astro puts the script after the first job */
+  .job ~ :global(.job) {
+    margin-top: 32px;
+  }
+  summary {
     display: grid;
+    /* the one-line summary must not make the card wider than the page */
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
     list-style: none;
-    cursor: default;
-  }
-  summary.job-inner {
     cursor: pointer;
   }
-  summary.job-inner::-webkit-details-marker {
+  summary::-webkit-details-marker {
     display: none;
   }
   .job-top {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
     flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
   }
   .job-role {
+    margin-bottom: 2px;
     font-size: var(--fs-role);
     font-weight: 400;
     line-height: 1.4;
     letter-spacing: normal;
   }
-  .job-company {
-    font-size: var(--fs-body);
-  }
   .job-tags {
-    list-style: none;
-    padding: 0;
     display: flex;
     flex-wrap: wrap;
     gap: var(--tag-gap);
+    padding: 0;
+    list-style: none;
   }
   .job-meta {
     display: flex;
     flex-wrap: wrap;
     gap: 14px;
+    font-size: 14px;
     line-height: 1;
   }
   .job-meta span {
@@ -133,39 +129,42 @@ const Tag = job.details ? 'details' : 'div';
   }
   .job-bottom {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: 16px;
+    gap: 32px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
   }
   .job-summary {
-    font-size: var(--fs-body);
-    white-space: nowrap;
+    min-width: 0;
+    max-width: 700px;
     overflow: hidden;
     text-overflow: ellipsis;
-    min-width: 0;
+    white-space: nowrap;
   }
-  .job-summary.is-full {
+  .job[open] .job-summary {
     white-space: normal;
   }
   .job-more {
     flex: none;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding-left: 16px;
+    gap: 10px;
+    line-height: 1.4;
+    /* level with the summary's first line */
+    margin-top: 3px;
   }
-  summary:hover .more-label {
+  summary:hover .job-more > span {
     text-decoration: underline;
+    text-underline-offset: 3px;
   }
-  .job-more :global(.more-icon) {
+  .job-triangle {
+    fill: none;
+    stroke: currentColor;
+    overflow: visible;
+  }
+  .job[open] .job-triangle {
     transform: rotate(180deg);
-    transition: transform 0.2s;
-  }
-  .job[open] .job-more :global(.more-icon) {
-    transform: none;
-  }
-  .job[open] .job-summary {
-    visibility: hidden;
   }
   .when-open,
   .job[open] .when-closed {
@@ -175,79 +174,123 @@ const Tag = job.details ? 'details' : 'div';
     display: inline;
   }
   .job-details {
-    display: grid;
-    gap: 10px;
-    margin-top: -24px;
-    padding-top: 0;
-    font-size: var(--fs-body);
-    max-width: 900px;
+    max-width: 700px;
+    padding-top: 12px;
   }
   .job-details ul {
-    padding-left: 1.1em;
     display: grid;
     gap: 6px;
+    padding: 0;
+    list-style: none;
   }
-  .job-company-about {
+  .job-details li {
+    position: relative;
+    padding-left: 16px;
+  }
+  .job-details li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+  }
+  .job-about {
     display: grid;
     gap: 6px;
-    margin-top: 16px;
-    padding-top: 16px;
-    border-top: 1px solid var(--blue-50);
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
   }
 
-  /* Phone (Framer): no boxes — jobs separated by lines; pills under the
-     dates; summary cut to 2 lines with "Show more" underneath */
-  @media (max-width: 809px) {
+  .job-less {
+    display: none;
+  }
+
+  /* opens and closes smoothly where the browser supports it */
+  @media (prefers-reduced-motion: no-preference) {
     .job {
+      transition: background-color 0.3s;
+    }
+    .job-triangle {
+      transition: transform 0.3s;
+    }
+    .job::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 0.4s cubic-bezier(0.65, 0, 0.35, 1),
+        content-visibility 0.4s allow-discrete;
+    }
+    .job[open]::details-content {
+      height: auto;
+    }
+  }
+
+  @media (max-width: 809px) {
+    .job,
+    .job[open] {
       border: 0;
       border-radius: 0;
       background: none;
-      padding: 16px 0;
+      padding: 0 0 18px;
+      scroll-margin-top: 8px;
     }
-    .job + :global(.job) {
+    .job ~ :global(.job) {
       margin-top: 0;
+      padding-top: 16px;
       border-top: 1px solid var(--blue-50);
+    }
+    summary {
+      gap: 0;
     }
     .job-top {
       display: contents;
     }
-    .job-inner {
-      gap: 8px;
+    .job-meta {
+      order: 1;
+      margin-top: 9px;
     }
     .job-tags {
-      order: 3;
-      margin-top: 8px;
-    }
-    .job-meta {
       order: 2;
-      margin-top: 4px;
+      margin-top: 14px;
+    }
+    .job-tags .tag {
+      padding: 3px 7px;
     }
     .job-bottom {
-      order: 4;
+      order: 3;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid var(--blue-50);
+      gap: 18px;
+      margin-top: 12px;
+      padding-top: 14px;
     }
+    /* two lines instead of one */
     .job-summary {
-      white-space: normal;
       display: -webkit-box;
-      -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
-    }
-    .job-summary.is-full {
-      -webkit-line-clamp: unset;
-    }
-    .job-more {
-      padding-left: 0;
+      -webkit-line-clamp: 2;
+      white-space: normal;
     }
     .job[open] .job-summary {
+      -webkit-line-clamp: unset;
+    }
+    .job-triangle {
       display: none;
     }
-    .job-details {
-      margin-top: 0;
+    .job-details ul {
+      gap: 12px;
+    }
+    /* open: "Show less" comes after the text instead */
+    .job[open] .job-more {
+      display: none;
+    }
+    .job-less {
+      display: block;
+      margin-top: 18px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      line-height: 1.4;
+      cursor: pointer;
     }
   }
 </style>

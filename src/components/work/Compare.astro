@@ -39,7 +39,8 @@ const { before, after, caption, afterOverlay } = Astro.props;
 
 <style>
   .compare-wrap {
-    --wipe: 0.65s cubic-bezier(0.65, 0, 0.35, 1);
+    /* --wipe-time is set by compare.ts */
+    --wipe: var(--wipe-time, 1.5s) cubic-bezier(0.65, 0, 0.35, 1);
     /* a 16:10 image plus the toggle above it, so a carousel box can fit it */
     --media-ar: 1.45;
     position: relative;

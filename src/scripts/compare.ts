@@ -4,13 +4,17 @@
 // stops the automatic wipe if it hasn't happened yet.
 // With reduced motion: starts on "after", switches instantly, no auto-wipe.
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)');
-const AUTO_DELAY = 1000;
+// ---- timing (ms)
+const AUTO_DELAY = 1000; // how long "before" shows first
+const WIPE = 1500; // the wipe itself (also used by Compare.astro, as --wipe-time)
+const TIPS_AT = WIPE - 200; // the annotations start just before it ends
 
 export function startCompares() {
   document.querySelectorAll<HTMLElement>('[data-compare]').forEach(setup);
 }
 
 function setup(el: HTMLElement) {
+  el.style.setProperty('--wipe-time', `${WIPE}ms`);
   const buttons = [...el.querySelectorAll<HTMLButtonElement>('[data-show-btn]')];
   let timer = 0;
   let wipeEnd = 0;
@@ -33,10 +37,10 @@ function setup(el: HTMLElement) {
       el.dataset.show = which;
       el.classList.add('is-wiping');
       clearTimeout(wipeEnd);
-      wipeEnd = window.setTimeout(() => el.classList.remove('is-wiping'), 650);
+      wipeEnd = window.setTimeout(() => el.classList.remove('is-wiping'), WIPE);
     }
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.showBtn === which)));
-    tips(which === 'after', animate ? 450 : 0);
+    tips(which === 'after', animate ? TIPS_AT : 0);
   };
 
   buttons.forEach((b) =>

@@ -2,21 +2,19 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Job from '../components/Job.astro';
-import Icon from '../components/Icon.astro';
 import PhotoEffect from '../components/PhotoEffect.astro';
 import portrait from '../assets/about/portrait.png';
 import { intro, current, previous, stack, expertise } from '../data/about';
 ---
 
-<Base title="About Emma Tysk" description="Senior product designer in Stockholm." grid>
+<Base title="About Emma Tysk" description="Senior product designer in Stockholm.">
   <header class="about-header">
     <h1 class="serif-italic page-label container">about</h1>
-    <!-- little annotation with a hand-drawn line pointing at the heading -->
-    <div class="annotation" aria-hidden="true">
-      <span class="mono">{intro.aside}</span>
-      <Icon name="curve" size="126px" class="curve" />
-    </div>
-    <p class="about-heading">{intro.heading}</p>
+    <!-- the cursive word carries a note and an arrow pointing down to it, so
+         they follow it wherever it sits -->
+    <p class="about-heading">
+      <span class="first">{intro.heading[0]}</span><span class="cursive">{intro.heading[1]}<span class="note"><span class="mono note-text">{' '}{intro.aside}</span><svg class="arrow-down" viewBox="0 0 132 163" aria-hidden="true"><path class="note-line" pathLength="1" d="M117 0C117 0 165.6 76 62.9 76C-39.7 76 20.6 163 20.6 163" /><g transform="translate(20.6 163) rotate(55)"><path class="note-head" d="M-1 -4L7 0L-1 4Z" /></g></svg><svg class="arrow-left" viewBox="0 0 36 20" aria-hidden="true"><path class="note-line" pathLength="1" d="M35 13C28 2 15 1 7 9" /><g transform="translate(7 9) rotate(135)"><path class="note-head" d="M-1 -3L5 0L-1 3Z" /></g></svg></span></span>, <span class="last">{intro.heading[2]}</span>
+    </p>
   </header>
 
   <section class="bio wrap">
@@ -32,35 +30,13 @@ import { intro, current, previous, stack, expertise } from '../data/about';
   </section>
 
   <section class="block wrap">
-    <h2 class="mono block-label">current position</h2>
-    <Job job={current} />
+    <h2 class="block-title">experience</h2>
+    {[current, ...previous].map((job) => <Job job={job} />)}
   </section>
 
-  <section class="block wrap">
-    <h2 class="mono block-label">previous experience</h2>
-    {previous.map((job) => <Job job={job} />)}
-  </section>
-
-  <section class="block wrap">
-    <h2 class="mono block-label">stack</h2>
-    <ul class="three-col stack">
-      {
-        stack.map((s) => (
-          <li>
-            <span class="stack-tile">
-              <Image src={s.icon} alt="" width={51} height={51} />
-            </span>
-            <p class="stack-name">{s.name}</p>
-            <p class="mono">{s.use}</p>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section class="block wrap">
-    <h2 class="mono block-label">expertise</h2>
-    <div class="three-col">
+  <section class="skills">
+    <h2 class="block-title">expertise</h2>
+    <div class="exp-cols">
       {
         expertise.map((e) => (
           <div class="exp">
@@ -74,6 +50,21 @@ import { intro, current, previous, stack, expertise } from '../data/about';
         ))
       }
     </div>
+
+    <h2 class="block-title">stack</h2>
+    <ul class="stack">
+      {
+        stack.map((s) => (
+          <li>
+            <span class="stack-tile">
+              <Image src={s.icon} alt="" width={51} height={51} />
+            </span>
+            <p class="stack-name">{s.name}</p>
+            <p class="mono">{s.use}</p>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 </Base>
 
@@ -82,23 +73,32 @@ import { intro, current, previous, stack, expertise } from '../data/about';
   .about-header {
     position: relative;
     padding-top: 15px;
+    color: var(--bg);
+  }
+  /* blue from the top of the page (behind the menu too) to partway down the
+     photo, which sits on top of it */
+  .about-header::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -200px 0 calc(-1 * (var(--section-gap) + var(--overlap)));
+    background: var(--blue);
+  }
+  :global(body:has(.about-header)) {
+    /* how far the blue reaches down over the photo */
+    --overlap: 160px;
+  }
+  :global(body:has(.about-header) .site-header) {
+    color: var(--bg);
+  }
+  :global(body:has(.about-header) .site-header a:focus-visible) {
+    outline-color: var(--bg);
   }
   .page-label {
     font-size: var(--fs-display);
     font-weight: 400;
     line-height: 1.35;
     letter-spacing: normal;
-  }
-  .annotation {
-    position: absolute;
-    left: 60.5%;
-    top: calc(15px + var(--fs-display) * 1.35 - 9px);
-    display: grid;
-    justify-items: start;
-  }
-  .annotation :global(.curve) {
-    height: 164px;
-    margin-left: -20px;
   }
   .about-heading {
     width: min(902px, 100% - 2 * var(--gutter));
@@ -107,6 +107,89 @@ import { intro, current, previous, stack, expertise } from '../data/about';
     font-weight: 500;
     line-height: 1.35;
     letter-spacing: -0.042em;
+  }
+  .last {
+    display: inline-block;
+  }
+  .arrow-left {
+    display: none !important;
+  }
+  .cursive {
+    position: relative;
+    display: inline-block;
+    font-family: var(--font-serif-mono);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  /* the arrow's point is just above the middle of the word */
+  .note {
+    --h: min(163px, var(--section-gap) * 0.9);
+    position: absolute;
+    bottom: calc(100% - 0.22em);
+    left: calc(50% - var(--h) * 0.145);
+    width: calc(var(--h) * 132 / 163);
+    height: var(--h);
+  }
+  .note svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .note-line {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+  }
+  .note-head {
+    fill: currentColor;
+  }
+  .note-text {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 88.6%;
+    translate: -60% 0;
+    font-style: normal;
+    line-height: 1.4;
+    letter-spacing: normal;
+    white-space: nowrap;
+  }
+  /* after the blue columns (components/PageWipe.astro) have passed */
+  :global(html.wipe-arrive) .note {
+    --arrive: 0.6s;
+  }
+  /* on load: the note is written, the line draws down to the word, then the
+     arrowhead pops in */
+  @media (prefers-reduced-motion: no-preference) {
+    .note-text {
+      animation: note-text 0.8s steps(19) calc(0.5s + var(--arrive, 0s)) backwards;
+    }
+    .note-line {
+      stroke-dasharray: 1 1;
+      animation: note-line 1s cubic-bezier(0.65, 0, 0.35, 1) calc(1.3s + var(--arrive, 0s)) backwards;
+    }
+    .note-head {
+      animation: note-head 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) calc(2.2s + var(--arrive, 0s)) backwards;
+    }
+  }
+  @keyframes note-text {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes note-line {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes note-head {
+    from {
+      transform: scale(0);
+    }
   }
 
   /* ---------- portrait (601x801, framed) + bio on the right */
@@ -119,6 +202,7 @@ import { intro, current, previous, stack, expertise } from '../data/about';
     margin-top: var(--section-gap);
   }
   .portrait-frame {
+    align-self: start;
     border: 1px solid var(--blue);
     border-radius: 4px;
     overflow: hidden;
@@ -132,6 +216,8 @@ import { intro, current, previous, stack, expertise } from '../data/about';
   .bio-text {
     display: grid;
     gap: 24px;
+    /* always below the blue */
+    padding-top: calc(var(--overlap) + 48px);
   }
   .greeting {
     font-size: var(--fs-greet);
@@ -139,38 +225,31 @@ import { intro, current, previous, stack, expertise } from '../data/about';
     letter-spacing: normal;
   }
 
-  /* ---------- labelled blocks with a line under the label */
+  /* ---------- blocks with a cursive title */
   .block {
     margin-top: var(--section-gap);
   }
-  .block + .block {
-    margin-top: 96px;
-  }
-  /* label with a line running to the right (Framer) */
-  .block-label {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    font-weight: 300;
-    margin-bottom: 24px;
-  }
-  .block-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--blue-50);
+  .block-title {
+    margin-bottom: 32px;
+    font-family: var(--font-serif-mono);
+    font-size: clamp(26px, 2.4vw, 34px);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
   }
 
-  /* three equal columns (Framer: 300px items, 150px apart) */
-  .three-col {
+  /* two rows of four tools */
+  .stack {
     list-style: none;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 48px 32px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 48px 28px;
   }
   .stack li {
     display: grid;
+    align-content: start;
     justify-items: start;
     gap: 4px;
   }
@@ -180,7 +259,8 @@ import { intro, current, previous, stack, expertise } from '../data/about';
     width: 75px;
     height: 75px;
     padding: 12px;
-    background: var(--black);
+    /* white: the logos are coloured or black (no white ones) */
+    background: var(--white);
     margin-bottom: 8px;
   }
   .stack-tile :global(img) {
@@ -190,10 +270,43 @@ import { intro, current, previous, stack, expertise } from '../data/about';
   .stack-name {
     font-size: var(--fs-lg);
   }
+  /* ---------- expertise and stack: a full-width blue section that joins the
+     footer, with soft lines between the expertise lists */
+  .skills {
+    margin-top: var(--section-gap);
+    padding: 100px max(var(--gutter), (100vw - var(--content)) / 2);
+    background: var(--blue);
+    color: var(--bg);
+  }
+  :global(main:has(> .skills) + .site-footer) {
+    margin-top: 0;
+    border-top: 0;
+  }
+  .skills .block-title {
+    margin-bottom: 72px;
+  }
+  .exp-cols + .block-title {
+    margin-top: 140px;
+  }
+  .exp-cols {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    --line: color-mix(in srgb, currentColor 35%, transparent);
+  }
   .exp {
     display: grid;
-    gap: 10px;
     align-content: start;
+    gap: 16px;
+    padding: 0 28px;
+  }
+  .exp:first-child {
+    padding-left: 0;
+  }
+  .exp:last-child {
+    padding-right: 0;
+  }
+  .exp + .exp {
+    border-left: 1px solid var(--line);
   }
   .exp h3 {
     font-weight: 300;
@@ -202,7 +315,39 @@ import { intro, current, previous, stack, expertise } from '../data/about';
     list-style: none;
     padding: 0;
     font-size: var(--fs-skills);
-    line-height: 1.5;
+    line-height: 1.6;
+  }
+
+  /* four across: the tools line up with the expertise lists above them (28px
+     padding and a 1px line) */
+  @media (min-width: 1200px) {
+    .stack {
+      column-gap: 0;
+    }
+    .stack li:not(:nth-child(4n + 1)) {
+      padding-left: 29px;
+    }
+  }
+
+  /* four lists need more room: two by two */
+  @media (min-width: 810px) and (max-width: 1199px) {
+    .exp-cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .exp-cols > .exp.exp:nth-child(odd) {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .exp-cols > .exp.exp:nth-child(even) {
+      padding-right: 0;
+    }
+    .exp-cols > .exp.exp:nth-child(-n + 2) {
+      padding-bottom: 32px;
+    }
+    .exp-cols > .exp.exp:nth-child(n + 3) {
+      padding-top: 32px;
+      border-top: 1px solid var(--line);
+    }
   }
 
   /* Phone (Framer): landscape portrait, 2-column stack with small tiles,
@@ -215,8 +360,44 @@ import { intro, current, previous, stack, expertise } from '../data/about';
     .about-heading {
       margin-top: 80px;
     }
-    .annotation {
+    /* the word gets its own line, with the note after it and an arrow
+       pointing back to it */
+    .first,
+    .last {
+      display: block;
+    }
+    .note {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      bottom: auto;
+      top: 50%;
+      left: calc(100% + 0.45em);
+      width: max-content;
+      height: auto;
+      translate: 0 -50%;
+    }
+    .note .arrow-down {
       display: none;
+    }
+    .note .arrow-left {
+      display: block !important;
+      order: -1;
+      flex: none;
+      width: 29px;
+      height: 16px;
+    }
+    .note-text {
+      position: static;
+      width: 11ch;
+      translate: none;
+      white-space: normal;
+    }
+    .block + .block {
+      margin-top: 96px;
+    }
+    .block-title {
+      margin-bottom: 24px;
     }
     .bio {
       grid-template-columns: 1fr;
@@ -225,7 +406,7 @@ import { intro, current, previous, stack, expertise } from '../data/about';
     .portrait-frame :global(.portrait) {
       aspect-ratio: 342 / 292;
     }
-    .three-col {
+    .stack {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 32px 16px;
     }
@@ -241,8 +422,42 @@ import { intro, current, previous, stack, expertise } from '../data/about';
     .stack-name {
       font-size: 16px;
     }
-    .three-col:not(.stack) {
-      grid-template-columns: 1fr;
+    .skills {
+      margin-top: 96px;
+      padding-block: 64px;
+    }
+    .skills .block-title {
+      margin-bottom: 48px;
+    }
+    .exp-cols + .block-title {
+      margin-top: 88px;
+    }
+    .exp-cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .exp,
+    .exp:first-child,
+    .exp:last-child {
+      padding: 24px 0;
+    }
+    .exp:first-child {
+      padding-top: 0;
+    }
+    .exp:last-child {
+      padding-bottom: 0;
+    }
+    .exp + .exp {
+      border-top: 1px solid var(--line);
+      border-left: 0;
+    }
+    .exp ul {
+      font-size: 16px;
+    }
+    .bio-text {
+      padding-top: 0;
+    }
+    :global(body:has(.about-header)) {
+      --overlap: 120px;
     }
   }
 </style>

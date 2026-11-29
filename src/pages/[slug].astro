@@ -46,7 +46,9 @@ const base = import.meta.env.BASE_URL;
     <header class="case-header">
       <h1 class="serif-italic case-label container">{entry.data.label}</h1>
       <div class="case-intro-block">
-        <p class="case-intro">{entry.data.intro}</p>
+        <p class="case-intro">
+          {entry.data.intro.split(' ').map((word) => [<span class="word">{word}</span>, ' '])}
+        </p>
         <ul class="case-tags">
           {entry.data.tags.map((t) => <li class="tag">{t}</li>)}
         </ul>
@@ -59,6 +61,37 @@ const base = import.meta.env.BASE_URL;
         <span class="arrow-head"></span>
       </div>
     </header>
+    {/* The name, the intro's lines and the tags slide up into place, each below
+        the one before. Inline, so they're hidden before they're first drawn;
+        it finds the lines itself, since they differ per screen. */}
+    <script is:inline>
+      (() => {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const header = document.querySelector('.case-header');
+        const words = [...header.querySelectorAll('.word')];
+        const tags = [...header.querySelectorAll('.case-tags .tag')];
+        header.classList.add('is-waiting');
+        let started = false;
+        const start = () => {
+          if (started) return;
+          started = true;
+          let line = 0;
+          let top = null;
+          for (const word of words) {
+            if (top !== null && word.offsetTop > top + 4) line++;
+            top = word.offsetTop;
+            word.style.setProperty('--step', line + 1);
+          }
+          // the tags come closer together than the lines
+          tags.forEach((tag, i) => tag.style.setProperty('--step', line + 2 + i * 0.5));
+          header.style.setProperty('--steps', line + 2);
+          header.classList.replace('is-waiting', 'is-stacking');
+        };
+        // the fonts decide where the lines break, but don't wait long for them
+        requestAnimationFrame(() => document.fonts.ready.then(start));
+        setTimeout(start, 800);
+      })();
+    </script>
 
     <div class="prose wrap">
       <Content components={{ h2: SectionHeading }} />
@@ -130,8 +163,6 @@ const base = import.meta.env.BASE_URL;
   const intro = document.querySelector('.case-header');
   if (nav && intro) {
     new IntersectionObserver(([e]) => nav.classList.toggle('is-visible', !e.isIntersecting)).observe(intro);
-    const list = nav.querySelector('ul');
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const links = [...nav.querySelectorAll<HTMLAnchorElement>('[data-section-link]')];
     const targets = links.map((l) => document.getElementById(l.dataset.sectionLink!)).filter(Boolean) as HTMLElement[];
     const update = () => {
@@ -139,11 +170,6 @@ const base = import.meta.env.BASE_URL;
       for (const t of targets) if (t.getBoundingClientRect().top < window.innerHeight * 0.35) current = t.id;
       for (const l of links) {
         const on = l.dataset.sectionLink === current;
-        // on phones the names can be wider than the bar: bring the new one into view
-        if (on && list && !l.classList.contains('is-current')) {
-          const left = l.getBoundingClientRect().left - list.getBoundingClientRect().left + list.scrollLeft;
-          list.scrollTo({ left: left - 24, behavior: still ? 'auto' : 'smooth' });
-        }
         l.classList.toggle('is-current', on);
         if (on) l.setAttribute('aria-current', 'true');
         else l.removeAttribute('aria-current');
@@ -159,7 +185,8 @@ const base = import.meta.env.BASE_URL;
 <style>
   /* ---------- fixed section bar (58px tall): a square back button with a
      line after it, then the sections. The current one is in italics, and the
-     bar's bottom line fills up as you move down the page. */
+     bar's bottom line fills up as you move down the page. Not on phones,
+     where the names don't fit. */
   .case-nav {
     position: fixed;
     inset: 0 0 auto;
@@ -226,12 +253,7 @@ const base = import.meta.env.BASE_URL;
     gap: 28px;
     margin: 0;
     padding: 0 24px;
-    overflow-x: auto;
-    scrollbar-width: none;
     white-space: nowrap;
-  }
-  .case-nav ul::-webkit-scrollbar {
-    display: none;
   }
   /* both versions of a name share one place (as wide as the widest, so
      nothing moves); the italic one waits below */
@@ -267,6 +289,42 @@ const base = import.meta.env.BASE_URL;
     .case-nav-back::before,
     .case-nav a[data-section-link] > span {
       transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+  }
+
+  @media (max-width: 809px) {
+    .case-nav {
+      display: none;
+    }
+  }
+
+  /* ---------- the intro stacks in, line by line (see the script above) */
+  .word {
+    display: inline-block;
+  }
+  .case-header:is(.is-waiting, .is-stacking) {
+    /* the arrow starts when the last line is on its way */
+    --arrow-wait: calc(var(--steps, 4) * 0.13s);
+  }
+  .is-waiting :is(.case-label, .word, .tag) {
+    visibility: hidden;
+  }
+  .is-waiting :is(.arrow-line, .arrow-bend, .arrow-head) {
+    animation: none !important;
+    visibility: hidden;
+  }
+  /* cut off at the bottom edge of its own place while it moves up into it */
+  .is-stacking :is(.case-label, .word, .tag) {
+    animation: stack-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(0.1s + var(--step, 0) * 0.13s) backwards;
+  }
+  @keyframes stack-in {
+    from {
+      transform: translateY(105%);
+      clip-path: inset(-10% -10% 105% -10%);
+    }
+    to {
+      transform: none;
+      clip-path: inset(-10% -10% -25% -10%);
     }
   }
 
@@ -347,13 +405,13 @@ const base = import.meta.env.BASE_URL;
      runs down, then the head drops into place. */
   @media (prefers-reduced-motion: no-preference) {
     .arrow-line {
-      animation: arrow-line 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.35s both;
+      animation: arrow-line 0.9s cubic-bezier(0.65, 0, 0.35, 1) calc(0.35s + var(--arrow-wait, 0s)) both;
     }
     .arrow-bend {
-      animation: arrow-bend 0.45s cubic-bezier(0.33, 0, 0.2, 1) 1.2s both;
+      animation: arrow-bend 0.45s cubic-bezier(0.33, 0, 0.2, 1) calc(1.2s + var(--arrow-wait, 0s)) both;
     }
     .arrow-head {
-      animation: arrow-head 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) 1.6s both;
+      animation: arrow-head 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) calc(1.6s + var(--arrow-wait, 0s)) both;
     }
   }
   @keyframes arrow-line {

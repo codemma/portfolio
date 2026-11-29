@@ -49,6 +49,12 @@ const { stacked, autoplay = true } = Astro.props;
 </div>
 
 <style>
+  /* Things that briefly grow past the screen's edge (like the "new" badge in
+     LogoCompare) mustn't make the page wider. `clip` doesn't make it scroll. */
+  .stage-view {
+    overflow-x: clip;
+  }
+
   /* ---------- stacked (default, phones, no JS) */
   .stage-frame,
   .stage-controls {

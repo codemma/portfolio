@@ -1,0 +1,62 @@
+---
+// The transition to the About page, from any link to it: blue columns rise one
+// after another until they cover the screen (html.wipe-cover), the About page
+// opens behind them, and they carry on up and off the screen (html.wipe-open),
+// so its blue intro looks like it came in with them.
+// scripts/page-wipe.ts does the first half. The second half starts before the
+// page is first drawn, with a small script in layouts/Base.astro's <head>.
+// Without JS or with reduced motion, links simply work as usual.
+const COLUMNS = 5;
+---
+
+<div class="page-wipe" aria-hidden="true">
+  {Array.from({ length: COLUMNS }, (_, i) => <span style={`--i:${i}`} />)}
+</div>
+
+<style is:global>
+  :root {
+    /* page-wipe.ts reads these */
+    --wipe-move: 650ms;
+    --wipe-stagger: 80ms;
+  }
+  .page-wipe {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
+    grid-template-columns: repeat(5, 1fr);
+    overflow: hidden;
+  }
+  .page-wipe span {
+    background: var(--blue);
+    /* no thin gaps between the columns */
+    margin-right: -1px;
+  }
+  html:is(.wipe-cover, .wipe-open) .page-wipe {
+    display: grid;
+  }
+  html.wipe-cover .page-wipe span {
+    animation: wipe-cover var(--wipe-move) cubic-bezier(0.76, 0, 0.24, 1) calc(var(--i) * var(--wipe-stagger)) both;
+  }
+  html.wipe-open .page-wipe {
+    pointer-events: none;
+  }
+  html.wipe-open .page-wipe span {
+    animation: wipe-open var(--wipe-move) cubic-bezier(0.76, 0, 0.24, 1) calc(120ms + var(--i) * var(--wipe-stagger)) both;
+  }
+  @keyframes wipe-cover {
+    from {
+      transform: translateY(101%);
+    }
+  }
+  @keyframes wipe-open {
+    to {
+      transform: translateY(-101%);
+    }
+  }
+</style>
+
+<script>
+  import { startPageWipe } from '../scripts/page-wipe';
+  startPageWipe();
+</script>
