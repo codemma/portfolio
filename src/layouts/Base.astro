@@ -1,22 +1,18 @@
 ---
 import '../styles/global.css';
-import Icon from '../components/Icon.astro';
+import NameTiles from '../components/NameTiles.astro';
+import RayLink from '../components/RayLink.astro';
 
 interface Props {
   title?: string;
   description?: string;
-  /** Show the faint vertical grid in the background (About, Contact) */
+  /** Show the faint vertical grid in the background (About) */
   grid?: boolean;
 }
 
 const { title = 'Emma Tysk - Portfolio', description = 'Senior product designer in Stockholm.', grid = false } = Astro.props;
 
 const base = import.meta.env.BASE_URL;
-const socials = [
-  { name: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/emma-tysk/' },
-  { name: 'Instagram', icon: 'instagram', href: 'https://instagram.com/emma-tysken' },
-  { name: 'GitHub', icon: 'github', href: 'https://github.com/codemma' },
-];
 ---
 
 <!doctype html>
@@ -61,26 +57,13 @@ const socials = [
     </main>
 
     <footer class="site-footer">
-      <div class="wrap grid footer-row">
-        <span class="footer-name">emma tysk</span>
-        <nav class="footer-center mono" aria-label="Contact">
-          <a class="flower-link" href="mailto:emma.tysk@gmail.com">
-            <Icon name="flower" size="101px" class="flower" />
-            <span>email</span>
-          </a>
-          <a href={`${base}contact`}>contact</a>
+      <div class="wrap footer-row">
+        <NameTiles />
+        <nav class="footer-links" aria-label="Contact">
+          <RayLink href="mailto:emma.tysk@gmail.com">email</RayLink>
+          <RayLink href="https://www.linkedin.com/in/emma-tysk/" reverse external>linkedin</RayLink>
+          <RayLink href="https://github.com/codemma" external>github</RayLink>
         </nav>
-        <ul class="footer-socials">
-          {
-            socials.map((s) => (
-              <li>
-                <a href={s.href} target="_blank" rel="noopener" aria-label={s.name}>
-                  <Icon name={s.icon} size={24} />
-                </a>
-              </li>
-            ))
-          }
-        </ul>
       </div>
     </footer>
     <script>
@@ -113,83 +96,35 @@ const socials = [
     text-decoration: underline;
   }
 
-  /* Footer: line on top; name | flower with "email" + "contact" | icons */
+  /* Footer: line on top; name tiles on the left, the ring links on the right */
   .site-footer {
     border-top: 1px solid var(--blue-50);
     margin-top: var(--section-gap);
   }
-  /* name in columns 1-4, email/contact in 5-8, icons in 9-12 */
   .footer-row {
-    align-items: center;
-    min-height: 100px;
-    padding-block: 4px;
-  }
-  .footer-name {
-    grid-column: 1 / 5;
-    font-size: var(--fs-lg);
-  }
-  .footer-center {
-    grid-column: 5 / 9;
-    justify-self: center;
     display: flex;
     align-items: center;
-    gap: 36px;
+    justify-content: space-between;
+    padding-block: 80px;
   }
-  .footer-center a:hover {
-    text-decoration: underline;
-  }
-  .flower-link {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 101px;
-    height: 92px;
-  }
-  .flower-link :global(.flower) {
-    position: absolute;
-    inset: 0;
-    height: 92px;
-    transition: transform 0.6s ease;
-  }
-  .flower-link:hover :global(.flower) {
-    transform: rotate(45deg);
-  }
-  .footer-socials {
-    grid-column: 9 / -1;
-    list-style: none;
-    padding: 0;
+  .footer-links {
     display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-  }
-  .footer-socials a {
-    display: block;
-    transition: transform 0.2s;
-  }
-  .footer-socials a:hover {
-    transform: translateY(-2px);
+    gap: clamp(24px, 4vw, 56px);
   }
 
-  /* Phone (Framer): centred column without the name — flower with "email",
-     then "contact", then the icons */
+  /* Phone: the name, then two rings side by side and the third below */
   @media (max-width: 809px) {
-    .footer-row > * {
-      grid-column: 1 / -1;
-    }
     .footer-row {
-      justify-items: center;
-      row-gap: 24px;
-      padding-block: 40px 56px;
-    }
-    .footer-name {
-      display: none;
-    }
-    .footer-center {
       flex-direction: column;
-      gap: 24px;
+      gap: 40px;
+      padding-block: 64px 80px;
     }
-    .footer-socials {
+    .footer-links {
+      flex-wrap: wrap;
       justify-content: center;
+      gap: 24px;
+      /* never more than two in a row */
+      max-width: 340px;
     }
   }
 </style>

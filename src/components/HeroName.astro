@@ -1,0 +1,136 @@
+---
+// The home page's h1: "emma tysk" in large blue letters, bold with an italic
+// e and y (the same fonts as the footer's NameTiles). One line as
+// wide as the content; on phones two lines, each as wide as the content.
+// The letters are shapes, made by scripts/make-hero-name.mjs. The top of the
+// h1 is the top of the small letters: the falling shapes land there, and on
+// the taller parts of t and k ([data-bump], see scripts/hero-physics.ts).
+// On load the whole name is in italics, set closer together. Then it spreads
+// out to its full width while the bold letters roll in one after another.
+// Hovering rolls a letter over to the other font.
+// With reduced motion they're simply shown.
+import name from './hero-name.json';
+const { words, wordGap, italicWordGap } = name;
+// on one line, the second word starts closer to the first
+const wordShift = words[0].italicWidth + italicWordGap - (words[0].width + wordGap);
+const columns = `${words[0].width}fr ${wordGap}fr ${words[1].width}fr`;
+const PAD = 12; // a little room around the letters
+---
+
+<h1 id="hero-name" class="hero-name" style={`--columns:${columns}`}>
+  <span class="name-text">Emma Tysk</span>
+  {
+    words.map((word, n) => {
+      const top = word.top - PAD;
+      const height = word.rollBottom + PAD - top;
+      return (
+        <svg class="word" viewBox={`0 0 ${word.width} ${word.bottom}`} aria-hidden="true" style={`--roll:${-height}px;--word-shift:${n * wordShift}px`}>
+          <defs>
+            <clipPath id={`name-clip-${n}`}>
+              <rect x={-2000} y={top} width={word.width + 2100} height={height} />
+            </clipPath>
+          </defs>
+          <g clip-path={`url(#name-clip-${n})`}>
+            {word.letters.map((l, i) => (
+              <g class="letter" style={`--i:${n * 4 + i};--shift:${l.shift}px`}>
+                <rect class="hit" x={l.x} y={top} width={l.w} height={height} />
+                <g class="glide">
+                  <g class:list={['roll', { 'rolls-in': l.look === 'bold' }]}>
+                    <path d={l.other} transform={`translate(0 ${height})`} />
+                    <path d={l.d} />
+                  </g>
+                </g>
+              </g>
+            ))}
+          </g>
+          {word.bumps.map((b) => (
+            <rect class="hit" data-bump x={b.x} y={-b.h} width={b.w} height={b.h} />
+          ))}
+        </svg>
+      );
+    })
+  }
+</h1>
+
+<style>
+  .hero-name {
+    display: grid;
+    grid-template-columns: var(--columns);
+    align-items: start;
+    margin: 0;
+  }
+  .word {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    fill: var(--blue);
+  }
+  .word:last-child {
+    grid-column: 3;
+  }
+  .hit {
+    fill: none;
+    pointer-events: all;
+  }
+  .hit[data-bump] {
+    pointer-events: none;
+  }
+  .glide {
+    pointer-events: none;
+  }
+  /* the name as text, for screen readers and search engines */
+  .name-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .roll {
+      transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    /* the italic name stays for a second (--hold) */
+    .hero-name {
+      --hold: 1s;
+    }
+    .glide {
+      animation: glide 1s cubic-bezier(0.65, 0, 0.35, 1) var(--hold) backwards;
+    }
+    .rolls-in {
+      animation: roll 0.7s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--hold) + 0.35s + var(--i) * 0.07s) backwards;
+    }
+    @media (hover: hover) {
+      .letter:hover .roll {
+        transform: translateY(var(--roll));
+      }
+    }
+  }
+  @keyframes glide {
+    from {
+      transform: translateX(calc(var(--shift) + var(--word-shift)));
+    }
+  }
+  @keyframes roll {
+    from {
+      transform: translateY(var(--roll));
+    }
+  }
+
+  @media (max-width: 809px) {
+    .hero-name {
+      grid-template-columns: 1fr;
+      /* room for the top of the t and k */
+      row-gap: calc(var(--content-w) * 0.14);
+    }
+    .word:last-child {
+      grid-column: 1;
+    }
+    .glide {
+      --word-shift: 0px;
+    }
+  }
+</style>

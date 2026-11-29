@@ -1,0 +1,85 @@
+---
+// Wraps a photo in a printed look: dark areas turn blue, light areas turn
+// cream, with a fine grain of blue and cream specks on top. Everything is done
+// in CSS, so the original photo isn't changed. The grain flickers gently, like
+// old film (not with reduced motion).
+// Strength: raise --grain for more grain; see the img filter for contrast.
+const specks = (r: number, g: number, b: number, seed: number) =>
+  `url("data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='${seed}' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 ${r} 0 0 0 0 ${g} 0 0 0 0 ${b} 5 0 0 0 -2.5'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>`,
+  )}")`;
+const blue = specks(0, 0.118, 0.796, 3);
+const cream = specks(0.957, 0.945, 0.918, 8);
+---
+
+<div class="photo-effect">
+  <slot />
+  <span class="photo-grain" aria-hidden="true" style={`background-image:${blue},${cream}`}></span>
+</div>
+
+<style>
+  .photo-effect {
+    --grain: 0.4;
+    position: relative;
+    /* keeps the colour mixing inside the photo */
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--blue);
+  }
+  /* black and white, mixed with the blue behind it: dark areas turn blue */
+  .photo-effect :global(img) {
+    display: block;
+    filter: grayscale(1) contrast(1.15) brightness(1.05);
+    mix-blend-mode: screen;
+  }
+  /* light areas turn cream */
+  .photo-effect::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--bg);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+  .photo-grain {
+    position: absolute;
+    z-index: 1;
+    /* larger than the photo, so it can jump around without showing its edges */
+    inset: -60px;
+    background-size: 180px 180px, 210px 210px;
+    opacity: var(--grain);
+    pointer-events: none;
+  }
+  /* 8 jumps a second */
+  @media (prefers-reduced-motion: no-preference) {
+    .photo-grain {
+      animation: grain 1s step-end infinite;
+    }
+  }
+  @keyframes grain {
+    0% {
+      transform: translate(0, 0);
+    }
+    12.5% {
+      transform: translate(-37px, 22px);
+    }
+    25% {
+      transform: translate(28px, -41px);
+    }
+    37.5% {
+      transform: translate(-14px, -29px);
+    }
+    50% {
+      transform: translate(46px, 17px);
+    }
+    62.5% {
+      transform: translate(-52px, -8px);
+    }
+    75% {
+      transform: translate(11px, 49px);
+    }
+    87.5% {
+      transform: translate(-25px, 36px);
+    }
+  }
+</style>

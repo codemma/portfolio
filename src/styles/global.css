@@ -13,7 +13,9 @@
   --bg: #f4f1ea;
   --black: #000;
   --white: #fff;
-  --pill-bg: #fafafa; /* fill of the floating hero tags */
+  /* fill of the falling hero tags: the outlined name tiles' colour, but solid,
+     so overlapping tags don't show through each other */
+  --pill-bg: color-mix(in srgb, var(--white) 55%, var(--bg));
   --blue-50: rgb(0 30 203 / 0.5); /* divider under card titles */
   --tag-gap: 8px; /* space between pills */
 
@@ -274,7 +276,7 @@ summary:focus-visible {
   overflow: hidden;
 }
 
-/* Faint vertical grid behind About and Contact (Framer: 9 lines, 150px apart,
+/* Faint vertical grid behind About (Framer: 9 lines, 150px apart,
    fading from transparent to 15% blue) */
 .grid-lines {
   position: fixed;
@@ -380,4 +382,15 @@ summary:focus-visible {
     grid-template-columns: 1fr;
     row-gap: 6px;
   }
+}
+
+/* Clips play by themselves (scripts/autoplay.ts). If a phone blocks one, show
+   its still image without the browser's own play button. */
+video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none;
 }

@@ -1,0 +1,73 @@
+---
+// A row of key results or facts, placed between a section's intro and its
+// <Stage>: an outlined box as wide as the page content. On phones it runs edge
+// to edge and joins the frame below, so the two read as one block.
+interface Props {
+  items: { value: string; label: string }[];
+}
+const { items } = Astro.props;
+---
+
+<div class="highlights">
+  <ul>
+    {
+      items.map((it) => (
+        <li>
+          <strong>{it.value}</strong>
+          <span>{it.label}</span>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  /* the lines sit on the list: the page adds space above the outer element
+     (the space below is set in pages/[slug].astro) */
+  .highlights ul {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    width: 100%;
+    /* the page limits lists to its text width */
+    max-width: none !important;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--blue);
+    /* the same light fill as the media boxes in Stage */
+    background: color-mix(in srgb, var(--white) 55%, transparent);
+    list-style: none;
+  }
+  .highlights li {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 40px 28px;
+  }
+  .highlights li + li {
+    border-left: 1px solid var(--blue);
+  }
+  .highlights strong {
+    font-family: var(--font-serif-mono);
+    font-size: clamp(26px, 2.4vw, 34px);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  @media (max-width: 809px) {
+    .highlights ul {
+      grid-auto-flow: row;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      border-width: 1px 0 0;
+    }
+    .highlights li {
+      padding: 24px var(--gutter);
+    }
+    .highlights li + li {
+      border-top: 1px solid var(--blue);
+      border-left: 0;
+    }
+  }
+</style>

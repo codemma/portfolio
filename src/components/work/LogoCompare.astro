@@ -1,5 +1,5 @@
 ---
-// Old → new logo (Centi brand), no frames: the old logo, a dashed arrow, the
+// Old → new logo (Centi brand), no frames: the old logo, an arrow, the
 // new logo and a "new" badge over its top-right corner.
 // Animated each time it comes into view (and each time its carousel step is
 // shown): the old logo fades in, the arrow draws across, the new logo pops
@@ -23,9 +23,7 @@ const { before, after, badge } = Astro.props;
   </div>
   <div class="lc-arrow" aria-hidden="true">
     <span class="lc-line"></span>
-    <svg viewBox="0 0 24 29" class="lc-head"
-      ><path d="M12 3.625 17.196 14.5 22.392 25.375H1.608L6.804 14.5Z" fill="none" stroke="currentColor" stroke-dasharray="5"></path></svg
-    >
+    <span class="lc-head"></span>
   </div>
   <div class="lc-logo lc-after">
     <Image src={after} alt="New Centi logo" widths={[600, 1100].filter((w) => w <= after.width)} sizes="(max-width: 809px) 100vw, 521px" />
@@ -65,15 +63,16 @@ const { before, after, badge } = Astro.props;
   }
   .lc-line {
     flex: 1;
-    border-top: 1px dashed currentColor;
+    border-top: 1px solid currentColor;
     transform-origin: left center;
   }
   .lc-head {
+    /* the same small filled triangle as the arrow at the top of the page */
     flex: none;
-    width: 24px;
-    height: 29px;
-    margin-left: -2px;
-    transform: rotate(90deg);
+    width: 5px;
+    height: 6px;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
   }
 
   /* ---------- animation (replay.ts adds .will-play, then .is-play) */
@@ -172,15 +171,16 @@ const { before, after, badge } = Astro.props;
     }
     .lc-line {
       border-top: 0;
-      border-left: 1px dashed currentColor;
+      border-left: 1px solid currentColor;
       transform-origin: center top;
     }
     .will-play:not(.is-play) .lc-line {
       scale: 1 0;
     }
     .lc-head {
-      margin: -2px 0 0;
-      transform: rotate(180deg);
+      width: 6px;
+      height: 5px;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
     }
     @keyframes lc-draw {
       from {

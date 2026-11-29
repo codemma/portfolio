@@ -3,6 +3,8 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { projects } from '../data/projects';
+import HeroName from '../components/HeroName.astro';
+import PhotoEffect from '../components/PhotoEffect.astro';
 import portrait from '../assets/about/portrait.png';
 
 const base = import.meta.env.BASE_URL;
@@ -23,19 +25,21 @@ const pile = [
   { kind: 'tag', label: 'ux/ui', x: 38, y: -0.119, rot: -1.5, delay: 0.4 },
   { kind: 'circle', icon: 'arrow-down', x: 69.8, y: -0.578, rot: 0, delay: 0.15 },
   { kind: 'circle', icon: 'star', x: 64.4, y: -0.208, rot: 0, delay: 0.3 },
-  { kind: 'tag', label: 'web', x: 88.9, y: -0.387, rot: 2.5, delay: 0.1 },
-  { kind: 'tag', label: 'app', x: 88.9, y: -0.119, rot: -2, delay: 0.35 },
+  { kind: 'tag', label: 'web', x: 80.6, y: -0.387, rot: 2.5, delay: 0.1 },
+  { kind: 'tag', label: 'app', x: 80.6, y: -0.119, rot: -2, delay: 0.35 },
 ];
 
-// Phone version (Framer has a separate phone design): centre positions as
-// % of the content width (x) and offsets above the name in name-heights (y).
+// Phone version: the same objects, larger next to the name and in two rows.
+// Centre positions as % of the content width (x), and offsets above the name
+// in the same units as above (y).
 const phonePile = [
-  { kind: 'tag', label: 'design systems', x: 29.4, y: -1.63, rot: -23, delay: 0.05 },
-  { kind: 'tag', label: 'web design', x: 72.5, y: -1.07, rot: 36, delay: 0.15 },
-  { kind: 'box', label: 'UX/UI', x: 45.2, y: -1.0, rot: 0, delay: 0.3 },
-  { kind: 'box', label: 'PRODUCT DESIGNER', x: 38.2, y: -0.48, rot: 0, delay: 0.4 },
-  { kind: 'circle', icon: 'arrow-right', x: 27.6, y: -0.99, rot: 0, delay: 0.25, size: 0.465 },
-  { kind: 'circle', icon: 'star', x: 93, y: -0.94, rot: 36, delay: 0.2, size: 0.676 },
+  { kind: 'tag', label: 'motion', x: 17, y: -0.29, rot: -2, delay: 0.05 },
+  { kind: 'tag', label: 'brand', x: 29, y: -0.84, rot: 3, delay: 0.25 },
+  { kind: 'tag', label: 'ux/ui', x: 48, y: -0.28, rot: 1, delay: 0.4 },
+  { kind: 'circle', icon: 'arrow-down', x: 56, y: -0.87, rot: 0, delay: 0.15, size: 0.6 },
+  { kind: 'circle', icon: 'star', x: 71, y: -0.34, rot: 0, delay: 0.3, size: 0.676 },
+  { kind: 'tag', label: 'web', x: 89, y: -0.28, rot: 1.5, delay: 0.1 },
+  { kind: 'tag', label: 'app', x: 87, y: -0.82, rot: -2.5, delay: 0.35 },
 ];
 ---
 
@@ -47,7 +51,6 @@ const phonePile = [
           pile.map((o) =>
             o.kind === 'tag' ? (
               <span class="hero-tag serif-italic drop" style={`--x:${o.x};--y:${o.y};--r:${o.rot}deg;--d:${o.delay}s`}>
-                <span class="dot" />
                 {o.label}
               </span>
             ) : (
@@ -62,23 +65,18 @@ const phonePile = [
         {
           phonePile.map((o) =>
             o.kind === 'circle' ? (
-              <span class="p-circle drop-c" style={`--x:${o.x};--y:${o.y};--r:${o.rot}deg;--d:${o.delay}s;--s:${o.size}`}>
+              <span class={`p-circle drop-c p-circle--${o.icon}`} style={`--x:${o.x};--y:${o.y};--r:${o.rot}deg;--d:${o.delay}s;--s:${o.size}`}>
                 <Icon name={o.icon!} size="100%" />
               </span>
-            ) : o.kind === 'box' ? (
-              <span class="p-box drop-c" style={`--x:${o.x};--y:${o.y};--r:${o.rot}deg;--d:${o.delay}s`}>
-                {o.label}
-              </span>
             ) : (
-              <span class="p-tag serif-italic drop-c" style={`--x:${o.x};--y:${o.y};--r:${o.rot}deg;--d:${o.delay}s`}>
-                <span class="dot" />
+              <span class="hero-tag serif-italic drop-c" style={`--x:${o.x};--y:${o.y};--r:${o.rot}deg;--d:${o.delay}s`}>
                 {o.label}
               </span>
             ),
           )
         }
       </div>
-      <h1 class="hero-name" id="hero-name">EMMATYSK</h1>
+      <HeroName />
     </div>
   </section>
 
@@ -137,8 +135,10 @@ const phonePile = [
         functionality that creates products which can form emotional connections with users.
       </p>
     </div>
-    <div class="frame-plain teaser-image-wrap">
-      <Image src={portrait} alt="Portrait of Emma Tysk" class="teaser-image" widths={[320, 640]} sizes="316px" />
+    <div class="frame-plain teaser-image-wrap" data-drop-in>
+      <PhotoEffect>
+        <Image src={portrait} alt="Portrait of Emma Tysk" class="teaser-image" widths={[320, 640]} sizes="316px" />
+      </PhotoEffect>
     </div>
     <a class="btn btn--outline btn--lg teaser-link" href={`${base}about`}>
       learn more
@@ -148,8 +148,28 @@ const phonePile = [
 </Base>
 
 <script>
+  import { startAutoplay } from '../scripts/autoplay';
   import { startHeroPhysics } from '../scripts/hero-physics';
   startHeroPhysics();
+
+  // The photo's drop-in, for browsers without scroll-driven animations (see
+  // .teaser-image-wrap). offsetTop ignores the photo's own movement, so this
+  // follows its place on the page.
+  const photo = document.querySelector<HTMLElement>('[data-drop-in]');
+  if (photo && !CSS.supports('animation-timeline: view()')) {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const parent = photo.offsetParent as HTMLElement | null;
+      const top = photo.offsetTop + (parent ? parent.getBoundingClientRect().top : -scrollY);
+      const p = Math.min(Math.max((innerHeight - top) / photo.offsetHeight, 0), 1);
+      photo.style.setProperty('--p', p.toFixed(4));
+    };
+    const queue = () => (frame ||= requestAnimationFrame(update));
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    update();
+  }
 
   // Card videos: don't play for people who prefer reduced motion (the still
   // poster shows instead)
@@ -158,6 +178,8 @@ const phonePile = [
       v.removeAttribute('autoplay');
       v.pause();
     });
+  } else {
+    startAutoplay();
   }
 </script>
 
@@ -177,20 +199,9 @@ const phonePile = [
   }
   .hero-stage {
     position: relative;
-    /* The name spans all 12 columns exactly: its letters are 4.802x as wide
-       as the font size, so font size = content width / 4.802 (max 250px). */
+    /* The unit the falling objects are sized and placed with (max 250px). It
+       used to be the name's font size, when the name was one line of text. */
     --name-size: calc(var(--content-w) / 4.802);
-  }
-  .hero-name {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: var(--name-size);
-    line-height: 1;
-    letter-spacing: -0.06em;
-    white-space: nowrap;
-    /* pull back the trailing letter-spacing so the last letter sits on the
-       right edge of the grid */
-    margin-right: -0.06em;
   }
   .hero-pile {
     position: absolute;
@@ -203,27 +214,18 @@ const phonePile = [
     top: calc(var(--y) * var(--name-size));
     transform: rotate(var(--r));
   }
-  /* Floating tags: Framer 43px Xanh Mono at a 242px name (0.178x), #FAFAFA
-     fill, 1px border, 16px corners, 8px 14px 8px 12px padding, 12px dot */
+  /* Falling tags: like the name tiles they land on, with slightly rounded
+     corners. The same on phones, only larger next to the name. Framer's text
+     size: 43px Xanh Mono at a 242px name (0.178x) */
   .hero-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.19em;
     background: var(--pill-bg);
     border: 1px solid var(--blue);
-    border-radius: 0.37em;
-    padding: 0.19em 0.33em 0.19em 0.28em;
+    border-radius: 0.14em;
+    padding: 0.19em 0.4em;
     font-size: max(14px, var(--name-size) * 0.178);
     line-height: 1;
     letter-spacing: -0.047em;
     white-space: nowrap;
-  }
-  .dot {
-    flex: none;
-    width: 0.28em;
-    height: 0.28em;
-    border: 1px solid currentColor;
-    border-radius: 50%;
   }
   /* Blue circles with the off-white star / arrow (Framer: ~96px, 25px padding) */
   /* Blue circles, sized with the name (Framer: 96px and 93px at 242px) */
@@ -240,6 +242,17 @@ const phonePile = [
   .hero-circle--arrow-down {
     width: calc(var(--name-size) * 0.384);
     padding: calc(var(--name-size) * 0.083) calc(var(--name-size) * 0.116);
+  }
+
+  /* Without the falling animation, the objects' fixed places are meant for a
+     name with empty space above its letters: lift them onto the tiles */
+  @media (min-width: 810px) and (prefers-reduced-motion: reduce) {
+    .hero-pile {
+      translate: 0 calc(var(--name-size) * -0.14);
+    }
+    .hero-circle {
+      margin-top: calc(var(--name-size) * -0.06);
+    }
   }
 
   /* Drop-in: objects fall into place, like Framer's physics pile */
@@ -396,6 +409,36 @@ const phonePile = [
   .teaser-image-wrap {
     border: 1px solid var(--blue);
   }
+  /* As you scroll, the photo drops in from above while it grows and fades in
+     (Framer: from -300px, 70% size and 0% opacity), from when its place enters
+     the screen until that's fully in view. Browsers without scroll-driven
+     animations get the same from the script above (--p is the progress). */
+  @media (prefers-reduced-motion: no-preference) {
+    .teaser-image-wrap {
+      --drop: -300px;
+      /* don't cover the links it passes over */
+      pointer-events: none;
+    }
+    @supports (animation-timeline: view()) {
+      .teaser-image-wrap {
+        animation: photo-drop linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+      }
+    }
+    @supports not (animation-timeline: view()) {
+      .teaser-image-wrap {
+        opacity: var(--p, 1);
+        transform: translateY(calc(var(--drop) * (1 - var(--p, 1)))) scale(calc(0.7 + 0.3 * var(--p, 1)));
+      }
+    }
+  }
+  @keyframes photo-drop {
+    from {
+      opacity: 0;
+      transform: translateY(var(--drop)) scale(0.7);
+    }
+  }
   .teaser-image-wrap :global(.teaser-image) {
     width: 100%;
     height: auto;
@@ -431,33 +474,9 @@ const phonePile = [
       transform: translate(-50%, -50%) rotate(var(--r));
       white-space: nowrap;
     }
-    /* angled Xanh Mono pills: 26px, #FAFAFA, 1px border, 10px corners */
-    .p-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 16px 4px 12px;
-      background: var(--pill-bg);
-      border: 1px solid var(--blue);
-      border-radius: 10px;
+    /* 26px at 390px wide */
+    .hero-tag {
       font-size: calc(var(--name-size) * 0.366);
-      line-height: 1.1;
-      letter-spacing: -0.077em;
-    }
-    .p-tag .dot {
-      width: 0.4em;
-      height: 0.4em;
-    }
-    /* Manrope boxes: 22px / 500, 4px 14px padding, 11px corners */
-    .p-box {
-      padding: 4px 14px;
-      background: var(--pill-bg);
-      border: 1px solid var(--blue-75);
-      border-radius: 11px;
-      font-size: calc(var(--name-size) * 0.31);
-      font-weight: 500;
-      line-height: 1.3;
-      letter-spacing: -0.3px;
     }
     .p-circle {
       display: grid;
@@ -468,6 +487,10 @@ const phonePile = [
       border-radius: 50%;
       background: var(--blue);
       color: var(--bg);
+    }
+    /* a tall icon: as on desktop, so the circle stays round */
+    .p-circle--arrow-down {
+      padding: calc(var(--name-size) * var(--s) * 0.216) calc(var(--name-size) * var(--s) * 0.302);
     }
 
     /* cards: number + title on top (no arrow), full-width square image,
@@ -513,6 +536,10 @@ const phonePile = [
     .teaser-text-col,
     .teaser-image-wrap {
       grid-column: 1 / -1;
+    }
+    /* a shorter drop, so the photo doesn't pass over the text above it */
+    .teaser-image-wrap {
+      --drop: -96px;
     }
     .about-teaser {
       row-gap: 32px;

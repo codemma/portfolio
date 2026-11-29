@@ -94,6 +94,9 @@ const base = import.meta.env.BASE_URL;
 </script>
 
 <script>
+  import { pauseClip, playClip, startAutoplay } from '../scripts/autoplay';
+  startAutoplay();
+
   // Screen recordings (components/work/BrowserFrame.astro): play only while
   // on screen. With reduced motion they stay on their poster image.
   const clips = document.querySelectorAll<HTMLVideoElement>('video[data-clip]');
@@ -103,8 +106,8 @@ const base = import.meta.env.BASE_URL;
         for (const e of entries) {
           const v = e.target as HTMLVideoElement;
           // clips in a carousel's hidden steps wait their turn (scripts/stage.ts)
-          if (e.isIntersecting && !v.closest('.is-carousel .step:not(.is-active)')) v.play().catch(() => {});
-          else v.pause();
+          if (e.isIntersecting && !v.closest('.is-carousel .step:not(.is-active)')) playClip(v);
+          else pauseClip(v);
         }
       },
       { threshold: 0.25 },
@@ -501,6 +504,15 @@ const base = import.meta.env.BASE_URL;
      no gap, and only one line where they meet */
   .prose > :global(.stage + .stage) {
     margin-top: 0;
+  }
+  /* highlights box, then the frame (on phones the two join up) */
+  .prose > :global(.highlights + .stage) {
+    margin-top: 60px;
+  }
+  @media (max-width: 809px) {
+    .prose > :global(.highlights + .stage) {
+      margin-top: 0;
+    }
   }
   .prose > :global(.stage + .stage .stage-view),
   .prose > :global(.stage + .stage .stage-frame) {

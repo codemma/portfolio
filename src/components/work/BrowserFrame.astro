@@ -9,8 +9,11 @@ interface Props {
   address: string; // shown in the address bar, e.g. "gocenti.com"
   label: string; // what the clip shows, for screen readers
   caption?: string;
+  /** show the clip smaller, with white space around it (0.8 = 80%); for
+      clips with a white background */
+  size?: number;
 }
-const { clip, address, label, caption } = Astro.props;
+const { clip, address, label, caption, size } = Astro.props;
 const base = `${import.meta.env.BASE_URL}${clip}`;
 ---
 
@@ -20,9 +23,10 @@ const base = `${import.meta.env.BASE_URL}${clip}`;
       <span class="browser-dots"><i></i><i></i><i></i></span>
       <span class="browser-address mono">{address}</span>
     </div>
-    <video data-clip muted loop playsinline preload="none" poster={`${base}.jpg`} aria-label={label} width="1600" height="904">
-      <source src={`${base}.webm`} type="video/webm" />
+    <video data-clip muted loop playsinline preload="none" poster={`${base}.jpg`} aria-label={label} width="1600" height="904" style={size ? `scale:${size};background:none` : undefined}>
+      <!-- MP4 first: some iPhones pick WebM but can't play it reliably -->
       <source src={`${base}.mp4`} type="video/mp4" />
+      <source src={`${base}.webm`} type="video/webm" />
     </video>
   </div>
   {caption && <figcaption class="mono">{caption}</figcaption>}

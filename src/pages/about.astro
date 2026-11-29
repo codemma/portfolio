@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Job from '../components/Job.astro';
 import Icon from '../components/Icon.astro';
+import PhotoEffect from '../components/PhotoEffect.astro';
 import portrait from '../assets/about/portrait.png';
 import { intro, current, previous, stack, expertise } from '../data/about';
 ---
@@ -20,7 +21,9 @@ import { intro, current, previous, stack, expertise } from '../data/about';
 
   <section class="bio wrap">
     <div class="portrait-frame">
-      <Image src={portrait} alt="Portrait of Emma Tysk" class="portrait" widths={[400, 800, 1200]} sizes="(max-width: 760px) 100vw, 601px" />
+      <PhotoEffect>
+        <Image src={portrait} alt="Portrait of Emma Tysk" class="portrait" widths={[400, 800, 1200]} sizes="(max-width: 760px) 100vw, 601px" />
+      </PhotoEffect>
     </div>
     <div class="bio-text">
       <h2 class="serif-italic greeting">{intro.greeting}</h2>

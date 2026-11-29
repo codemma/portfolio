@@ -1,5 +1,6 @@
 ---
-// Looping, muted video in a bordered frame (files live in public/).
+// Looping, muted video in a bordered frame (files live in public/). The still
+// image shown until it plays has the same name as the video, ending in .jpg.
 interface Props {
   src: string; // path inside public/, e.g. "work/adidas-pdp/clip.mp4"
   caption?: string;
@@ -10,7 +11,7 @@ const url = `${import.meta.env.BASE_URL}${src}`;
 
 <figure class="video">
   <div class="frame">
-    <video src={url} autoplay muted loop playsinline preload="metadata"></video>
+    <video src={url} poster={url.replace(/\.mp4$/, '.jpg')} autoplay muted loop playsinline preload="metadata"></video>
   </div>
   {caption && <figcaption class="mono">{caption}</figcaption>}
 </figure>

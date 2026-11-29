@@ -14,22 +14,16 @@ const { Engine, Bodies, Body, Composite, Mouse, MouseConstraint, Query, Sleeping
 const GRAVITY = 0.00065; // Matter's default is 0.001 – lower = slower fall
 const BODY = { restitution: 0.18, friction: 0.55, frictionAir: 0.014, density: 0.0016 };
 const DROP_GAP = 170; // vertical spacing between objects when they start
+const FIRST_WAIT = 1000; // ms before the first fall, so the name has changed from italics when they land
 const JITTER = 0.05; // random sideways offset, as a share of the width
 
 type Item = { el: HTMLElement; body: Matter.Body; w: number; h: number };
 
-/** Where the objects come to rest, measured from the top of the name box.
- *  Framer lets them land on top of the name's text box, which leaves a
- *  small gap above the capitals (~13% of the font size). */
-function floorOffset(_name: HTMLElement): number {
-  return 0;
-}
-
-function simulate(hero: HTMLElement, stage: HTMLElement, pile: HTMLElement, name: HTMLElement) {
+function simulate(hero: HTMLElement, stage: HTMLElement, pile: HTMLElement, name: HTMLElement, wait: number) {
   const centred = pile.classList.contains('hero-pile--phone'); // phone items use centre positions
   const els = [...pile.children] as HTMLElement[];
   const W = stage.clientWidth;
-  const floorY = floorOffset(name);
+  const floorY = 0; // the top of the name's small letters
   // drop from just above the top of the screen (at least 300px above the name,
   // also when the page loads already scrolled down)
   const stageTop = Math.max(stage.getBoundingClientRect().top, 300);
@@ -47,6 +41,14 @@ function simulate(hero: HTMLElement, stage: HTMLElement, pile: HTMLElement, name
     Bodies.rectangle(-500, floorY - 2000, 1000, 6000, wall),
     Bodies.rectangle(W + 500, floorY - 2000, 1000, 6000, wall),
   ]);
+  // the parts of the t and k above that line (on phones they're on the second
+  // line of the name, so out of reach)
+  const s = stage.getBoundingClientRect();
+  for (const bump of name.querySelectorAll('[data-bump]')) {
+    const b = bump.getBoundingClientRect();
+    if (b.top - s.top >= floorY) continue;
+    Composite.add(engine.world, Bodies.rectangle(b.left - s.left + b.width / 2, b.top - s.top + b.height / 2, b.width, b.height, wall));
+  }
 
   // shuffle the drop order so the pile is different every visit
   const order = els.map((_, i) => i).sort(() => Math.random() - 0.5);
@@ -143,8 +145,14 @@ function simulate(hero: HTMLElement, stage: HTMLElement, pile: HTMLElement, name
   // ---- loop: runs until everything has settled, then sleeps
   let raf = 0;
   let last = performance.now();
+  const startAt = last + wait;
   let visible = true;
   const tick = (now: number) => {
+    if (now < startAt) {
+      last = now;
+      raf = visible ? requestAnimationFrame(tick) : 0;
+      return;
+    }
     const dt = Math.min(now - last, 32);
     last = now;
     Engine.update(engine, dt);
@@ -191,7 +199,7 @@ export function startHeroPhysics() {
   const run = () => {
     stop?.();
     const pile = [...stage.querySelectorAll<HTMLElement>('.hero-pile')].find((p) => getComputedStyle(p).display !== 'none');
-    if (pile) stop = simulate(hero, stage, pile, name);
+    if (pile) stop = simulate(hero, stage, pile, name, stop ? 0 : FIRST_WAIT);
   };
 
   // wait for the fonts, so the objects have their final sizes

@@ -10,6 +10,7 @@ import Overview from '../../../components/work/Overview.astro';
 import Icon from '../../../components/Icon.astro';
 import LogoCompare from '../../../components/work/LogoCompare.astro';
 import BrowserFrame from '../../../components/work/BrowserFrame.astro';
+import Highlights from '../../../components/work/Highlights.astro';
 import Stage from '../../../components/work/Stage.astro';
 import Step from '../../../components/work/Step.astro';
 import LogoGrid from '../../../components/work/LogoGrid.astro';
@@ -59,7 +60,7 @@ The rebrand centered on one idea: a brand that felt like the tools finance profe
 
 </Layout>
 
-<Stage>
+<Stage stacked>
 
 <Step>
 <LogoCompare slot="media" before={img1} after={img3} badge={img2} />
@@ -125,27 +126,63 @@ Alongside the logo, I created a brand book that writes down everything the brand
 
 <Layout kind="lead">
 
-The research process began with workshops where the team and I mapped out what was working and what wasn't - covering general usability, navigation, and specific user flows. This collaborative approach surfaced pain points I wouldn't have caught on my own.
+Centi's clients range from small search funds to some of the largest names in private equity. Their ownership structures are complex, and their needs are specific. The new website had to make a broad, technical product easy to understand, without oversimplifying it for the experts buying it.
 
 </Layout>
 
-<Stage stacked>
+<Highlights items={[
+  { value: "More leads", label: "from better SEO" },
+  { value: "1 month", label: "to design and build" },
+  { value: "Easy to update", label: "with Framer's CMS" },
+]} />
 
-<Step>
-<BrowserFrame slot="media" clip="work/centi-brand/clips/hero" address="gocenti.com" label="The Centi homepage loading, then the AI assistant drafting an offer in the product preview" />
-
-### what is working, what is not?
-
-The first workshop focused was on collecting information from the broader team on what was working and not, covering everything from usability to our tech support.
-
-</Step>
+<Stage autoplay={false}>
 
 <Step>
 <BrowserFrame slot="media" clip="work/centi-brand/clips/nav" address="gocenti.com" label="Opening the Product menu and going to the Compliance page" />
 
-### what is working, what is not?
+### navigation
 
-The first workshop focused was on collecting information from the broader team on what was working and not, covering everything from usability to our tech support.
+Input from sales and clients showed that people rarely come looking for “an equity platform”. They need something specific, like a cap table, a leaver process, UBO verification or a waterfall model.
+
+So the menu groups 16 specific topics under four areas: ownership data, equity plans, compliance and valuations. I wrote the labels in the industry's own terms, so visitors can see at a glance whether Centi covers what they need.
+
+</Step>
+
+<Step>
+<BrowserFrame slot="media" clip="work/centi-brand/clips/hero" address="gocenti.com" label="The Centi homepage loading, with its grid background" />
+
+### design
+
+Finance teams spend their days in tools like Excel, so I borrowed from what they already know. A spreadsheet-like grid runs behind the page, echoing the rows and blocks in the logo and giving dense information a clear structure. Colour is used sparingly, so the product stays in focus.
+
+</Step>
+
+<Step>
+<BrowserFrame slot="media" clip="work/centi-brand/clips/product" address="gocenti.com" label="The product visuals animating in: a structure chart, offers, identity checks and a valuation" />
+
+### showing the product
+
+Instead of stock photos or abstract illustrations, the site shows the product at work: structure charts, offers, identity checks and valuations. I created the visuals and simplified the interface, so each one explains a single idea.
+
+</Step>
+
+<Step>
+<BrowserFrame slot="media" clip="work/centi-brand/clips/trust" address="gocenti.com" label="Scrolling past client quotes to customer stories" />
+
+### building trust
+
+Changing how you manage ownership is a big decision, so the site backs up its claims. Client logos, quotes and customer stories show who already relies on Centi, and a three-week onboarding plan makes it clear what switching involves.
+
+</Step>
+
+<Step>
+<BrowserFrame slot="media" clip="work/centi-brand/clips/blog" address="gocenti.com" label="Scrolling through customer stories on the Centi blog" />
+
+### designed and built in a month
+
+I designed and built the whole site myself in Framer. Content like blog posts and customer stories runs on Framer's built-in CMS, which makes it easy to keep up to date.
+
 
 </Step>
 
@@ -155,18 +192,33 @@ The first workshop focused was on collecting information from the broader team o
 
 <Layout kind="lead">
 
-Centi solves complex problems: multi-step workflows, approval chains, cap table logic. Explaining that in copy alone would have taken paragraphs, and still felt complicated. So I used motion to do the explaining instead. Animated flows on the site show how the pieces connect and move together, making a genuinely complex product feel simple at a glance.
+A single request in Centi can involve different people, approvals, documents and countries. Explaining all of that in words would make it sound harder than it is. So I used motion to show how the pieces connect, and how much Centi automates along the way.
+
+I designed the screens in Figma, then brought them to life with a combination of Lottie and Claude Code.
 
 </Layout>
 
 <Stage stacked>
 
 <Step>
+<BrowserFrame slot="media" clip="work/centi-brand/clips/chat" size={0.8} address="gocenti.com" label="A request to create an offer is typed into Centi's AI assistant, which works out the details and asks before creating it" />
+
+### start with a simple request
+
+It starts with one sentence: someone is investing, so create an offer. Centi finds the latest valuation, calculates the number of shares and suggests the details, then asks before it creates the offer.
+
+This simplified demo of the product shows how easy it is to use. The work is automated, but the user stays in control.
+
+</Step>
+
+<Step>
 <BrowserFrame slot="media" clip="work/centi-brand/clips/flow" address="gocenti.com" label="The animated flow from the first email to the final share register" />
 
-### what is working, what is not?
+### everything flows together
 
-The first workshop focused was on collecting information from the broader team on what was working and not, covering everything from usability to our tech support.
+Behind a simple request, there's a lot going on. Here, three everyday messages set off three different workflows: someone joining in the UK, someone leaving in Sweden and sellers rolling over their investment in the US.
+
+Moving lines follow each one through the company structure to the updated share register. You can see how everything connects without needing to know every step.
 
 </Step>
 

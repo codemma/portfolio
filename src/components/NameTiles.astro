@@ -1,0 +1,148 @@
+---
+// "emma tysk" as a 4 x 2 grid of letter tiles (both words have four letters).
+// Used in the footer, as a link to the home page.
+// Each tile holds two versions of its letter, one above the other: plain, then
+// its own style. When the name comes into view, the tiles roll from plain to
+// styled one after another; hovering rolls a tile back.
+// Without JS or with reduced motion the styled letters are simply shown.
+// no two neighbours share a look
+const tiles = [
+  ['e', 'italic'],
+  ['m', 'solid'],
+  ['m', 'outline'],
+  ['a', 'italic hatch'],
+  ['t', 'solid'],
+  ['y', 'italic'],
+  ['s', 'italic hatch'],
+  ['k', 'outline'],
+];
+---
+
+<a class="name-tiles" href={import.meta.env.BASE_URL} aria-label="Emma Tysk, home" data-name-tiles>
+  {
+    tiles.map(([letter, look], i) => (
+      <span class="tile" aria-hidden="true" style={`--i:${i}`}>
+        <span class="tile-roll">
+          <span class="face">{letter}</span>
+          <span class:list={['face', ...look.split(' ')]}>{letter}</span>
+        </span>
+      </span>
+    ))
+  }
+</a>
+
+<script>
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          io.unobserve(e.target);
+          e.target.classList.replace('is-waiting', 'is-rolling');
+        }
+      },
+      { threshold: 0.6 },
+    );
+    document.querySelectorAll('[data-name-tiles]').forEach((name) => {
+      name.classList.add('is-waiting');
+      io.observe(name);
+    });
+  }
+</script>
+
+<style>
+  .name-tiles {
+    --tile: clamp(52px, 6.9vw, 100px);
+    --letter: calc(var(--tile) * 0.56);
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(4, var(--tile));
+    border: solid var(--blue);
+    border-width: 1px 0 0 1px;
+  }
+  .tile {
+    height: var(--tile);
+    overflow: hidden;
+    border: solid var(--blue);
+    border-width: 0 1px 1px 0;
+  }
+  /* twice as tall as the tile: plain letter on top, styled letter below */
+  .tile-roll {
+    display: block;
+    height: 200%;
+    transform: translateY(-50%);
+  }
+  .face {
+    display: grid;
+    place-items: center;
+    height: 50%;
+    padding-bottom: calc(var(--tile) * 0.06);
+    font-family: var(--font-body);
+    font-size: var(--letter);
+    line-height: 1;
+    user-select: none;
+  }
+  .italic {
+    font-family: var(--font-serif-mono);
+    font-size: calc(var(--letter) * 1.18);
+    font-style: italic;
+  }
+  .solid,
+  .outline {
+    font-family: var(--font-display);
+    font-weight: 500;
+  }
+  .solid {
+    background: var(--blue);
+    color: var(--bg);
+  }
+  .outline {
+    background: color-mix(in srgb, var(--white) 55%, transparent);
+    color: transparent;
+    -webkit-text-stroke: max(1.2px, var(--tile) * 0.013) var(--blue);
+  }
+  /* the texture between the case study sections */
+  .hatch {
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        color-mix(in srgb, var(--blue) 40%, transparent) 0 1px,
+        transparent 1px max(8px, var(--tile) * 0.08)
+      ),
+      color-mix(in srgb, var(--blue) 10%, transparent);
+  }
+  .name-tiles:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tile-roll {
+      transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    .is-waiting .tile-roll {
+      transform: none;
+      transition: none;
+    }
+    .is-rolling .tile-roll {
+      animation: tile-roll 0.7s cubic-bezier(0.65, 0, 0.35, 1) calc(0.3s + var(--i) * 0.09s) backwards;
+    }
+    @media (hover: hover) {
+      .tile:hover .tile-roll {
+        transform: none;
+      }
+    }
+  }
+  @keyframes tile-roll {
+    from {
+      transform: none;
+    }
+  }
+
+  /* phone: about as wide as the two rings below it */
+  @media (max-width: 809px) {
+    .name-tiles {
+      --tile: min(80px, (100vw - 2 * var(--gutter) - 1px) / 4);
+    }
+  }
+</style>

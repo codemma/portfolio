@@ -24,11 +24,13 @@ import Icon from '../Icon.astro';
 
 interface Props {
   stacked?: boolean;
+  /** carousel only: false = the steps only change with the buttons */
+  autoplay?: boolean;
 }
-const { stacked } = Astro.props;
+const { stacked, autoplay = true } = Astro.props;
 ---
 
-<div class:list={['stage', { 'stage--stack': stacked }]} data-stage={stacked ? undefined : ''}>
+<div class:list={['stage', { 'stage--stack': stacked }]} data-stage={stacked ? undefined : ''} data-autoplay={autoplay ? undefined : 'off'}>
   <div class="stage-view">
     <span class="stage-frame stage-frame--media" aria-hidden="true"></span>
     <span class="stage-frame stage-frame--text" aria-hidden="true"></span>
@@ -109,6 +111,10 @@ const { stacked } = Astro.props;
       border: 0;
       border-radius: 0;
       padding: clamp(24px, 4vw, 64px);
+    }
+    /* edge-to-edge media (e.g. Marquee): no side padding */
+    .stage--stack :global(.step-media:has(> [data-bleed])) {
+      padding-inline: 0;
     }
     /* never taller than about a screen (media that sets --media-ar) */
     .stage--stack :global(.step-media > :not([data-bleed])) {

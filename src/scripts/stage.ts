@@ -5,6 +5,7 @@
 //   stopping for good once someone uses the buttons
 // - no auto-advance with reduced motion
 // Only on wide screens; narrower ones keep the stacked layout.
+import { pauseClip, playClip } from './autoplay';
 import { replayIn } from './replay';
 
 const WIDE = matchMedia('(min-width: 810px)');
@@ -28,16 +29,19 @@ function setupStage(stage: HTMLElement) {
   let index = 0;
   let inView = false;
   let held = false; // pointer over it / focus inside
-  let stopped = REDUCED.matches || steps.length < 2; // no more auto-advance
+  // no (more) auto-advance
+  let stopped = REDUCED.matches || steps.length < 2 || stage.dataset.autoplay === 'off';
   let elapsed = 0;
   let last = 0;
   let raf = 0;
 
   const playClips = () => {
+    // stacked on narrow screens: the script in [slug].astro plays the clips
+    if (!WIDE.matches) return;
     steps.forEach((s, n) =>
       s.querySelectorAll<HTMLVideoElement>('video[data-clip]').forEach((v) => {
-        if (n === index && inView && !REDUCED.matches) v.play().catch(() => {});
-        else v.pause();
+        if (n === index && inView && !REDUCED.matches) playClip(v);
+        else pauseClip(v);
       }),
     );
   };
@@ -48,6 +52,8 @@ function setupStage(stage: HTMLElement) {
     stage.querySelector('[data-stage-index]')!.textContent = String(index + 1).padStart(2, '0');
     elapsed = 0;
     paint();
+    // a step's recording starts from the beginning
+    steps[index].querySelectorAll<HTMLVideoElement>('video[data-clip]').forEach((v) => (v.currentTime = 0));
     playClips();
     replayIn(steps, index);
   };
@@ -59,7 +65,7 @@ function setupStage(stage: HTMLElement) {
 
   const tick = (now: number) => {
     raf = 0;
-    if (stopped || !inView || held || document.hidden) return;
+    if (stopped || !WIDE.matches || !inView || held || document.hidden) return;
     elapsed += Math.min(now - last, 100);
     last = now;
     if (elapsed >= STEP_MS) show(index + 1);
