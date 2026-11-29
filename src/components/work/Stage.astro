@@ -1,0 +1,277 @@
+---
+// Two-box step carousel (inspired by jaimec.co). On desktop a media box
+// (left, 8 columns) and a text box (right, 4 columns) stay still while the
+// <Step>s inside swap: with the chevron buttons, or on their own every few
+// seconds while the carousel is on screen. It scrolls with the page like any
+// other block.
+//
+//   <Stage>
+//     <Step>
+//       <Figure slot="media" … />
+//       ### heading
+//       text…
+//     </Step>
+//     …
+//   </Stage>
+//
+// `stacked`: the same full-width frame, but the steps sit one under the
+// other in rows (media left, text right) and simply scroll; for sections that
+// tell a story rather than show a set of things.
+//
+// Without JavaScript, on phones and narrow windows the steps simply stack
+// (text, then its media). The carousel behaviour is in src/scripts/stage.ts.
+import Icon from '../Icon.astro';
+
+interface Props {
+  stacked?: boolean;
+}
+const { stacked } = Astro.props;
+---
+
+<div class:list={['stage', { 'stage--stack': stacked }]} data-stage={stacked ? undefined : ''}>
+  <div class="stage-view">
+    <span class="stage-frame stage-frame--media" aria-hidden="true"></span>
+    <span class="stage-frame stage-frame--text" aria-hidden="true"></span>
+    <slot />
+    {!stacked && <div class="stage-controls">
+      <div class="stage-bars" data-stage-bars aria-hidden="true"></div>
+      <div class="stage-nav">
+        <span class="stage-count mono" aria-live="polite"><span data-stage-index>01</span> / <span data-stage-total>01</span></span>
+        <span class="stage-buttons">
+          <button type="button" class="stage-btn" data-stage-prev aria-label="Previous"><Icon name="chevron-prev" size={18} /></button>
+          <button type="button" class="stage-btn" data-stage-next aria-label="Next"><Icon name="chevron-next" size={18} /></button>
+        </span>
+      </div>
+    </div>}
+  </div>
+</div>
+
+<style>
+  /* ---------- stacked (default, phones, no JS) */
+  .stage-frame,
+  .stage-controls {
+    display: none;
+  }
+  .stage :global(.step + .step) {
+    margin-top: 28px;
+  }
+
+  /* ---------- phones (both kinds): edge to edge with the same lines, each
+     step's image on top and its text under it */
+  @media (max-width: 809px) {
+    .stage .stage-view {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      border-block: 1px solid var(--blue);
+    }
+    .stage :global(.step) {
+      grid-template-columns: 1fr;
+      row-gap: 0;
+    }
+    .stage :global(.step + .step) {
+      margin-top: 0;
+      border-top: 1px solid var(--blue);
+    }
+    .stage :global(.step-media) {
+      border: 0;
+      border-radius: 0;
+      padding: 32px var(--gutter);
+    }
+    .stage :global(.step-media:has(> [data-bleed])) {
+      padding-inline: 0;
+    }
+    .stage :global(.step-text) {
+      order: 0;
+      border-top: 1px solid var(--blue);
+      --text-pad: var(--gutter);
+      padding: 20px var(--gutter) 32px;
+    }
+  }
+
+  /* ---------- stacked rows, same frame as the carousel */
+  @media (min-width: 810px) {
+    .stage--stack .stage-view {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      border-block: 1px solid var(--blue);
+    }
+    .stage--stack :global(.step) {
+      grid-template-columns: minmax(0, 1fr) clamp(340px, 28vw, 440px);
+      column-gap: 0;
+      align-items: stretch;
+      min-height: min(calc(100svh - 120px), 860px);
+    }
+    .stage--stack :global(.step + .step) {
+      margin-top: 0;
+      border-top: 1px solid var(--blue);
+    }
+    .stage--stack :global(.step-media) {
+      border: 0;
+      border-radius: 0;
+      padding: clamp(24px, 4vw, 64px);
+    }
+    /* never taller than about a screen (media that sets --media-ar) */
+    .stage--stack :global(.step-media > :not([data-bleed])) {
+      max-width: min(1040px, (100svh - 220px) * var(--media-ar, 100));
+    }
+    .stage--stack :global(.step-text) {
+      border-left: 1px solid var(--blue);
+      --text-pad: 28px;
+      padding: 28px;
+    }
+  }
+
+  /* ---------- carousel */
+  /* edge to edge: the media box takes whatever the text column (about
+     420px, like Jaime's) leaves */
+  .is-carousel .stage-view {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(340px, 28vw, 440px);
+    grid-template-rows: minmax(0, 1fr) auto;
+    column-gap: 0;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    height: min(calc(100svh - 120px), 860px);
+    min-height: 540px;
+  }
+  /* the two boxes, drawn once so they stay perfectly still: one square
+     outline with a single line between media and text */
+  .is-carousel .stage-frame {
+    display: block;
+    grid-row: 1 / 3;
+    border: 1px solid var(--blue);
+    pointer-events: none;
+  }
+  /* no lines on the window edges, only top, bottom and the middle line */
+  .is-carousel .stage-frame--media {
+    grid-column: 1;
+    border-left: 0;
+    background: color-mix(in srgb, var(--white) 55%, transparent);
+  }
+  .is-carousel .stage-frame--text {
+    grid-column: 2;
+    border-left: 0;
+    border-right: 0;
+  }
+  /* every step puts its media and text in the same two cells */
+  .is-carousel :global(.step) {
+    display: contents;
+  }
+  .is-carousel :global(.step-media),
+  .is-carousel :global(.step-text) {
+    position: relative;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.45s ease,
+      visibility 0s linear 0.45s;
+  }
+  .is-carousel :global(.step.is-active > *) {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 0.45s ease 0.1s,
+      visibility 0s;
+  }
+  .is-carousel :global(.step-media) {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    display: grid;
+    place-items: center;
+    padding: clamp(24px, 4vw, 64px);
+    min-height: 0;
+    /* the media box itself is drawn by .stage-frame */
+    border: 0;
+    background: none;
+  }
+  /* media stays a comfortable size in the middle of the wide box. Media that
+     sets --media-ar (its width / height) also shrinks to fit the box's height */
+  .is-carousel :global(.step-media) {
+    container-type: size;
+  }
+  .is-carousel :global(.step-media > :not([data-bleed])) {
+    max-width: min(1040px, 100cqh * var(--media-ar, 100));
+  }
+  /* edge-to-edge media (e.g. Marquee): no side padding */
+  .is-carousel :global(.step-media:has(> [data-bleed])) {
+    padding-inline: 0;
+  }
+  .is-carousel :global(.step-text) {
+    grid-column: 2;
+    grid-row: 1;
+    --text-pad: 28px;
+    padding: 28px 28px 0;
+    overflow: auto;
+  }
+
+  /* progress + buttons at the bottom of the text box */
+  .is-carousel .stage-controls {
+    grid-column: 2;
+    grid-row: 2;
+    display: grid;
+    gap: 14px;
+    padding: 0 28px 24px;
+  }
+  .is-single .stage-controls {
+    visibility: hidden;
+  }
+  .stage-bars {
+    display: flex;
+    gap: 6px;
+  }
+  /* one segment per step; the current one fills up until the next step */
+  .stage-bars :global(span) {
+    flex: 1;
+    height: 2px;
+    border-radius: 1px;
+    background: color-mix(in srgb, var(--blue) 22%, transparent);
+    overflow: hidden;
+  }
+  .stage-bars :global(span::after) {
+    content: '';
+    display: block;
+    height: 100%;
+    background: var(--blue);
+    transform-origin: left;
+    transform: scaleX(var(--fill, 0));
+  }
+  .stage-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .stage-buttons {
+    display: flex;
+    gap: 8px;
+  }
+  .stage-btn {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--blue-75);
+    border-radius: 0;
+    background: var(--bg);
+    color: var(--blue);
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  .stage-btn:hover {
+    background: var(--blue);
+    color: var(--bg);
+  }
+  .stage-btn:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .is-carousel :global(.step-media),
+    .is-carousel :global(.step-text),
+    .is-carousel :global(.step.is-active > *) {
+      transition: none;
+    }
+  }
+</style>

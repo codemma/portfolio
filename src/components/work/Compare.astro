@@ -1,108 +1,155 @@
 ---
-// Before/after slider. Framer style: solid blue "Before"/"After" chips on the
-// image, and a 48x28 blue pill handle with white chevrons on a thin line.
+// Before/after comparison: a "before | after" toggle above the image, on
+// its left.
+// Switching wipes a thin blue line across the image, revealing the other
+// version. On first view it starts on "before" and wipes to "after" by
+// itself. Without JS it simply shows "after"; with reduced motion the switch
+// is instant and nothing plays by itself. Behaviour: src/scripts/compare.ts.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import Icon from '../Icon.astro';
 
 interface Props {
   before: ImageMetadata;
   after: ImageMetadata;
   caption?: string;
+  /** optional SVG (raw markup, same size as the image) drawn over "after",
+      e.g. annotation tooltips. Groups with class "tip" (holding .tip-dot,
+      .tip-line and .tip-box, and style="--i:n" for the order) animate in
+      each time "after" is shown. */
+  afterOverlay?: string;
 }
-const { before, after, caption } = Astro.props;
+const { before, after, caption, afterOverlay } = Astro.props;
 ---
 
-<figure class="compare-wrap">
-  <div class="frame compare" style="--pos: 50%">
-    <Image src={after} alt="After" widths={[800, 1600].filter((w) => w <= after.width)} sizes="(max-width: 900px) 100vw, 1200px" />
-    <div class="before">
-      <Image src={before} alt="Before" widths={[800, 1600].filter((w) => w <= before.width)} sizes="(max-width: 900px) 100vw, 1200px" />
+<figure class="compare-wrap" data-compare data-show="after">
+  <div class="compare-toggle" role="group" aria-label="Compare before and after">
+    <button type="button" class="mono" data-show-btn="before" aria-pressed="false">before</button>
+    <button type="button" class="mono" data-show-btn="after" aria-pressed="true">after</button>
+  </div>
+  <div class="frame compare">
+    <Image src={after} alt="After the redesign" widths={[800, 1600, 2400].filter((w) => w < after.width).concat(after.width)} sizes="(max-width: 900px) 100vw, 1200px" />
+    {afterOverlay && <div class="compare-overlay" set:html={afterOverlay} />}
+    <div class="compare-before">
+      <Image src={before} alt="Before the redesign" widths={[800, 1600, 2400].filter((w) => w < before.width).concat(before.width)} sizes="(max-width: 900px) 100vw, 1200px" />
     </div>
-    <span class="chip chip-before">Before</span>
-    <span class="chip chip-after">After</span>
-    <div class="divider" aria-hidden="true">
-      <span class="handle">
-        <Icon name="chevron-left" size={20} />
-        <Icon name="chevron-left" size={20} class="flip" />
-      </span>
-    </div>
-    <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after" />
+    <span class="compare-line" aria-hidden="true"></span>
   </div>
   {caption && <figcaption class="mono">{caption}</figcaption>}
 </figure>
 
-<script>
-  document.querySelectorAll<HTMLElement>('.compare').forEach((el) => {
-    const input = el.querySelector('input')!;
-    input.addEventListener('input', () => el.style.setProperty('--pos', `${input.value}%`));
-  });
-</script>
-
 <style>
+  .compare-wrap {
+    --wipe: 0.65s cubic-bezier(0.65, 0, 0.35, 1);
+    /* a 16:10 image plus the toggle above it, so a carousel box can fit it */
+    --media-ar: 1.45;
+    position: relative;
+  }
   .compare {
     position: relative;
     background: var(--white);
   }
   .compare :global(img) {
+    display: block;
     width: 100%;
     height: auto;
-    display: block;
   }
-  .before {
+  /* annotations over "after" (under the "before" image) */
+  .compare-overlay {
     position: absolute;
     inset: 0;
-    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
-  }
-  .chip {
-    position: absolute;
-    bottom: 12px;
     pointer-events: none;
   }
-  .chip-before {
-    left: 12px;
+  .compare-overlay :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
-  .chip-after {
-    right: 12px;
+  /* the tooltip motion itself lives in styles/global.css (.tips-wait /
+     .tips-in); compare.ts adds those classes */
+  /* the "before" image lies on top; its left edge is cut away as the line
+     moves right, so "after" shows behind it */
+  .compare-before {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 0 0 0);
+    transition: clip-path var(--wipe);
   }
-  .divider {
+  .compare-line {
     position: absolute;
     top: 0;
     bottom: 0;
-    left: var(--pos);
+    left: 0;
     width: 1px;
     background: var(--blue);
+    opacity: 0;
+    transition:
+      left var(--wipe),
+      opacity 0.2s;
     pointer-events: none;
   }
-  .handle {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+  [data-show='after'] .compare-before {
+    clip-path: inset(0 0 0 100%);
+  }
+  [data-show='after'] .compare-line {
+    left: 100%;
+  }
+  .is-wiping .compare-line {
+    opacity: 1;
+  }
+  /* no transitions while setting the starting state */
+  .no-anim .compare-before,
+  .no-anim .compare-line {
+    transition: none;
+  }
+
+  /* toggle: two square segments in the blue line style */
+  .compare-toggle {
+    display: none;
+    margin-bottom: 12px;
+  }
+  .is-ready .compare-toggle {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 28px;
-    padding: 4px;
-    border-radius: 24px;
+  }
+  .compare-toggle button {
+    padding: 6px 12px;
+    border: 1px solid var(--blue);
+    background: var(--bg);
+    color: var(--blue);
+    font-size: var(--fs-mono);
+    line-height: 1.2;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  .compare-toggle button + button {
+    margin-left: -1px;
+  }
+  .compare-toggle button[aria-pressed='true'] {
     background: var(--blue);
-    border: 1px solid var(--blue-75);
     color: var(--white);
   }
-  .handle :global(.flip) {
-    transform: scaleX(-1);
-  }
-  input {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    cursor: ew-resize;
-    margin: 0;
+  .compare-toggle button:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+    position: relative;
   }
   figcaption {
     margin-top: 10px;
+  }
+  @media (max-width: 809px) {
+    .compare-toggle {
+      margin-bottom: 8px;
+    }
+    .compare-toggle button {
+      padding: 3px 8px;
+      font-size: 11px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .compare-before,
+    .compare-line {
+      transition: none;
+    }
   }
 </style>

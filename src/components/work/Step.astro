@@ -1,0 +1,101 @@
+---
+// One step of a <Stage>: media (slot="media") plus its heading and text.
+// Optional slot="notes": short blocks (e.g. "solution" / "impact") at the
+// bottom of the text column, each one divided off by a line.
+// When stacked (phones, no JS): media box left, text right
+// (text first on phones).
+const hasNotes = Astro.slots.has('notes');
+---
+
+<div class="step">
+  <div class="step-media"><slot name="media" /></div>
+  <div class:list={['step-text', { 'has-notes': hasNotes }]}>
+    <div class="step-body"><slot /></div>
+    {hasNotes && <div class="step-notes"><slot name="notes" /></div>}
+  </div>
+</div>
+
+<style>
+  .step {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    column-gap: 28px;
+    align-items: start;
+  }
+  .step-media {
+    display: grid;
+    place-items: center;
+    padding: clamp(24px, 4vw, 64px);
+    border: 1px solid var(--blue);
+    border-radius: var(--radius-frame);
+    background: color-mix(in srgb, var(--white) 55%, transparent);
+  }
+  .step-media > :global(*) {
+    width: 100%;
+  }
+  .step-text {
+    display: flex;
+    flex-direction: column;
+  }
+  .step-body > :global(:first-child) {
+    margin-top: 0;
+  }
+  .step-text :global(p) {
+    max-width: none;
+  }
+
+  /* notes: pushed to the bottom, each with a line above it that runs the
+     full width of the text column (--text-pad is that column's side padding,
+     set by Stage) */
+  .step-notes {
+    margin-top: auto;
+    padding-top: 40px;
+  }
+  /* the slot passes its wrapper through: each block inside it is one note */
+  .step-notes > :global(*) {
+    display: contents;
+  }
+  /* each note is a row: a small mono label on the left, its text on the
+     right (like the project facts and the brand book's value rows) */
+  .step-notes > :global(* > *) {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: baseline;
+    margin-inline: calc(-1 * var(--text-pad, 0px));
+    padding: 24px var(--text-pad, 0px);
+    border-top: 1px solid var(--blue);
+  }
+  .step-text .step-notes :global(h4) {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-style: normal;
+    font-weight: 400;
+    font-size: var(--fs-mono);
+    line-height: 1.6;
+    letter-spacing: normal;
+  }
+  .step-text .step-notes :global(p) {
+    margin: 0;
+  }
+  /* the last note sits on the bottom edge of the column */
+  .has-notes {
+    padding-bottom: 0 !important;
+  }
+
+  @media (max-width: 809px) {
+    .step {
+      grid-template-columns: 1fr;
+      row-gap: 24px;
+    }
+    .step-text {
+      order: -1;
+    }
+    .step-media {
+      padding: 16px;
+    }
+    .step-notes {
+      padding-top: 28px;
+    }
+  }
+</style>

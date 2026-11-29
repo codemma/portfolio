@@ -170,7 +170,7 @@ const scenes = {
     await page.goto(SITE, { waitUntil: 'networkidle' });
     await record(page, 'scroll', async () => {
       await sleep(1500);
-      await scrollBy(page, 8900, 16000);
+      await scrollBy(page, 8900, 32000);
       await sleep(800);
     });
   },

@@ -1,0 +1,26 @@
+---
+// Stand-in for an image that isn't made yet: a dashed blue box with a label.
+interface Props {
+  label: string; // what will go here, e.g. "typeface specimen"
+  ratio?: number; // width / height
+}
+const { label, ratio = 1.6 } = Astro.props;
+---
+
+<div class="placeholder" style={`--ratio:${ratio}`} role="img" aria-label={`Placeholder: ${label}`}>
+  <span class="mono">{label}</span>
+</div>
+
+<style>
+  .placeholder {
+    --media-ar: var(--ratio);
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: var(--ratio);
+    border: 1px dashed var(--blue);
+    border-radius: var(--radius-frame);
+    background: color-mix(in srgb, var(--blue) 4%, transparent);
+    color: var(--blue);
+  }
+</style>

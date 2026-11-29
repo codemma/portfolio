@@ -3,7 +3,6 @@
 import centiWorkflows from '../assets/home/centi-workflows.png';
 import adidasMembership from '../assets/home/adidas-membership.png';
 import adidasPdp from '../assets/home/adidas-pdp.png';
-import centiDesignSystem from '../assets/home/centi-design-system.png';
 import aloha from '../assets/home/aloha.png';
 import brezza from '../assets/home/brezza.png';
 import centiBrand from '../assets/home/centi-brand.png';
@@ -12,7 +11,6 @@ const covers = {
   'centi-workflows': centiWorkflows,
   'adidas-membership': adidasMembership,
   'adidas-pdp': adidasPdp,
-  'centi-design-system': centiDesignSystem,
   aloha,
   brezza,
   'centi-brand': centiBrand,
@@ -34,7 +32,7 @@ const list = [
   {
     slug: 'centi-workflows',
     title: 'Equity platform redesign',
-    tags: ['Product design', 'UX research', 'SaaS'],
+    tags: ['Product design', 'UX research', 'Design system'],
     summary:
       "A six-month redesign of Centi's equity management platform: new IA, rebuilt core flows, and self-service that finally worked.",
     client: 'Centi',
@@ -54,14 +52,6 @@ const list = [
     summary:
       'An unmoderated study with 21 participants on premium product visibility, leading to A/B tests with a positive lift in conversion.',
     client: 'Adidas',
-  },
-  {
-    slug: 'centi-design-system',
-    title: 'Design System & Interface',
-    tags: ['Design systems', 'UI design', 'SaaS'],
-    summary:
-      "A 60+ component design system that gave Centi's data-heavy interface room to breathe.",
-    client: 'Centi',
   },
   {
     slug: 'aloha',

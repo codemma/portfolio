@@ -303,3 +303,81 @@ summary:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- annotation tooltips (SVG layers made from Figma exports)
+   Each .tip holds a .tip-dot, a .tip-line (pathLength=1) and a .tip-box, with
+   style="--i:n" for its place in the order. They wait hidden while an
+   ancestor has .tips-wait (compare.ts) or .will-play (replay.ts), and come in
+   one after another once it gets .tips-in / .is-play. Shown as-is without JS. */
+:is(.tips-wait:not(.tips-in), .will-play:not(.is-play)) .tip-dot {
+  scale: 0;
+}
+:is(.tips-wait:not(.tips-in), .will-play:not(.is-play)) .tip-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+:is(.tips-wait:not(.tips-in), .will-play:not(.is-play)) .tip-box {
+  opacity: 0;
+  translate: 0 6px;
+}
+.tip-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.tip-line {
+  stroke-dasharray: 1;
+}
+:is(.tips-in, .is-play) .tip {
+  --d: calc(var(--i, 0) * 0.28s);
+}
+:is(.tips-in, .is-play) .tip-dot {
+  transition: scale 0.35s cubic-bezier(0.34, 1.7, 0.64, 1) var(--d);
+}
+:is(.tips-in, .is-play) .tip-line {
+  transition: stroke-dashoffset 0.4s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--d) + 0.15s);
+}
+:is(.tips-in, .is-play) .tip-box {
+  transition:
+    opacity 0.4s ease calc(var(--d) + 0.45s),
+    translate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--d) + 0.45s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tip-dot,
+  .tip-line,
+  .tip-box {
+    transition: none !important;
+  }
+}
+
+/* ---------- label rows: a small mono label on the left, its text on the
+   right, with a line between rows (project overview, like the solution /
+   impact notes in case study steps) */
+.label-rows > div {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: baseline;
+  padding-block: 20px;
+  border-top: 1px solid var(--blue);
+}
+.label-rows > div:last-child {
+  border-bottom: 1px solid var(--blue);
+}
+.label-rows .label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  line-height: 1.6;
+}
+.label-rows p {
+  margin: 0;
+  max-width: none;
+}
+.label-rows p + p {
+  margin-top: 0.75em;
+}
+@media (max-width: 809px) {
+  .label-rows > div {
+    grid-template-columns: 1fr;
+    row-gap: 6px;
+  }
+}

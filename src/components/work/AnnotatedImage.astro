@@ -1,0 +1,45 @@
+---
+// An image with an annotation layer on top (raw SVG markup the same size as
+// the image, e.g. a Figma export split by a script). The tooltips in it
+// animate in each time the image comes into view (replay.ts, data-replay);
+// the motion itself is in styles/global.css.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt?: string;
+  overlay: string;
+}
+const { src, alt = '', overlay } = Astro.props;
+const ratio = src.width / src.height;
+---
+
+<figure class="annotated" data-replay style={`--media-ar:${ratio.toFixed(3)}`}>
+  <div class="frame annotated-frame">
+    <Image src={src} alt={alt} widths={[800, 1600, 2400].filter((w) => w < src.width).concat(src.width)} sizes="(max-width: 900px) 100vw, 1200px" />
+    <div class="annotated-overlay" set:html={overlay} />
+  </div>
+</figure>
+
+<style>
+  .annotated-frame {
+    position: relative;
+    background: var(--white);
+  }
+  .annotated-frame :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .annotated-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .annotated-overlay :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>

@@ -1,7 +1,11 @@
 ---
-// Old → new logo (Centi brand). Framer: two 521x261 frames, the old one with
-// a dashed border, the new one solid with a white fill; a dashed arrow
-// between them, and a "new" badge over the new logo's top-right corner.
+// Old → new logo (Centi brand), no frames: the old logo, a dashed arrow, the
+// new logo and a "new" badge over its top-right corner.
+// Animated each time it comes into view (and each time its carousel step is
+// shown): the old logo fades in, the arrow draws across, the new logo pops
+// in, the old one steps back, then the badge stamps on and keeps swaying.
+// Without JS or with reduced motion everything is simply shown.
+// The trigger is in src/scripts/replay.ts (data-replay).
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
@@ -13,8 +17,8 @@ interface Props {
 const { before, after, badge } = Astro.props;
 ---
 
-<figure class="logo-compare">
-  <div class="lc-frame lc-before">
+<figure class="logo-compare" data-replay>
+  <div class="lc-logo lc-before">
     <Image src={before} alt="Old Centi logo" widths={[600, 1100].filter((w) => w <= before.width)} sizes="(max-width: 809px) 100vw, 521px" />
   </div>
   <div class="lc-arrow" aria-hidden="true">
@@ -23,7 +27,7 @@ const { before, after, badge } = Astro.props;
       ><path d="M12 3.625 17.196 14.5 22.392 25.375H1.608L6.804 14.5Z" fill="none" stroke="currentColor" stroke-dasharray="5"></path></svg
     >
   </div>
-  <div class="lc-frame lc-after">
+  <div class="lc-logo lc-after">
     <Image src={after} alt="New Centi logo" widths={[600, 1100].filter((w) => w <= after.width)} sizes="(max-width: 809px) 100vw, 521px" />
     {badge && <Image src={badge} alt="" class="lc-badge" widths={[200, 400].filter((w) => w <= badge.width)} sizes="170px" />}
   </div>
@@ -35,32 +39,23 @@ const { before, after, badge } = Astro.props;
     grid-template-columns: minmax(0, 521fr) minmax(0, 160fr) minmax(0, 521fr);
     align-items: center;
   }
-  .lc-frame {
+  .lc-logo {
     position: relative;
     aspect-ratio: 521 / 261;
-    border: 1px solid var(--blue);
-    border-radius: var(--radius-frame);
   }
-  .lc-before {
-    border-style: dashed;
-  }
-  .lc-after {
-    background: var(--white);
-  }
-  .lc-frame > :global(img:not(.lc-badge)) {
+  .lc-logo > :global(img:not(.lc-badge)) {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    border-radius: var(--radius-frame);
   }
-  /* "new" badge: 170px, sitting over the top-right corner */
-  .lc-frame :global(.lc-badge) {
+  /* "new" badge, sitting over the top-right corner */
+  .lc-logo :global(.lc-badge) {
     position: absolute;
     top: 0;
     right: 0;
     width: 32.6%;
     height: auto;
-    transform: translate(-8%, -28%);
+    translate: -8% -28%;
   }
   .lc-arrow {
     display: flex;
@@ -71,6 +66,7 @@ const { before, after, badge } = Astro.props;
   .lc-line {
     flex: 1;
     border-top: 1px dashed currentColor;
+    transform-origin: left center;
   }
   .lc-head {
     flex: none;
@@ -78,6 +74,87 @@ const { before, after, badge } = Astro.props;
     height: 29px;
     margin-left: -2px;
     transform: rotate(90deg);
+  }
+
+  /* ---------- animation (replay.ts adds .will-play, then .is-play) */
+  .will-play:not(.is-play) > * ,
+  .will-play:not(.is-play) :global(.lc-badge) {
+    opacity: 0;
+  }
+  .will-play:not(.is-play) .lc-line {
+    scale: 0 1;
+  }
+  .is-play .lc-before {
+    animation:
+      lc-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both,
+      lc-step-back 0.6s ease 1.9s both;
+  }
+  .is-play .lc-arrow {
+    animation: lc-fade 0.01s linear 0.6s both;
+  }
+  .is-play .lc-line {
+    animation: lc-draw 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.6s both;
+  }
+  .is-play .lc-head {
+    animation: lc-head 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) 1.15s both;
+  }
+  .is-play .lc-after {
+    animation: lc-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 1.4s both;
+  }
+  .is-play :global(.lc-badge) {
+    animation:
+      lc-stamp 0.55s cubic-bezier(0.34, 1.7, 0.64, 1) 2.1s both,
+      lc-sway 3.2s ease-in-out 2.65s infinite alternate;
+  }
+  @keyframes lc-in {
+    from {
+      opacity: 0;
+      translate: 0 16px;
+    }
+  }
+  @keyframes lc-step-back {
+    to {
+      opacity: 0.45;
+      filter: grayscale(1);
+    }
+  }
+  @keyframes lc-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes lc-draw {
+    from {
+      scale: 0 1;
+    }
+  }
+  @keyframes lc-head {
+    from {
+      opacity: 0;
+      translate: -12px 0;
+    }
+  }
+  @keyframes lc-pop {
+    from {
+      opacity: 0;
+      scale: 0.7;
+      filter: blur(6px);
+    }
+  }
+  @keyframes lc-stamp {
+    from {
+      opacity: 0;
+      scale: 2.2;
+      rotate: -35deg;
+    }
+  }
+  @keyframes lc-sway {
+    from {
+      rotate: -4deg;
+    }
+    to {
+      rotate: 6deg;
+    }
   }
 
   /* phone: stacked, arrow pointing down */
@@ -96,10 +173,25 @@ const { before, after, badge } = Astro.props;
     .lc-line {
       border-top: 0;
       border-left: 1px dashed currentColor;
+      transform-origin: center top;
+    }
+    .will-play:not(.is-play) .lc-line {
+      scale: 1 0;
     }
     .lc-head {
       margin: -2px 0 0;
       transform: rotate(180deg);
+    }
+    @keyframes lc-draw {
+      from {
+        scale: 1 0;
+      }
+    }
+    @keyframes lc-head {
+      from {
+        opacity: 0;
+        translate: 0 -12px;
+      }
     }
   }
 </style>

@@ -85,6 +85,15 @@ const base = import.meta.env.BASE_URL;
 </script>
 
 <script>
+  import { startCompares } from '../scripts/compare';
+  import { startReplays } from '../scripts/replay';
+  import { startStages } from '../scripts/stage';
+  startCompares();
+  startReplays();
+  startStages();
+</script>
+
+<script>
   // Screen recordings (components/work/BrowserFrame.astro): play only while
   // on screen. With reduced motion they stay on their poster image.
   const clips = document.querySelectorAll<HTMLVideoElement>('video[data-clip]');
@@ -93,7 +102,8 @@ const base = import.meta.env.BASE_URL;
       (entries) => {
         for (const e of entries) {
           const v = e.target as HTMLVideoElement;
-          if (e.isIntersecting) v.play().catch(() => {});
+          // clips in a carousel's hidden steps wait their turn (scripts/stage.ts)
+          if (e.isIntersecting && !v.closest('.is-carousel .step:not(.is-active)')) v.play().catch(() => {});
           else v.pause();
         }
       },
@@ -348,6 +358,59 @@ const base = import.meta.env.BASE_URL;
 
   /* numbered section heading: boxed number sitting on a full-width line,
      title on the left (720px) and intro text on the right (480px) */
+  /* Between sections: a band of diagonal lines on a 10% blue fill, from the
+     bottom line of the section above down to the line through the next
+     number box (which sits on top of it). */
+  .prose > :global(.stage + h2::before),
+  .prose:has(> .stage) > :global(.overview + h2::before) {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    top: calc(-1 * var(--section-gap));
+    left: calc((100vw - min(var(--content), 100vw - 2 * var(--gutter))) / -2);
+    width: 100vw;
+    /* down to the middle of the number box (6px padding top and bottom) */
+    height: calc(var(--section-gap) + (var(--fs-display) + 12px) / 2);
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        color-mix(in srgb, var(--blue) 40%, transparent) 0 1px,
+        transparent 1px 12px
+      ),
+      color-mix(in srgb, var(--blue) 10%, transparent);
+    pointer-events: none;
+  }
+  .prose > :global(.stage + h2 .sec-head),
+  .prose:has(> .stage) > :global(.overview + h2 .sec-head) {
+    z-index: 1;
+  }
+
+  /* Pages with the new section frames: the project overview sits in a
+     full-width band with a light fill and lines above and below. */
+  .prose:has(> .stage) {
+    /* how far the hero box reaches down over the overview band */
+    --overlap: 120px;
+  }
+  .prose:has(> .stage) > :global(.overview) {
+    position: relative;
+    isolation: isolate;
+    padding-block: calc(90px + var(--overlap)) 90px;
+  }
+  /* the hero sits on top of the overview band */
+  .prose:has(> .stage) > :global(.hero-media) {
+    position: relative;
+    z-index: 1;
+    margin-bottom: calc(-1 * var(--overlap));
+  }
+  .prose:has(> .stage) > :global(.overview::after) {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 auto 0 calc(50% - 50vw);
+    width: 100vw;
+    border-block: 1px solid var(--blue);
+    background: color-mix(in srgb, var(--white) 55%, transparent);
+  }
   .prose > :global(h2) {
     position: relative;
     float: left;
@@ -434,8 +497,17 @@ const base = import.meta.env.BASE_URL;
   .prose > :global(h2 + .l-lead + .l-aside) {
     padding-top: 180px;
   }
-  /* screen recordings stacked on a pair of them: same gap as between the pair */
-  .prose > :global(.browser + .l-row) {
+  /* two frames in a row (e.g. stacked rows, then a carousel) read as one:
+     no gap, and only one line where they meet */
+  .prose > :global(.stage + .stage) {
+    margin-top: 0;
+  }
+  .prose > :global(.stage + .stage .stage-view),
+  .prose > :global(.stage + .stage .stage-frame) {
+    border-top: 0;
+  }
+  /* stacked screen recordings: same 28px gap as side-by-side media */
+  .prose > :global(.browser + .browser) {
     margin-top: 28px;
   }
   .prose :global(.btn-row) {
@@ -461,19 +533,37 @@ const base = import.meta.env.BASE_URL;
     max-width: 600px;
   }
 
-  /* Framer phone: intro 350px from the top, arrow at least 54px tall with the
-     hero box right under it, and 192px below the hero */
+  /* Small screens (like Framer's phone layout): the first screen shows the
+     label at the top, the intro centred in the space below it, and the arrow
+     with the top ~160px of the hero peeking up from the bottom. On short
+     screens it simply flows, keeping at least 48px around the intro.
+     The arrow is at least 54px tall and there's 192px below the hero. */
   @media (max-width: 809px) {
+    .case-header {
+      display: flex;
+      flex-direction: column;
+      /* the 72px top bar, the 7px gap above the hero, and ~180px of hero box
+         (it starts slightly scaled down, so about 155px of it shows) */
+      min-height: calc(100svh - 260px);
+    }
     .case-intro-block {
-      margin-top: 217px;
+      margin: auto;
+      padding-block: 48px;
     }
     .case-arrow {
+      /* the intro block's 48px padding keeps the line clear of the tags */
       margin-top: 0;
       height: max(49px, calc(50vw * 119 / 720));
       --bend: max(26px, calc(50vw * 33 / 720));
     }
     .prose > :global(.hero-media) {
       margin-bottom: 190px;
+    }
+    .prose:has(> .stage) {
+      --overlap: 56px;
+    }
+    .prose:has(> .stage) > :global(.overview) {
+      padding-block: calc(56px + var(--overlap)) 56px;
     }
   }
   @media (max-width: 900px) {

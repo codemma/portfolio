@@ -1,8 +1,8 @@
 ---
 // One image in a bordered frame (Framer: 1px blue border, 12px corners,
 // white background), with an optional caption.
-// `ratio` is the frame's width/height on Framer; the image is fitted inside it
-// (`fit`: 'contain' keeps the whole image on white, 'cover' fills the frame).
+// `ratio` is the frame's width/height on Framer; with `fit: 'cover'` the image
+// fills that frame, with 'contain' the frame hugs the whole image instead.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
@@ -15,13 +15,17 @@ interface Props {
   /** inner padding between frame and image (Framer uses 20px on some images) */
   pad?: number;
 }
-const { src, alt = '', caption, ratio, fit = 'contain', pad } = Astro.props;
+const { src, alt = '', caption, ratio: frameRatio, fit = 'contain', pad } = Astro.props;
+// A contained image's frame hugs the picture: it takes the image's own
+// proportions rather than the Framer frame's, so there are no empty bands
+// (unless there's padding around it, where the Framer frame is kept).
+const ratio = frameRatio && fit === 'contain' && !pad ? +(src.width / src.height).toFixed(4) : frameRatio;
 const style = [ratio && `--ratio:${ratio};--fit:${fit}`, pad && `padding:${pad}px`].filter(Boolean).join(';') || undefined;
 ---
 
-<figure class="figure">
+<figure class="figure" style={ratio ? `--media-ar:${ratio}` : undefined}>
   <div class:list={['frame', 'figure-frame', { 'has-ratio': ratio }]} style={style}>
-    <Image src={src} alt={alt} widths={[600, 1200, 2000].filter((w) => w <= src.width)} sizes="(max-width: 900px) 100vw, 1200px" />
+    <Image src={src} alt={alt} widths={[600, 1200, 2000].filter((w) => w < src.width).concat(src.width)} sizes="(max-width: 900px) 100vw, 1200px" />
   </div>
   {caption && <figcaption class="mono">{caption}</figcaption>}
 </figure>

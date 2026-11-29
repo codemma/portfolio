@@ -1,0 +1,37 @@
+---
+// Logo versions as separate tiles in a 2x2 grid (tighter on phones).
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  items: { src: ImageMetadata; alt: string }[];
+}
+const { items } = Astro.props;
+---
+
+<div class="logo-grid">
+  {items.map((it) => <Image src={it.src} alt={it.alt} widths={[480, 960]} sizes="(max-width: 809px) 50vw, 520px" />)}
+</div>
+
+<style>
+  .logo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    /* two rows of 16:10 tiles plus the gap: about 1.55 wide per 1 tall
+       (the carousel uses this to keep the grid inside its box) */
+    --media-ar: 1.55;
+    width: 100%;
+  }
+  .logo-grid :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+  @media (max-width: 809px) {
+    .logo-grid {
+      gap: 8px;
+    }
+  }
+</style>

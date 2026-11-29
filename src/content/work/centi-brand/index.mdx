@@ -4,26 +4,37 @@ intro: "Rebranding Centi from an outdated agency identity to a modern, credible 
 tags: ["Brand identity","Motion design","Web design","Fintech"]
 ---
 
-import Figure from '../../../components/work/Figure.astro';
 import Video from '../../../components/work/Video.astro';
-import Compare from '../../../components/work/Compare.astro';
 import Layout from '../../../components/work/Layout.astro';
-import Quote from '../../../components/work/Quote.astro';
-import Callout from '../../../components/work/Callout.astro';
-import Metrics from '../../../components/work/Metrics.astro';
 import Overview from '../../../components/work/Overview.astro';
 import Icon from '../../../components/Icon.astro';
 import LogoCompare from '../../../components/work/LogoCompare.astro';
 import BrowserFrame from '../../../components/work/BrowserFrame.astro';
-import img0 from './OdkCP0mGOWWqkCeeDUiS0Zx19E.png';
+import Stage from '../../../components/work/Stage.astro';
+import Step from '../../../components/work/Step.astro';
+import LogoGrid from '../../../components/work/LogoGrid.astro';
+import Marquee from '../../../components/work/Marquee.astro';
 import img1 from './caPEbRkkJDcWc2Q89iuQxsP4mkM.png';
 import img2 from './lcNeFV2PrMz1Ul0anS58dBZdh9Y.png';
 import img3 from './eGrJa6QE2gYulnpZhmdicgYcvWA.png';
-import img4 from './dDKe4VnbuOs34EVZ0KRPYycCMI.png';
-import img5 from './fypXOMoGCuKB2NKkqGHsqYlxRZI.png';
+import logoMarkBlack from './logo-mark-on-black.png';
+import logoMarkWhite from './logo-mark-on-white.png';
+import logoLockupWhite from './logo-lockup-on-white.png';
+import logoLockupBlack from './logo-lockup-on-black.png';
+import bb02 from './brandbook/02-contents.png';
+import bb03 from './brandbook/03-about-the-brand.png';
+import bb04 from './brandbook/04-vision-mission.png';
+import bb05 from './brandbook/05-brand-values.png';
+import bb06 from './brandbook/06-tone-of-voice.png';
+import bb07 from './brandbook/07-logomark.png';
+import bb08 from './brandbook/08-clear-space.png';
+import bb09 from './brandbook/09-typography.png';
+import bb10 from './brandbook/10-brand-font-1.png';
+import bb11 from './brandbook/11-brand-font-2.png';
+import bb12 from './brandbook/12-primary-colours.png';
 
 <div class="hero-media">
-<Figure src={img0} alt="" ratio={1.5985} fit="cover" />
+<BrowserFrame clip="work/centi-brand/clips/scroll" address="gocenti.com" label="Scrolling down the new Centi homepage" />
 </div>
 
 <Overview meta={[{"label":"industry","value":"Fin-tech"},{"label":"role","value":"Brand & product designer"},{"label":"platforms","value":"Web (Framer)"}]}>
@@ -49,30 +60,67 @@ The rebrand centered on one idea: a brand that felt like the tools finance profe
 
 </Layout>
 
-<LogoCompare before={img1} after={img3} badge={img2} />
+<Stage>
 
-### logo
+<Step>
+<LogoCompare slot="media" before={img1} after={img3} badge={img2} />
 
-Three stacked, offset bars, staggered to open into the letter C. The original mark used a purple-to-teal gradient; I stripped the colour out entirely and moved to solid black. That made the logo easier to invert and use across any surface or background, and gave it a more modern, confident feel than the softer, more generic gradient version it replaced.
+### before &amp; after
 
-<Layout kind="split" left={588} right={589} gap={25} tight>
-<Figure src={img4} alt="" ratio={0.7500} fit="cover" />
-<div>
+The old logo was soft and layered. I surveyed clients and asked what it made them feel. The most common answer was “healthcare tech.” The pastel gradient didn’t help either, it looked dated.
 
+The new mark is a C built from three stacked bars, drawn in isometric. Rows and blocks, like the spreadsheets finance teams live in. The bars were designed to slide into place, so the logo animates as easily as it sits still.
+
+</Step>
+
+<Step>
+<LogoGrid slot="media" items={[
+  { src: logoMarkBlack, alt: "The Centi mark in white on black" },
+  { src: logoMarkWhite, alt: "The Centi mark in black on white" },
+  { src: logoLockupWhite, alt: "The Centi mark and wordmark in black on white" },
+  { src: logoLockupBlack, alt: "The Centi mark and wordmark in white on black" },
+]} />
+
+### logo versions
+
+One colour instead of a gradient makes it easy to invert and use anywhere. A heavier wordmark ties the symbol and name together. Calmer, more confident, and clearly fintech.
+
+</Step>
+
+<Step>
+<div slot="media" style={{ maxWidth: '720px' }}>
 <Video src="work/centi-brand/jM9P4Wv0nsChpssld25NqFPACjQ.mp4" />
+</div>
 
-#### designed to move
+### designed to move
 
 The bars were designed to move, sliding together side by side, so the mark could animate as easily as it sits still. Motion wasn't an afterthought bolted on later, it was part of the logo from the start.
 
-</div>
-</Layout>
+</Step>
 
-### colour &amp; typeface
+<Step>
+<Marquee slot="media" speed={10} items={[
+  /* the cover (brandbook/01-cover.png) is left out: GUIDELINES is cut off in the export */
+  { src: bb02, alt: "Brand guidelines: table of contents" },
+  { src: bb03, alt: "Brand guidelines: about the brand" },
+  { src: bb04, alt: "Brand guidelines: vision and mission" },
+  { src: bb05, alt: "Brand guidelines: brand values" },
+  { src: bb06, alt: "Brand guidelines: tone of voice" },
+  { src: bb07, alt: "Brand guidelines: the logomark" },
+  { src: bb08, alt: "Brand guidelines: logo clear space" },
+  { src: bb09, alt: "Brand guidelines: typography section opener" },
+  { src: bb10, alt: "Brand guidelines: brand font 1: clash display" },
+  { src: bb11, alt: "Brand guidelines: brand font 2: clash grotesk" },
+  { src: bb12, alt: "Brand guidelines: primary colours and shades" },
+]} />
 
-Titles are set in Clash Display, a free typeface from the Indian Type Foundry designed specifically for large sizes, with tight apertures that give it a sharp, contemporary edge. Body text uses Satoshi for consistency and legibility across the site and product. Both fonts are free for commercial use, a practical call for an early-stage startup, but the pairing itself was deliberate: bold, structured headlines against clean, readable body copy.
+### brand book
 
-<Figure src={img5} alt="" ratio={1.7991} fit="contain" caption="Board mode: users can switch to board mode to enable users to get a better overview of the spread across stages." />
+Alongside the logo, I created a brand book that writes down everything the brand needs: tone of voice, values, colours and typography. Titles are set in Clash Display, body text in Satoshi.
+
+</Step>
+
+</Stage>
 
 ## website
 
@@ -82,16 +130,27 @@ The research process began with workshops where the team and I mapped out what w
 
 </Layout>
 
+<Stage stacked>
+
+<Step>
+<BrowserFrame slot="media" clip="work/centi-brand/clips/hero" address="gocenti.com" label="The Centi homepage loading, then the AI assistant drafting an offer in the product preview" />
+
 ### what is working, what is not?
 
 The first workshop focused was on collecting information from the broader team on what was working and not, covering everything from usability to our tech support.
 
-<BrowserFrame clip="work/centi-brand/clips/hero" address="gocenti.com" label="The Centi homepage loading, then the AI assistant drafting an offer in the product preview" />
+</Step>
 
-<Layout kind="row">
-<BrowserFrame clip="work/centi-brand/clips/nav" address="gocenti.com" label="Opening the Product menu and going to the Compliance page" />
-<BrowserFrame clip="work/centi-brand/clips/scroll" address="gocenti.com" label="Scrolling down the Centi homepage" />
-</Layout>
+<Step>
+<BrowserFrame slot="media" clip="work/centi-brand/clips/nav" address="gocenti.com" label="Opening the Product menu and going to the Compliance page" />
+
+### what is working, what is not?
+
+The first workshop focused was on collecting information from the broader team on what was working and not, covering everything from usability to our tech support.
+
+</Step>
+
+</Stage>
 
 ## motion
 
@@ -101,8 +160,15 @@ Centi solves complex problems: multi-step workflows, approval chains, cap table 
 
 </Layout>
 
+<Stage stacked>
+
+<Step>
+<BrowserFrame slot="media" clip="work/centi-brand/clips/flow" address="gocenti.com" label="The animated flow from the first email to the final share register" />
+
 ### what is working, what is not?
 
 The first workshop focused was on collecting information from the broader team on what was working and not, covering everything from usability to our tech support.
 
-<BrowserFrame clip="work/centi-brand/clips/flow" address="gocenti.com" label="The animated flow from the first email to the final share register" />
+</Step>
+
+</Stage>

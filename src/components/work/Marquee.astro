@@ -1,0 +1,93 @@
+---
+// A row of images that keeps sliding slowly from left to right, looping
+// seamlessly (the set is shown twice). Pauses while the pointer is over it,
+// and while its carousel step isn't shown. With reduced motion it stands
+// still and can be scrolled sideways instead.
+// It fills its media box edge to edge (data-bleed, see Step/Stage).
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  items: { src: ImageMetadata; alt: string }[];
+  /** seconds per image: higher is slower */
+  speed?: number;
+}
+const { items, speed = 6 } = Astro.props;
+---
+
+<div class="marquee" data-bleed style={`--count:${items.length};--speed:${speed}s`}>
+  <div class="marquee-track">
+    {
+      [0, 1].map((copy) =>
+        items.map((it) => (
+          <div class="marquee-item" aria-hidden={copy === 1 ? 'true' : undefined}>
+            <Image src={it.src} alt={copy === 1 ? '' : it.alt} widths={[640, 1280]} sizes="(max-width: 809px) 70vw, 520px" loading="lazy" />
+          </div>
+        )),
+      )
+    }
+  </div>
+</div>
+
+<style>
+  .marquee {
+    --h: min(56cqh, 340px);
+    --gap: 20px;
+    width: 100%;
+    overflow: hidden;
+    /* fade out at both ends */
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    gap: var(--gap);
+    width: max-content;
+    padding-right: var(--gap);
+    animation: marquee calc(var(--count) * var(--speed)) linear infinite;
+  }
+  .marquee:hover .marquee-track,
+  :global(.is-carousel .step:not(.is-active)) .marquee-track {
+    animation-play-state: paused;
+  }
+  .marquee-item {
+    flex: none;
+    height: var(--h);
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--blue);
+    background: var(--white);
+  }
+  .marquee-item :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* the track holds the set twice; moving it from -50% to 0 slides right
+     and lands exactly where it started */
+  @keyframes marquee {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @media (max-width: 809px) {
+    .marquee {
+      --h: 180px;
+      --gap: 12px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      overflow-x: auto;
+      mask-image: none;
+    }
+    .marquee-track {
+      animation: none;
+    }
+    .marquee-item[aria-hidden='true'] {
+      display: none;
+    }
+  }
+</style>

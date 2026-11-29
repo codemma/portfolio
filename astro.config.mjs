@@ -12,6 +12,10 @@ export default defineConfig({
 
   base: '/portfolio/',
   integrations: [mdx()],
+  // The design system case study was merged into the equity platform one
+  redirects: {
+    '/centi-design-system': '/portfolio/centi-workflows#design-system',
+  },
   // Hide Astro's developer toolbar in the local preview
   devToolbar: { enabled: false },
 });
