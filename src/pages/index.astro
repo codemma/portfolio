@@ -90,18 +90,11 @@ const phonePile = [
         <a class="card grid" href={`${base}${p.slug}`}>
           <div class:list={['card-cover', { 'is-contain': p.coverFit === 'contain' }]}>
             {
-              p.coverVideo ? (
-                <video
-                  class="card-video"
-                  src={`${base}${p.coverVideo}`}
-                  poster={`${base}${p.coverVideo.replace(/\.mp4$/, '.jpg')}`}
-                  muted
-                  loop
-                  playsinline
-                  autoplay
-                  preload="metadata"
-                  aria-hidden="true"
-                />
+              p.coverAnimation ? (
+                <picture>
+                  <source media="(prefers-reduced-motion: reduce)" srcset={`${base}${p.coverAnimation}-still.webp`} />
+                  <img class="card-animation" src={`${base}${p.coverAnimation}.webp`} alt="" width="480" height="480" />
+                </picture>
               ) : (
                 <Image src={p.cover} alt="" widths={[320, 640]} sizes="320px" loading={i < 2 ? 'eager' : 'lazy'} />
               )
@@ -130,13 +123,13 @@ const phonePile = [
 
   <section class="about-teaser wrap grid" aria-labelledby="about-teaser-title">
     <div class="teaser-text-col">
-      <h2 class="mono teaser-label" id="about-teaser-title">about</h2>
-      <p class="teaser-heading">
-        My passion lies in the intersection of art and technology, creating visually captivating interfaces and elevating digital experiences.
-      </p>
+      <h2 class="teaser-heading" id="about-teaser-title">
+        Curious, structured and slightly obsessed with the details.
+      </h2>
       <p class="teaser-text">
-        Design, for me, goes beyond solving problems. It's about improving user experiences, striking the perfect balance between aesthetics and
-        functionality that creates products which can form emotional connections with users.
+        Hej! I'm Emma, a senior product designer in Stockholm. I design products people understand and actually enjoy using, from adidas'
+        global <span class="keep">e-commerce</span> to fintech, healthcare, music tech and <span class="keep">in-store</span> retail. I started out as a
+        developer and still write the frontend, so nothing gets lost on the way into code.
       </p>
     </div>
     <div class="frame-plain teaser-image-wrap" data-drop-in>
@@ -152,7 +145,6 @@ const phonePile = [
 </Base>
 
 <script>
-  import { startAutoplay } from '../scripts/autoplay';
   import { startHeroPhysics } from '../scripts/hero-physics';
   startHeroPhysics();
 
@@ -173,17 +165,6 @@ const phonePile = [
     addEventListener('scroll', queue, { passive: true });
     addEventListener('resize', queue);
     update();
-  }
-
-  // Card videos: don't play for people who prefer reduced motion (the still
-  // poster shows instead)
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll<HTMLVideoElement>('.card-video').forEach((v) => {
-      v.removeAttribute('autoplay');
-      v.pause();
-    });
-  } else {
-    startAutoplay();
   }
 </script>
 
@@ -305,22 +286,6 @@ const phonePile = [
     border-radius: var(--radius-frame);
     overflow: hidden;
   }
-  /* animated logo: a bit smaller inside the frame, and the video's dark grey
-     pushed to (near) black. Its white background takes the card's colour
-     (multiply). */
-  .card-cover:has(.card-video) {
-    isolation: isolate;
-    background: var(--pill-bg);
-  }
-  .card-video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transform: scale(0.78);
-    filter: contrast(1.45);
-    mix-blend-mode: multiply;
-  }
   .card-cover.is-contain :global(img) {
     object-fit: contain;
     padding: 8%;
@@ -329,6 +294,12 @@ const phonePile = [
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  /* animated logo (see-through): a bit smaller inside the frame */
+  .card-cover .card-animation.card-animation {
+    display: block;
+    padding: 0;
+    transform: scale(0.78);
   }
   .card-body {
     grid-column: 5 / -1;
@@ -403,14 +374,18 @@ const phonePile = [
   .teaser-image-wrap {
     grid-column: 9 / -1;
   }
-  .teaser-label {
-    font-weight: 300;
-  }
   .teaser-heading {
-    font-size: var(--fs-intro);
-    font-weight: 500;
-    line-height: 1.35;
-    letter-spacing: -1.5px;
+    font-family: var(--font-serif-mono);
+    font-size: clamp(30px, 3.4vw, 48px);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  /* don't split a word at its hyphen */
+  .keep {
+    white-space: nowrap;
   }
   .teaser-text {
     font-size: var(--fs-body);

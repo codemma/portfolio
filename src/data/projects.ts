@@ -18,18 +18,6 @@ const covers = {
 
 const list = [
   {
-    // Work in progress: only the branding section is finished on Framer.
-    slug: 'centi-brand',
-    title: 'Rebranding Centi',
-    tags: ['Brand identity', 'Motion design', 'Web design'],
-    summary:
-      'Rebranding Centi from an outdated agency identity to a modern, credible fintech brand, and designing and building its new website.',
-    client: 'Centi',
-    coverFit: 'contain',
-    // plays instead of the still image (path inside public/)
-    coverVideo: 'work/centi-brand/jM9P4Wv0nsChpssld25NqFPACjQ.mp4',
-  },
-  {
     slug: 'centi-workflows',
     title: 'Equity platform redesign',
     tags: ['Product design', 'UX research', 'Design system'],
@@ -54,6 +42,19 @@ const list = [
     client: 'Adidas',
   },
   {
+    // Work in progress: only the branding section is finished on Framer.
+    slug: 'centi-brand',
+    title: 'Rebranding Centi',
+    tags: ['Brand identity', 'Motion design', 'Web design'],
+    summary:
+      'Rebranding Centi from an outdated agency identity to a modern, credible fintech brand, and designing and building its new website.',
+    client: 'Centi',
+    coverFit: 'contain',
+    // animated image instead of the still one (path inside public/, without
+    // .webp / -still.webp), made by scripts/make-card-logo.mjs
+    coverAnimation: 'work/centi-brand/logo-card',
+  },
+  {
     slug: 'aloha',
     title: 'Networking for musicians',
     tags: ['UX research', 'UI design', 'Web app'],
@@ -73,7 +74,7 @@ const list = [
 
 export const projects = list.map((p) => ({
   coverFit: 'cover' as 'cover' | 'contain',
-  coverVideo: undefined as string | undefined,
+  coverAnimation: undefined as string | undefined,
   ...p,
   cover: covers[p.slug],
 }));
