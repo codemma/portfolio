@@ -57,7 +57,7 @@ import { intro, current, previous, stack, expertise } from '../data/about';
         stack.map((s) => (
           <li>
             <span class="stack-tile">
-              <Image src={s.icon} alt="" width={51} height={51} />
+              <Image src={s.icon} alt="" width={153} height={153} />
             </span>
             <p class="stack-name">{s.name}</p>
             <p class="mono">{s.use}</p>
@@ -219,18 +219,15 @@ import { intro, current, previous, stack, expertise } from '../data/about';
     /* always below the blue */
     padding-top: calc(var(--overlap) + 48px);
   }
-  .greeting {
-    font-size: var(--fs-greet);
-    font-weight: 400;
-    letter-spacing: normal;
-  }
-
   /* ---------- blocks with a cursive title */
   .block {
     margin-top: var(--section-gap);
   }
   .block-title {
     margin-bottom: 32px;
+  }
+  .block-title,
+  .greeting {
     font-family: var(--font-serif-mono);
     font-size: clamp(26px, 2.4vw, 34px);
     font-style: italic;
@@ -259,8 +256,8 @@ import { intro, current, previous, stack, expertise } from '../data/about';
     width: 75px;
     height: 75px;
     padding: 12px;
-    /* white: the logos are coloured or black (no white ones) */
-    background: var(--white);
+    /* beige, with the logos in blue (scripts/make-stack-icons.mjs) */
+    background: var(--bg);
     margin-bottom: 8px;
   }
   .stack-tile :global(img) {
@@ -318,14 +315,12 @@ import { intro, current, previous, stack, expertise } from '../data/about';
     line-height: 1.6;
   }
 
-  /* four across: the tools line up with the expertise lists above them (28px
-     padding and a 1px line) */
-  @media (min-width: 1200px) {
+  /* four across, as wide as their text and spread out so the last column ends
+     at the right edge */
+  @media (min-width: 810px) {
     .stack {
-      column-gap: 0;
-    }
-    .stack li:not(:nth-child(4n + 1)) {
-      padding-left: 29px;
+      grid-template-columns: repeat(4, auto);
+      justify-content: space-between;
     }
   }
 

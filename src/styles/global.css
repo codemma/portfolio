@@ -37,7 +37,6 @@
   --fs-hero-tag: clamp(18px, calc(18px + 25 * var(--t)), 43px); /* floating hero tags */
   --fs-intro: clamp(22px, calc(22px + 14 * var(--t)), 36px); /* case intro, about teaser */
   --fs-quote: clamp(22px, calc(22px + 10 * var(--t)), 32px);
-  --fs-greet: clamp(19px, calc(19px + 5 * var(--t)), 24px); /* "Hej hej!" */
   --fs-h3: clamp(17px, calc(17px + 5 * var(--t)), 22px); /* "the project", subsections */
   --fs-role: clamp(16px, calc(16px + 4 * var(--t)), 20px); /* job titles */
   --fs-lg: clamp(16px, calc(16px + 2 * var(--t)), 18px); /* nav, footer name, socials, stack */
@@ -331,8 +330,9 @@ summary:focus-visible {
   }
 }
 
-/* Clips play by themselves (scripts/autoplay.ts). If a phone blocks one, show
-   its still image without the browser's own play button. */
+/* Clips play by themselves. If a phone blocks one, show its still image
+   without the browser's own play button. Not every iPhone listens to this, so
+   scripts/autoplay.ts also covers a blocked clip with its still. */
 video::-webkit-media-controls-start-playback-button {
   display: none !important;
   -webkit-appearance: none;

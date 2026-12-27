@@ -1,12 +1,12 @@
 // Content for the About page. Edit text here; the page layout picks it up.
-import figma from '../assets/about/figma.png';
-import framer from '../assets/about/framer.png';
-import claude from '../assets/about/claude.png';
-import github from '../assets/about/github.png';
-import vscode from '../assets/about/vscode.png';
-import linear from '../assets/about/linear.png';
-import lottie from '../assets/about/lottie.png';
-import protopie from '../assets/about/protopie.png';
+import figma from '../assets/about/blue/figma.png';
+import framer from '../assets/about/blue/framer.png';
+import claude from '../assets/about/blue/claude.png';
+import github from '../assets/about/blue/github.png';
+import vscode from '../assets/about/blue/vscode.png';
+import linear from '../assets/about/blue/linear.png';
+import lottie from '../assets/about/blue/lottie.png';
+import protopie from '../assets/about/blue/protopie.png';
 
 export const intro = {
   /** the second part is in cursive, with an arrow from `aside` pointing to

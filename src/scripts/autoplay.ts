@@ -6,6 +6,50 @@
 const wanted = new Set<HTMLVideoElement>();
 const prepared = new WeakSet<HTMLVideoElement>();
 
+// While a clip isn't playing, its still image lies on top and the video itself
+// is see-through: iPhones draw their own play button on a blocked video, and
+// CSS can't reliably remove it.
+const stills = new WeakMap<HTMLVideoElement, HTMLImageElement>();
+
+function cover(v: HTMLVideoElement) {
+  if (stills.has(v) || !v.poster || !v.parentElement) return;
+  const css = getComputedStyle(v);
+  const still = new Image();
+  still.src = v.poster;
+  still.alt = '';
+  Object.assign(still.style, {
+    position: 'absolute',
+    maxWidth: 'none',
+    pointerEvents: 'none',
+    objectFit: css.objectFit,
+    transform: css.transform,
+    scale: css.scale,
+    filter: css.filter,
+    mixBlendMode: css.mixBlendMode,
+  });
+  const place = () => {
+    still.style.left = `${v.offsetLeft}px`;
+    still.style.top = `${v.offsetTop}px`;
+    still.style.width = `${v.offsetWidth}px`;
+    still.style.height = `${v.offsetHeight}px`;
+  };
+  v.parentElement.style.position = 'relative';
+  place();
+  new ResizeObserver(place).observe(v);
+  v.after(still);
+  stills.set(v, still);
+  const show = (on: boolean) => {
+    still.style.visibility = on ? 'visible' : 'hidden';
+    v.style.opacity = on ? '0' : '';
+  };
+  // hide the video only once the still can take its place
+  still.decode().then(() => show(v.paused), () => {});
+  still.style.visibility = 'hidden';
+  v.addEventListener('playing', () => show(false));
+  // stopped by the phone, not by us (pauseClip) and not between two loops
+  v.addEventListener('pause', () => wanted.has(v) && !v.ended && show(true));
+}
+
 function attempt(v: HTMLVideoElement) {
   if (wanted.has(v) && v.paused) v.play().catch(() => {}); // stays in `wanted`
 }
@@ -19,6 +63,7 @@ function prepare(v: HTMLVideoElement) {
   v.defaultMuted = true;
   v.playsInline = true;
   v.addEventListener('canplay', () => attempt(v));
+  if (v.paused) cover(v);
 }
 
 export function playClip(v: HTMLVideoElement) {
