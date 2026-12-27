@@ -15,8 +15,9 @@ export const intro = {
   aside: '(very much a hobby)',
   greeting: 'Hej hej!',
   paragraphs: [
-    'I’m Emma, a senior product designer in Stockholm with 6+ years across e-commerce, fintech and retail tech, from early-stage startups to global platforms like Adidas. Right now I’m at Volumental, designing the in-store foot scanning experience.',
-    'UI design is where my heart is, but I adapt easily. I’ve built marketing websites and design systems from scratch, optimised e-commerce flows, and I ship frontend code too. With a background in development and HCI, I care as much about how something is built as how it looks. That’s what drives my obsession with the details that make the difference between a product that works and one people actually enjoy using.',
+    "I'm Emma, a senior product designer in Stockholm. I've worked in a few countries and a lot of industries: e-commerce at adidas in Amsterdam, a fintech startup where I was the only designer, plus healthcare, music tech, and now in-store foot scanning at Volumental.",
+    "My favourite part? All of it. Talking to users, untangling messy problems, building design systems, shaping brands, and then sweating the last pixel.",
+    "Before design, I wrote code, first at Sweden's largest football news site and then at Uber. I never fully stopped. Knowing how things get built means I work closely with developers, not next to them. I know what's possible, I can explain my ideas in their terms, and sometimes I just build them myself.",
   ],
 };
 

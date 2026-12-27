@@ -124,6 +124,14 @@ a {
   line-height: 1.4;
   letter-spacing: normal;
 }
+/* the @ before a workplace: the mono font's own @ looks odd. Manrope's
+   sits low, so it's lifted to the middle of the capital letters. */
+.at-sign {
+  position: relative;
+  top: -0.08em;
+  font-family: var(--font-body);
+  font-weight: 400;
+}
 
 /* Pill tag, e.g. "Product design" (matches Framer: 1px border at 75%
    opacity, fully rounded, 5px 9px padding, 8px apart) */
