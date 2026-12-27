@@ -15,7 +15,7 @@ export const intro = {
   aside: '(very much a hobby)',
   greeting: 'Hej hej!',
   paragraphs: [
-    "I'm Emma, a senior product designer in Stockholm. I've worked in a few countries and a lot of industries: e-commerce at adidas in Amsterdam, a fintech startup where I was the only designer, plus healthcare, music tech, and now in-store foot scanning at Volumental.",
+    "I'm Emma, a senior product designer in Stockholm, currently in retail tech at Volumental. Before that: e-commerce at adidas in Amsterdam, a fintech startup as the only designer, healthcare and music tech.",
     "My favourite part? All of it. Talking to users, untangling messy problems, building design systems, shaping brands, and then sweating the last pixel.",
     "Before design, I wrote code, first at Sweden's largest football news site and then at Uber. I never fully stopped. Knowing how things get built means I work closely with developers, not next to them. I know what's possible, I can explain my ideas in their terms, and sometimes I just build them myself.",
   ],
@@ -59,7 +59,7 @@ export const previous: Job[] = [
     company: 'Centi',
     tags: ['SaaS design', 'Design System', 'Web design & development'],
     from: 'Apr. 2024',
-    to: 'June. 2026',
+    to: 'June 2026',
     location: 'Stockholm',
     summary: 'Product design, no-code web development and branding for a startup SaaS equity management platform.',
     details: [
@@ -73,21 +73,21 @@ export const previous: Job[] = [
   },
   {
     role: 'Product designer',
-    company: 'Adidas',
+    company: 'adidas',
     tags: ['E-commerce design', 'Conversion optimization', 'Global platform design'],
     from: 'Aug. 2021',
     to: 'Apr. 2024',
     location: 'Amsterdam',
     summary:
-      "UI and UX design for Adidas' global e-commerce platform (app and web), working across product listing, discovery, personalisation, and conversion optimisation",
+      "UI and UX design for adidas' global e-commerce platform (app and web), working across product listing, discovery, personalisation, and conversion optimisation",
     details: [
       'Designed UX and UI improvements for product listing and detail pages, including product customisation features, enhanced presentation, and improved discoverability.',
       'Led redesign of the product review section, resulting in measurable improvements to conversion rate.',
       'Led a cross-team initiative to redesign pricing displays for compliance with new EU transparency regulations while maintaining optimal user experience quality.',
       'Conducted user research and A/B testing to validate design decisions, with tests reaching several million users and delivering measurable improvements to conversion rate.',
-      'Led a user research project to test product differentiation strategies, synthesising findings and presented data-driven recommendations.',
+      'Led a user research project to test product differentiation strategies, synthesising findings and presenting data-driven recommendations.',
     ],
-    about: "Adidas is a global sportswear brand and one of the world's largest e-commerce platforms, serving millions of customers across multiple markets.",
+    about: "adidas is a global sportswear brand and one of the world's largest e-commerce platforms, serving millions of customers across multiple markets.",
   },
   {
     role: 'Lead product designer & frontend developer',

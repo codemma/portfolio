@@ -30,8 +30,8 @@ const list = [
     title: 'adiClub - Membership redesign',
     tags: ['UX/UI design', 'Mobile app', 'E-commerce'],
     summary:
-      "Making Adidas' membership program legible to its members, while adding an entirely new spendable currency on top.",
-    client: 'Adidas',
+      "Making adidas' membership program legible to its members, while adding an entirely new spendable currency on top.",
+    client: 'adidas',
   },
   {
     slug: 'adidas-pdp',
@@ -39,7 +39,7 @@ const list = [
     tags: ['UX research', 'Unmoderated testing', 'E-commerce'],
     summary:
       'An unmoderated study with 21 participants on premium product visibility, leading to A/B tests with a positive lift in conversion.',
-    client: 'Adidas',
+    client: 'adidas',
   },
   {
     // Work in progress: only the branding section is finished on Framer.
