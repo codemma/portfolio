@@ -259,6 +259,7 @@ const base = import.meta.env.BASE_URL;
      nothing moves); the italic one waits below */
   .case-nav a[data-section-link] {
     display: grid;
+    align-items: baseline;
     overflow: hidden;
     line-height: 1.5;
   }
@@ -268,7 +269,7 @@ const base = import.meta.env.BASE_URL;
   }
   .case-nav .italic {
     font-family: var(--font-serif-mono);
-    font-size: 1.06em;
+    font-size: 0.95em; /* looks as big as the regular font */
     font-style: italic;
     letter-spacing: -0.04em;
     transform: translateY(110%);

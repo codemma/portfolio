@@ -15,7 +15,7 @@ export const intro = {
   aside: '(very much a hobby)',
   greeting: 'Hej hej!',
   paragraphs: [
-    "I'm Emma, a senior product designer in Stockholm, currently in retail tech at Volumental. Before that: e-commerce at adidas in Amsterdam, a fintech startup as the only designer, healthcare and music tech.",
+    "I'm Emma, a senior product designer in Stockholm with 6+ years of experience, currently in retail tech at Volumental. Before that: e-commerce at adidas in Amsterdam, a fintech startup as the only designer, healthcare and music tech.",
     "My favourite part? All of it. Talking to users, untangling messy problems, building design systems, shaping brands, and then sweating the last pixel.",
     "Before design, I wrote code, first at Sweden's largest football news site and then at Uber. I never fully stopped. Knowing how things get built means I work closely with developers, not next to them. I know what's possible, I can explain my ideas in their terms, and sometimes I just build them myself.",
   ],
